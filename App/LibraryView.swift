@@ -158,7 +158,7 @@ struct LibraryView: View {
             Button("Cài đặt", systemImage: "ellipsis") { router.sheet = .settings }
         }
         ToolbarItem(placement: .bottomBar) {
-            Button("Hỏi ghi chú", systemImage: "text.bubble") { router.sheet = .ask }
+            Button("Tư vấn", systemImage: "text.bubble") { router.sheet = .ask }
         }
         ToolbarSpacer(.fixed, placement: .bottomBar)
         DefaultToolbarItem(kind: .search, placement: .bottomBar)

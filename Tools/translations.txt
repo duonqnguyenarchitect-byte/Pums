@@ -171,16 +171,12 @@ Chị Linh muốn bếp mở về phía đông để có nắng sớm. Phòng l�
 Một cuốn sổ mỗi trang chỉ có một câu. Người đọc tự gấp trang để giấu câu đó đi. Cuối sách, chỉ những câu còn mở mới là của bạn.\n#ý-tưởng|A notebook with one sentence on each page. Readers fold a page to hide its sentence. By the end, only the open sentences are yours.\n#idea|페이지마다 한 문장만 있는 노트. 독자는 페이지를 접어 문장을 숨겨요. 끝에는 펼쳐진 문장만 당신의 것이에요.\n#아이디어|1ページに一文だけのノート。読者はページを折ってその文を隠す。最後に開いている文だけが、あなたのもの。\n#アイデア|一本每页只有一句话的本子。读者折起书页，藏起那句话。到最后，只有仍然展开的句子属于你。\n#点子|Un cuaderno con una sola frase por página. El lector pliega la página para ocultarla. Al final, solo las frases abiertas son tuyas.\n#idea|สมุดที่แต่ละหน้ามีเพียงประโยคเดียว ผู้อ่านพับหน้าเพื่อซ่อนประโยคนั้น ท้ายเล่ม มีเพียงประโยคที่ยังเปิดอยู่เท่านั้นที่เป็นของคุณ\n#ไอเดีย
 Sách nên đọc|Books to read|읽을 책|読みたい本|想读的书|Libros por leer|หนังสือน่าอ่าน
 • Ca ngợi bóng tối\n• Tư duy về kiến trúc\n• Cuộc đời của những toà nhà\nLiên quan: [[Ý tưởng]]\n#đọc|• In Praise of Shadows\n• Thinking Architecture\n• How Buildings Learn\nRelated: [[Idea]]\n#reading|• 음예 예찬\n• 건축을 생각하다\n• 건물은 어떻게 배우는가\n관련: [[아이디어]]\n#독서|• 陰翳礼讃\n• 建築を考える\n• How Buildings Learn\n関連：[[アイデア]]\n#読書|• 阴翳礼赞\n• 思考建筑\n• 建筑如何学习\n相关：[[点子]]\n#阅读|• El elogio de la sombra\n• Pensar la arquitectura\n• How Buildings Learn\nRelacionado: [[Idea]]\n#lectura|• เยิรเงาสลัว\n• Thinking Architecture\n• How Buildings Learn\nเกี่ยวข้อง: [[ไอเดีย]]\n#อ่าน
-Tuần này tôi còn việc gì?|What’s left for me this week?|이번 주에 남은 일은?|今週やり残していることは？|我这周还有什么要做？|¿Qué me queda esta semana?|สัปดาห์นี้เหลืออะไรต้องทำ
 Tôi đã ghi gì về khách hàng?|What have I noted about clients?|고객에 대해 뭐라고 적었지?|クライアントについて何を書いた？|关于客户我记了什么？|¿Qué anoté sobre los clientes?|ฉันจดอะไรเกี่ยวกับลูกค้าไว้บ้าง
 Những ý tưởng nào chưa làm?|Which ideas haven’t I tried?|아직 해보지 않은 아이디어는?|まだ試していないアイデアは？|哪些点子还没做？|¿Qué ideas no he probado?|ไอเดียไหนยังไม่ได้ทำ
 Lập kế hoạch hôm nay|Plan today|오늘 계획 세우기|今日の予定を立てる|安排今天|Planificar hoy|วางแผนวันนี้
 Lập kế hoạch tuần này|Plan this week|이번 주 계획 세우기|今週の予定を立てる|安排本周|Planificar la semana|วางแผนสัปดาห์นี้
 Đang đọc ghi chú|Reading your notes|메모를 읽는 중|メモを読んでいます|正在阅读笔记|Leyendo tus notas|กำลังอ่านโน้ต
-Hỏi ghi chú của bạn|Ask your notes|메모에 물어보기|メモに質問する|向笔记提问|Pregunta a tus notas|ถามโน้ตของคุณ
-Hỏi|Ask|질문|質問|提问|Preguntar|ถาม
 Đây là những ghi chú gần nhất với câu hỏi.|These notes match your question best.|질문과 가장 가까운 메모예요.|質問に最も近いメモです。|以下是与问题最相关的笔记。|Estas notas son las más cercanas a tu pregunta.|โน้ตที่ตรงกับคำถามมากที่สุด
-Chưa có ghi chú nào để đọc.|There are no notes to read yet.|아직 읽을 메모가 없어요.|まだ読むメモがありません。|还没有可读的笔记。|Aún no hay notas que leer.|ยังไม่มีโน้ตให้อ่าน
 Chia sẻ|Share|공유|共有|共享|Compartir|แชร์
 Thêm|More|더 보기|その他|更多|Más|เพิ่มเติม
 Nhắc tôi|Remind me|알림 설정|リマインド|提醒我|Recordármelo|เตือนฉัน
@@ -218,7 +214,6 @@ Viết điều đầu tiên bạn đang nghĩ. Khi bài dài ra, chụm hai ngó
 Viết ghi chú|Write a note|메모 쓰기|メモを書く|写笔记|Escribir una nota|เขียนโน้ต
 Xem vài ghi chú mẫu|Add sample notes|예시 메모 추가|サンプルメモを追加|添加示例笔记|Añadir notas de ejemplo|เพิ่มโน้ตตัวอย่าง
 Gấp tất cả, đang ở mức %@|Fold all, now at %@|모두 접기, 현재 %@|すべて折りたたむ、現在は%@|全部折叠，当前为%@|Plegar todo, ahora en %@|พับทั้งหมด ตอนนี้อยู่ที่ %@
-Hỏi ghi chú|Ask notes|메모에 질문|メモに質問|向笔记提问|Preguntar a las notas|ถามโน้ต
 Hình vẽ|Drawing|그림|描画|绘图|Dibujo|ภาพวาด
 Bỏ ghim|Unpin|고정 해제|ピンを外す|取消置顶|Desfijar|เลิกปักหมุด
 Ghim|Pin|고정|ピンで固定|置顶|Fijar|ปักหมุด
@@ -331,3 +326,17 @@ Trọn đời|Lifetime|평생|永久|永久|De por vida|ตลอดชีพ
 Lắc để khoá ghi chú|Shake to lock a note|흔들어서 메모 잠그기|シェイクでメモをロック|摇一摇锁定笔记|Agitar para bloquear la nota|เขย่าเพื่อล็อกโน้ต
 Đặt mật mã cho iPhone trước|Set a passcode first|먼저 기기 암호를 설정하세요|先にパスコードを設定してください|请先设置锁屏密码|Configura primero un código|ตั้งรหัสผ่านเครื่องก่อน
 Pums dùng Face ID hoặc mật mã của máy để mở lại ghi chú đã khoá.|Pums uses Face ID or your device passcode to open locked notes.|Pums는 Face ID 또는 기기 암호로 잠긴 메모를 엽니다.|PumsはFace IDまたはデバイスのパスコードでロックされたメモを開きます。|Pums 使用面容 ID 或设备密码打开已锁定的笔记。|Pums usa Face ID o el código del dispositivo para abrir notas bloqueadas.|Pums ใช้ Face ID หรือรหัสผ่านเครื่องเพื่อเปิดโน้ตที่ล็อก
+Trả lời hoặc hỏi thêm|Reply or ask more|답하거나 더 물어보세요|返信または質問する|回答或继续提问|Responde o pregunta más|ตอบหรือถามเพิ่ม
+Gửi|Send|보내기|送信|发送|Enviar|ส่ง
+Tư vấn|Advice|상담|相談|咨询|Consejo|ปรึกษา
+Tư vấn về ghi chú này|Get advice on this note|이 메모에 대해 상담|このメモについて相談|就此笔记咨询|Consejo sobre esta nota|ปรึกษาเรื่องโน้ตนี้
+Chốt thành ghi chú|Save as a note|메모로 정리하기|メモにまとめる|整理成笔记|Guardar como nota|สรุปเป็นโน้ต
+Với ghi chú này, bạn đang phân vân điều gì?|What are you unsure about in this note?|이 메모에서 무엇이 고민되나요?|このメモで迷っていることは何ですか？|关于这条笔记，你在犹豫什么？|¿Qué duda tienes sobre esta nota?|คุณลังเลเรื่องอะไรในโน้ตนี้
+Nên làm gì trước?|What should I do first?|무엇부터 할까요?|何から始める？|先做什么？|¿Qué hago primero?|ควรทำอะไรก่อน
+Còn thiếu gì?|What’s missing?|빠진 건 뭐죠?|足りないものは？|还缺什么？|¿Qué falta?|ยังขาดอะไร
+Có rủi ro nào không?|Are there any risks?|위험한 점이 있나요?|リスクはある？|有什么风险？|¿Hay algún riesgo?|มีความเสี่ยงไหม
+Hôm nay bạn đang nghĩ về chuyện gì?|What’s on your mind today?|오늘은 무슨 생각을 하고 있나요?|今日は何を考えていますか？|今天你在想什么？|¿En qué piensas hoy?|วันนี้คุณกำลังคิดเรื่องอะไร
+Bạn muốn gỡ việc nào trước?|Which task shall we tackle first?|어떤 일부터 풀어볼까요?|どれから片づけますか？|想先解决哪件事？|¿Qué tarea resolvemos primero?|อยากจัดการงานไหนก่อน
+Bạn muốn đi tiếp theo hướng nào?|Where would you like to go from here?|이제 어느 방향으로 갈까요?|次はどう進めますか？|接下来想往哪个方向走？|¿Hacia dónde quieres seguir?|อยากไปต่อทางไหน
+Đã rõ|What’s clear|정리된 점|はっきりしたこと|已明确|Lo que está claro|สิ่งที่ชัดเจนแล้ว
+Cần làm|To do|할 일|やること|待办|Por hacer|สิ่งที่ต้องทำ

@@ -112,14 +112,6 @@ enum Intelligence {
         LanguageModelSession(model: model, instructions: kind.instruction).streamResponse(to: text)
     }
 
-    static func answer(_ question: String, from notes: [NoteSnapshot]) -> LanguageModelSession.ResponseStream<String> {
-        let share = max(600, chunk / max(notes.count, 1))
-        let context = notes.map { "[\($0.displayTitle)]\n\($0.body.prefix(share))" }.joined(separator: "\n\n")
-        let session = LanguageModelSession(model: model, instructions:
-            "Answer the question using only the notes given. Be brief and answer in the language of the question. If the notes do not contain the answer, say so.")
-        return session.streamResponse(to: "Notes:\n\(context)\n\nQuestion: \(question)")
-    }
-
     static func plan(_ tasks: [PlanTask], slots: [(Int, String)], habits: Habits) async throws -> PlanResult {
         let list = tasks.map { task in
             let due = task.due.map { ", due " + $0.formatted(date: .abbreviated, time: .shortened) } ?? ""

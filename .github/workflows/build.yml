@@ -35,7 +35,7 @@ jobs:
           - { nhom: lac-khoa, bai: test3ShakeToLock, phim: true }
           - { nhom: chao, bai: test1Welcome }
           - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
-          - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings test7Redeem }
+          - { nhom: ke-hoach-cai-dat, bai: test6Plan test6Adviser test7Settings test7Redeem }
           - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
           - { nhom: ngon-ngu, bai: test9Languages }
     runs-on: macos-26-intel

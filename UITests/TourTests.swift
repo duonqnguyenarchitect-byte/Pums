@@ -6,10 +6,11 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
+        if adviser { app.launchArguments += ["-testAdviser", "YES"] }
         if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
         // Phải đứng cuối, nếu không hệ thống coi tham số sau là giá trị của nó.
@@ -145,12 +146,28 @@ final class TourTests: XCTestCase {
 
     func test6Plan() {
         launch()
-        find(app.buttons, "Hỏi ghi chú").tap()
+        find(app.buttons, "Tư vấn").tap()
         find(app.buttons, "Lập kế hoạch tuần này")
         shot("13-hoi")
         find(app.buttons, "Lập kế hoạch tuần này").tap()
         find(app.buttons, "Lưu thành ghi chú")
         shot("14-ke-hoach", after: 4)
+    }
+
+    /// Pums hỏi trước, trả lời xong hỏi tiếp, rồi chốt thành ghi chú. Lời của AI ở đây là câu mẫu.
+    func test6Adviser() {
+        launch(adviser: true)
+        find(app.buttons, "Tư vấn").tap()
+        find(app.staticTexts, "Bạn muốn gỡ việc nào trước?")
+        shot("14b-tu-van-mo-loi")
+        app.buttons.matching(identifier: "goi-y").firstMatch.tap()
+        find(app.staticTexts, "Câu hỏi mẫu")
+        shot("14c-tu-van-hoi-tiep")
+        find(app.buttons, "Chưa rõ ý khách").tap()
+        Thread.sleep(forTimeInterval: 3)
+        find(app.buttons, "Chốt thành ghi chú").tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
+        shot("14d-tu-van-chot", after: 2)
     }
 
     func test7Settings() {

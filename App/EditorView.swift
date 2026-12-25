@@ -30,7 +30,7 @@ struct EditorView: View {
     @State private var needsPasscode = false
 
     enum Panel: Identifiable {
-        case speak, scan, draw, file, link, reminder, rewrite(Rewrite), photo(Int)
+        case speak, scan, draw, file, link, reminder, advise, rewrite(Rewrite), photo(Int)
         var id: String { String(describing: self) }
     }
 
@@ -293,6 +293,8 @@ struct EditorView: View {
                     .glassEffectID("bar", in: space)
 
                     Menu {
+                        // Tư vấn chỉ đọc ghi chú không khoá.
+                        if !note.locked { Button("Tư vấn về ghi chú này", systemImage: "text.bubble") { sheet = .advise } }
                         ForEach(Rewrite.forNotes) { kind in
                             Button(kind.name, systemImage: kind.symbol) { sheet = .rewrite(kind) }
                         }
@@ -331,6 +333,7 @@ struct EditorView: View {
         case .draw: DrawView(data: $note.drawing)
         case .file: ImportView(finish: imported)
         case .reminder: ReminderView(note: note)
+        case .advise: AskView(focus: note.id)
         case .rewrite(let kind): RewriteView(note: note, kind: kind)
         case .link:
             LinkPicker(notes: notes.filter { $0.id != note.id && !$0.title.isEmpty }) { controller.insert("[[\($0)]] ") }
