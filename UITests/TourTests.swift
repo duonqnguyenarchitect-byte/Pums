@@ -133,7 +133,10 @@ final class TourTests: XCTestCase {
         find(app.buttons, "Tư vấn").tap()
         find(app.staticTexts, "Bạn muốn gỡ việc nào trước?")
         shot("33-tu-van-trang")
-        app.navigationBars.buttons.firstMatch.tap()
+    }
+
+    func test12LightSettings() {
+        launch(theme: "light")
         find(app.buttons, "Cài đặt").tap()
         find(app.buttons, "Xưởng widget")
         shot("34-cai-dat-trang")
