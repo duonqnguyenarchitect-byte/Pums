@@ -320,3 +320,11 @@ Khoá app|Lock app|앱 잠금|アプリをロック|锁定 App|Bloquear app|ล�
 Mở Pums|Open Pums|Pums 열기|Pumsを開く|打开 Pums|Abrir Pums|เปิด Pums
 Xuất ghi chú|Export notes|메모 내보내기|メモを書き出す|导出笔记|Exportar notas|ส่งออกโน้ต
 Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.|Widgets still show notes when the app is locked. Individually locked notes stay out of widgets and exports.|앱이 잠겨 있어도 위젯에는 메모가 보여요. 따로 잠근 메모는 위젯과 내보내기 파일에 포함되지 않아요.|アプリをロックしてもウィジェットにはメモが表示されます。個別にロックしたメモは、ウィジェットにも書き出しにも含まれません。|App 锁定时，小组件仍会显示笔记。单独锁定的笔记不会出现在小组件和导出文件中。|Los widgets siguen mostrando notas con la app bloqueada. Las notas bloqueadas una a una no salen en widgets ni al exportar.|วิดเจ็ตยังแสดงโน้ตเมื่อแอปล็อกอยู่ โน้ตที่ล็อกแยกจะไม่อยู่ในวิดเจ็ตและไฟล์ส่งออก
+Nhập mã|Redeem code|코드 입력|コードを入力|兑换代码|Canjear código|กรอกโค้ด
+Dùng mã|Redeem|코드 사용|コードを使う|兑换|Canjear|ใช้โค้ด
+Mã gồm 16 chữ và số.|The code has 16 letters and numbers.|코드는 영문과 숫자 16자입니다.|コードは英数字16文字です。|代码由 16 位字母和数字组成。|El código tiene 16 letras y números.|โค้ดมีตัวอักษรและตัวเลข 16 ตัว
+Mã chưa đúng. Kiểm tra lại từng ký tự nhé.|That code isn't right. Check each character.|코드가 올바르지 않습니다. 한 글자씩 확인해 주세요.|コードが正しくありません。1文字ずつ確認してください。|代码不正确，请逐个字符检查。|El código no es correcto. Revisa cada carácter.|โค้ดไม่ถูกต้อง ตรวจดูทีละตัว
+Mã này đã dùng trên máy này.|This code was already used on this device.|이 기기에서 이미 사용한 코드입니다.|このデバイスで使用済みのコードです。|此代码已在本设备上使用过。|Este código ya se usó en este dispositivo.|โค้ดนี้ใช้บนเครื่องนี้แล้ว
+Bạn đã có Pro trọn đời.|You already have lifetime Pro.|이미 평생 Pro를 사용 중입니다.|すでに永久版Proをお持ちです。|你已拥有永久 Pro。|Ya tienes Pro de por vida.|คุณมี Pro ตลอดชีพอยู่แล้ว
+Trọn đời|Lifetime|평생|永久|永久|De por vida|ตลอดชีพ
+Đến %@|Until %@|%@까지|%@まで|有效期至 %@|Hasta el %@|ถึง %@

@@ -59,6 +59,8 @@
 	<string>$(PUMS_CLOUD)</string>
 	<key>PumsCloudContainer</key>
 	<string>iCloud.$(PUMS_BUNDLE_ID)</string>
+	<key>PumsGiftCodes</key>
+	<string>$(PUMS_GIFT_CODES)</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

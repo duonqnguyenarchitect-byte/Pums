@@ -39,6 +39,7 @@ targets:
         PumsAppGroup: group.$(PUMS_BUNDLE_ID)
         PumsCloudContainer: iCloud.$(PUMS_BUNDLE_ID)
         PumsCloud: $(PUMS_CLOUD)
+        PumsGiftCodes: $(PUMS_GIFT_CODES)
         CADisableMinimumFrameDurationOnPhone: true
         UILaunchScreen:
           UIColorName: LaunchBackground

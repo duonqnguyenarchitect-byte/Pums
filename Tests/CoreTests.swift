@@ -47,6 +47,31 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(NoteText.readable("  "))
     }
 
+    func testGiftCodes() throws {
+        XCTAssertEqual(GiftCode.years.count, 50)
+        XCTAssertEqual(GiftCode.lifetimes.count, 50)
+        XCTAssertTrue(GiftCode.years.isDisjoint(with: GiftCode.lifetimes))
+        XCTAssertEqual(GiftCode.grouped(" abcd efgh-2345"), "ABCD-EFGH-2345")
+        XCTAssertNil(GiftCode.find("AAAA-AAAA-AAAA-AAAA"))
+        let year = "ABCD-EFGH-JKMN-PQRS", other = "BBBB-EFGH-JKMN-PQRS", life = "CCCC-EFGH-JKMN-PQRS"
+        XCTAssertEqual(GiftCode.find("abcdefghjkmnpqrs", years: [GiftCode.fingerprint(year)], lifetimes: []), .year)
+
+        var gift = Gift()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertFalse(gift.isActive(at: start))
+        XCTAssertEqual(gift.redeem(year, kind: nil, at: start), .wrong)
+        XCTAssertEqual(gift.redeem(year, kind: .year, at: start), .added)
+        XCTAssertEqual(gift.redeem(year.lowercased(), kind: .year, at: start), .used)
+        XCTAssertTrue(gift.isActive(at: start.addingTimeInterval(364 * 86_400)))
+        XCTAssertFalse(gift.isActive(at: start.addingTimeInterval(367 * 86_400)))
+        XCTAssertEqual(gift.redeem(other, kind: .year, at: start), .added)
+        XCTAssertTrue(gift.isActive(at: start.addingTimeInterval(729 * 86_400)))
+        XCTAssertEqual(gift.redeem(life, kind: .lifetime, at: start), .added)
+        XCTAssertTrue(gift.isActive(at: .distantFuture))
+        XCTAssertEqual(gift.redeem("DDDD-EFGH-JKMN-PQRS", kind: .year, at: start), .alreadyLifetime)
+        XCTAssertEqual(try JSONDecoder().decode(Gift.self, from: JSONEncoder().encode(gift)), gift)
+    }
+
     func testScoreIgnoresDiacritics() {
         XCTAssertGreaterThan(NoteText.score(query: "dau xanh", title: "", body: body), 0.9)
         XCTAssertEqual(NoteText.score(query: "máy bay", title: "Chợ", body: "rau"), 0)

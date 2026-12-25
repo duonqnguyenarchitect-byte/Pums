@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage("paper") private var paper = Paper.den.rawValue
     @AppStorage(AppLock.key) private var isLocked = false
     @State private var showsPro = false
+    @State private var showsCode = false
     @State private var remindersDenied = false
 
     var body: some View {
@@ -63,12 +64,13 @@ struct SettingsView: View {
                     NavigationLink { ProView().toolbar(.hidden, for: .navigationBar) } label: {
                         // Giá trị rỗng làm nút mất nhãn với VoiceOver, nên chỉ thêm khi đã mua.
                         if pro.isActive {
-                            LabeledContent("\(AppInfo.name) Pro", value: String(localized: "Đang dùng"))
+                            LabeledContent("\(AppInfo.name) Pro", value: pro.giftText ?? String(localized: "Đang dùng"))
                         } else {
                             Text("\(AppInfo.name) Pro")
                         }
                     }
-                    if pro.isActive { Button("Quản lý đăng ký") { showsSubscription = true } }
+                    Button("Nhập mã") { showsCode = true }
+                    if pro.hasPurchase { Button("Quản lý đăng ký") { showsSubscription = true } }
                 }
                 Section {
                     Button("Ngôn ngữ và quyền truy cập", systemImage: "gear") {
@@ -87,11 +89,13 @@ struct SettingsView: View {
                 guard old.reminds != new.reminds || old.reminderTime != new.reminderTime else { return }
                 Task {
                     await DailyReminder.update()
-                    remindersDenied = new.reminds && !(await DailyReminder.isAllowed())
+                    let isAllowed = await DailyReminder.isAllowed()
+                    remindersDenied = new.reminds && !isAllowed
                 }
             }
             // Khảo sát ở mục Thói quen cũng sửa các lựa chọn này.
             .onAppear { profile = SharedStore.shared.profile() }
+            .redeemCode(isPresented: $showsCode)
             .sheet(isPresented: $showsPro) { ProView().presentationBackground(.black) }
             .navigationTitle("Cài đặt")
             .navigationBarTitleDisplayMode(.inline)

@@ -23,6 +23,12 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 - Sửa `project.yml` hay thêm tệp thì chạy lại `xcodegen`. Đừng commit phần Xcode tự ghi vào `project.pbxproj` và `*.xcstrings`.
 - Push không có `[skip ci]` sẽ huỷ lượt thử đang chạy và bắt đầu lượt mới.
 
+## Mã tặng Pro
+
+- `PUMS_GIFT_CODES = YES` (chỉ `Tools/testflight.sh` và bài thử bật): nút "Nhập mã" nhận 50 mã một năm và 50 mã trọn đời. Kho chỉ chứa dấu vân tay trong `Shared/Core/GiftCode.swift`; mã thật do người dùng giữ, **không đưa lên kho**.
+- Không có máy chủ nên app chỉ biết mã đã dùng trên cùng một máy; một mã vẫn dùng được trên nhiều máy.
+- Bản nộp App Store phải để `NO`: nút đó mở bảng nhập mã của Apple, mã tạo ở App Store Connect (offer code).
+
 ## Việc đang dở
 
 1. Thử trên iPhone thật, chưa ai xác nhận: chụm tay để gấp giấy trong ghi chú (máy ảo: Toàn bài → Ý chính đạt; Ý chính → Một câu vừa sửa, chờ lượt thử), chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu, widget.

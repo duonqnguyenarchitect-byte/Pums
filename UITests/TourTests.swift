@@ -151,6 +151,26 @@ final class TourTests: XCTestCase {
         shot("17-pro", after: 4)
     }
 
+    func test7Redeem() {
+        launch()
+        find(app.buttons, "Cài đặt").tap()
+        find(app.buttons, "Xưởng widget")
+        app.swipeUp()
+        find(app.buttons, "Nhập mã").tap()
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        field.tap()
+        field.typeText("AAAABBBBCCCCDDDD")
+        find(app.buttons, "Dùng mã").tap()
+        find(app.staticTexts, "Mã chưa đúng")
+        shot("18-ma-sai")
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24))
+        field.typeText("PUMSTESTPUMSTEST")
+        find(app.buttons, "Dùng mã").tap()
+        find(app.staticTexts, "Bạn đang dùng Pro")
+        shot("19-ma-dung", after: 2)
+    }
+
     func test8Photo() {
         launch()
         openSample()

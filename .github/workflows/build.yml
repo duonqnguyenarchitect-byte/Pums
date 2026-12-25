@@ -34,7 +34,7 @@ jobs:
           - { nhom: gap, bai: test3FoldNote test3FoldWithButtons, phim: true }
           - { nhom: chao, bai: test1Welcome }
           - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
-          - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings }
+          - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings test7Redeem }
           - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
           - { nhom: ngon-ngu, bai: test9Languages }
     runs-on: macos-26-intel
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build-for-testing -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
-            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO PUMS_CLOUD=NO 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO PUMS_CLOUD=NO PUMS_GIFT_CODES=YES 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
       - name: Bấm thử từng màn hình
         timeout-minutes: 25
         run: |

@@ -9,6 +9,12 @@ final class Pro {
     private(set) var isActive = SharedStore.shared.isPro
     private(set) var products: [Product] = []
     private(set) var problem: String?
+    private(set) var hasPurchase = false
+    private(set) var gift = Pro.savedGift
+    private static let giftKey = "gift"
+    private static var savedGift: Gift {
+        UserDefaults.standard.data(forKey: giftKey).flatMap { try? JSONDecoder().decode(Gift.self, from: $0) } ?? Gift()
+    }
     @ObservationIgnored private var updates: Task<Void, Never>?
 
     func start() async {
@@ -33,8 +39,30 @@ final class Pro {
             if case .verified(let transaction) = result, transaction.revocationDate == nil,
                [Self.yearly, Self.lifetime].contains(transaction.productID) { active = true }
         }
-        isActive = active
-        SharedStore.shared.isPro = active
+        hasPurchase = active
+        isActive = active || gift.isActive()
+        SharedStore.shared.isPro = isActive
+    }
+
+    /// Hạn dùng để hiện trong app; nil khi Pro đến từ App Store.
+    var giftText: String? {
+        guard !hasPurchase, gift.isActive() else { return nil }
+        if gift.isLifetime { return String(localized: "Trọn đời") }
+        return gift.until.map { String(localized: "Đến \($0.formatted(date: .abbreviated, time: .omitted))") }
+    }
+
+    func redeem(_ code: String) async -> Gift.Outcome {
+        var kind = GiftCode.find(code)
+        #if DEBUG
+        // Chỉ cho bài thử tự động, không có trong bản TestFlight hay App Store.
+        if GiftCode.clean(code) == "PUMSTESTPUMSTEST" { kind = .year }
+        #endif
+        let outcome = gift.redeem(code, kind: kind)
+        if outcome == .added {
+            UserDefaults.standard.set(try? JSONEncoder().encode(gift), forKey: Self.giftKey)
+            await refresh()
+        }
+        return outcome
     }
 
     func buy(_ product: Product) async {
@@ -73,6 +101,7 @@ struct ProView: View {
     @State private var opened = false
     @State private var choice: String?
     @State private var isBuying = false
+    @State private var showsCode = false
 
     private let papers: [Paper] = [.lam, .luc, .vang, .cam]
 
@@ -110,6 +139,7 @@ struct ProView: View {
         .background(.black)
         .presentationDragIndicator(.visible)
         .task { if pro.products.isEmpty { await pro.load() } }
+        .redeemCode(isPresented: $showsCode)
     }
 
     @ViewBuilder private var offers: some View {
@@ -147,6 +177,10 @@ struct ProView: View {
             }
         }
         if let problem = pro.problem { Text(problem).font(.footnote).foregroundStyle(.secondary) }
-        Button("Khôi phục giao dịch") { Task { await pro.restore() } }.buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary).frame(minHeight: 44)
+        HStack(spacing: 28) {
+            Button("Nhập mã") { showsCode = true }.frame(minHeight: 44)
+            Button("Khôi phục giao dịch") { Task { await pro.restore() } }.frame(minHeight: 44)
+        }
+        .buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary)
     }
 }

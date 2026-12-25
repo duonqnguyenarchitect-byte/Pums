@@ -58,6 +58,7 @@ final class Note {
 enum AppInfo {
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Pums"
     static let usesCloud = Bundle.main.object(forInfoDictionaryKey: "PumsCloud") as? String == "YES"
+    static let usesGiftCodes = Bundle.main.object(forInfoDictionaryKey: "PumsGiftCodes") as? String == "YES"
     static let cloudContainer = Bundle.main.object(forInfoDictionaryKey: "PumsCloudContainer") as? String ?? ""
 }
 

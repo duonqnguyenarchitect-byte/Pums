@@ -13,5 +13,9 @@ DEVELOPMENT_TEAM =
 // NO:  lưu trên máy, chạy được với Apple ID miễn phí.
 PUMS_CLOUD = NO
 
+// YES: nhận mã tặng của Pums. Chỉ dành cho bản thử nội bộ (Tools/testflight.sh tự bật).
+// Bản nộp App Store phải để NO, vì Apple không cho mở khoá bằng mã riêng.
+PUMS_GIFT_CODES = NO
+
 // Mã app và Team ID thật nằm trong Local.xcconfig. File đó không đưa lên GitHub và ghi đè các dòng ở trên.
 #include? "Local.xcconfig"

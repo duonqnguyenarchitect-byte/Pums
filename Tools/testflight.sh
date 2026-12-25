@@ -13,7 +13,7 @@ fail() { echo "\n❌ $1\n"; grep -hE 'error:|error ' "$2" | sort -u | tail -12; 
 
 echo "1/2  Đóng gói và ký $APP, bản $BUILD. Mất vài phút..."
 xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' \
-  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" \
+  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" PUMS_GIFT_CODES=YES \
   > "$OUT/dong-goi.log" 2>&1 || fail "Chưa đóng gói được." "$OUT/dong-goi.log"
 echo "     Xong."
 
