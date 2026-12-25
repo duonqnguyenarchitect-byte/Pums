@@ -11,4 +11,4 @@ DEVELOPMENT_TEAM =
 
 // YES: iCloud + Đăng nhập với Apple (cần Apple Developer Program trả phí để chạy trên máy thật).
 // NO:  lưu trên máy, chạy được với Apple ID miễn phí.
-PUMS_CLOUD = YES
+PUMS_CLOUD = NO
