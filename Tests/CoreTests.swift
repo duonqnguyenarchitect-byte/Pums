@@ -1,0 +1,133 @@
+import XCTest
+@testable import PumsCore
+
+final class CoreTests: XCTestCase {
+    let body = "# Đi chợ\n○ Mua gạo nếp #tet\n✓ Lá dong\n• Đậu xanh\nXem [[Công thức]] nhé"
+
+    func testLinesHaveKinds() {
+        XCTAssertEqual(NoteText.lines(body).map(\.kind),
+                       [.heading, .todo(done: false), .todo(done: true), .bullet, .text])
+    }
+
+    func testTagsIgnoreHeadingsAndKeepVietnamese() {
+        XCTAssertEqual(NoteText.tags(in: "# Tiêu đề\n#Tết và #công-việc, a#b, #tết"), ["tết", "công-việc"])
+    }
+
+    func testLinks() { XCTAssertEqual(NoteText.links(in: body), ["Công thức"]) }
+
+    func testSetDoneAtIndex() {
+        let changed = NoteText.setDone(body, index: 1, text: "Mua gạo nếp #tet", done: true)
+        XCTAssertTrue(changed.contains("✓ Mua gạo nếp"))
+        XCTAssertEqual(NoteText.setDone(changed, index: 1, text: "Mua gạo nếp #tet", done: false), body)
+    }
+
+    func testSetDoneFollowsMovedLineAndIgnoresMissing() {
+        XCTAssertTrue(NoteText.setDone("mới\n" + body, index: 1, text: "Mua gạo nếp #tet", done: true).contains("✓ Mua gạo"))
+        XCTAssertEqual(NoteText.setDone(body, index: 1, text: "không có", done: true), body)
+    }
+
+    func testMarkdown() {
+        XCTAssertEqual(NoteText.markdown(title: "T", body: "○ a\n✓ b\n• c\n# d"), "# T\n\n- [ ] a\n- [x] b\n- c\n## d")
+    }
+
+    func testExtractKeepsOrderAndLimit() {
+        let text = "Bếp mở về phía đông. Trời đẹp. Bếp cần cửa sổ phía đông. Tôi đi ngủ. Bếp phía đông có nắng sớm."
+        let result = NoteText.extract(text, limit: 2)
+        XCTAssertEqual(result.count, 2)
+        XCTAssertEqual(result.first, "Bếp mở về phía đông.")
+        XCTAssertEqual(NoteText.extract("", limit: 3), [])
+    }
+
+    func testScoreIgnoresDiacritics() {
+        XCTAssertGreaterThan(NoteText.score(query: "dau xanh", title: "", body: body), 0.9)
+        XCTAssertEqual(NoteText.score(query: "máy bay", title: "Chợ", body: "rau"), 0)
+    }
+
+    func testScoreWorksWithoutSpacesBetweenWords() {
+        XCTAssertGreaterThan(NoteText.score(query: "会議", title: "", body: "明日の会議は十時からです"), 0.9)
+        XCTAssertGreaterThan(NoteText.score(query: "ประชุม", title: "", body: "พรุ่งนี้มีประชุมตอนเช้า"), 0.9)
+        XCTAssertGreaterThan(NoteText.score(query: "회의", title: "회의 메모", body: ""), 0.9)
+    }
+
+    func testFoldLevelsStopAtEnds() {
+        XCTAssertEqual(FoldLevel.gist.folded, .gist)
+        XCTAssertEqual(FoldLevel.open.unfolded, .open)
+        XCTAssertEqual(FoldLevel.gist.next, .open)
+    }
+
+    func testStoreOverlaysPendingTogglesUntilCleared() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SharedStore(root: root)
+        let id = UUID()
+        store.write([NoteSnapshot(id: id, title: "", body: "○ a\n○ b", paper: .cam, points: [], gist: "", pinned: false, updated: .now)])
+        store.enqueue(PendingToggle(noteID: id, index: 0, text: "a", done: true, date: Date(timeIntervalSince1970: 1)))
+        store.enqueue(PendingToggle(noteID: id, index: 0, text: "a", done: false, date: Date(timeIntervalSince1970: 2)))
+        store.enqueue(PendingToggle(noteID: id, index: 1, text: "b", done: true, date: Date(timeIntervalSince1970: 3)))
+        XCTAssertEqual(store.notes().first?.body, "○ a\n✓ b")
+        store.clear(store.pending().map(\.0))
+        XCTAssertEqual(store.notes().first?.body, "○ a\n○ b")
+    }
+
+    func testStoreFoldPresetRoute() {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SharedStore(root: root)
+        let id = UUID()
+        XCTAssertNil(store.foldLevel(for: id))
+        store.setFoldLevel(.gist, for: id)
+        XCTAssertEqual(store.foldLevel(for: id), .gist)
+        store.write([WidgetPreset(name: "A", paper: .luc)])
+        XCTAssertEqual(store.presets().first?.paper, .luc)
+        store.setRoute("pums://new")
+        XCTAssertEqual(store.takeRoute(), "pums://new")
+        XCTAssertNil(store.takeRoute())
+    }
+
+    func testOfficeFiles() throws {
+        let word = try XCTUnwrap(Data(base64Encoded: "UEsDBBQAAAAIAHBGmV3/SBGLkwAAAOsAAAARAAAAd29yZC9kb2N1bWVudC54bWyzsa/IzVEoSy0qzszPs1Uy1DNQsrezKbdKyU8uzU3NK1EASucVW5XbKpUrgcST8lMqQXQBiCgCESV2EZl5CskZhxfk2+iDuCCyCCENMsGquCAxOdVWqaAotTi1qCxVyU4h6eGuhXkoGvShpkKIALDuvNLcgCJ9iFwAkqF2vg93L01WyH24e2YJFkP0YQ7VR/jEDgBQSwECFAMUAAAACABwRpld/0gRi5MAAADrAAAAEQAAAAAAAAAAAAAAgAEAAAAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAEAAQA/AAAAwgAAAAAA"))
+        XCTAssertEqual(OfficeText.read(word), "Xin chào bạn\n• Mục một")
+        let slides = try XCTUnwrap(Data(base64Encoded: "UEsDBBQAAAAIAHBGmV0/DmyxOwAAAE8AAAAWAAAAcHB0L3NsaWRlcy9zbGlkZTEwLnhtbLMpsCrOSVGoyM3JK7YqsFUqUIKyE22VEpXsbBKtCkBEEYgosfM9tuHh7rmZNvogDogsApNAJfpgc+wAUEsDBBQAAAAIAHBGmV1zcjyYNwAAAEsAAAAVAAAAcHB0L3NsaWRlcy9zbGlkZTIueG1ssymwKs5JUajIzckrtiqwVSpQgrITbZUSlexsEq0KQEQRiCix80jMtNEHMUBkEZgESuuDzbADAFBLAQIUAxQAAAAIAHBGmV0/DmyxOwAAAE8AAAAWAAAAAAAAAAAAAACAAQAAAABwcHQvc2xpZGVzL3NsaWRlMTAueG1sUEsBAhQDFAAAAAgAcEaZXXNyPJg3AAAASwAAABUAAAAAAAAAAAAAAIABbwAAAHBwdC9zbGlkZXMvc2xpZGUyLnhtbFBLBQYAAAAAAgACAIcAAADZAAAAAAA="))
+        XCTAssertEqual(OfficeText.read(slides), "Hai\n\n\nMười")
+    }
+
+    func testDamagedOfficeFilesDoNotCrash() throws {
+        let word = try XCTUnwrap(Data(base64Encoded: "UEsDBBQAAAAIAHBGmV3/SBGLkwAAAOsAAAARAAAAd29yZC9kb2N1bWVudC54bWyzsa/IzVEoSy0qzszPs1Uy1DNQsrezKbdKyU8uzU3NK1EASucVW5XbKpUrgcST8lMqQXQBiCgCESV2EZl5CskZhxfk2+iDuCCyCCENMsGquCAxOdVWqaAotTi1qCxVyU4h6eGuhXkoGvShpkKIALDuvNLcgCJ9iFwAkqF2vg93L01WyH24e2YJFkP0YQ7VR/jEDgBQSwECFAMUAAAACABwRpld/0gRi5MAAADrAAAAEQAAAAAAAAAAAAAAgAEAAAAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAEAAQA/AAAAwgAAAAAA"))
+        XCTAssertNil(OfficeText.read(Data()))
+        XCTAssertNil(OfficeText.read(Data("không phải zip".utf8)))
+        for index in word.indices {
+            var broken = word
+            broken[index] ^= 0xFF
+            _ = OfficeText.read(broken)
+            _ = OfficeText.read(word.prefix(index))
+        }
+    }
+
+    func testHabitsRankButDoNotOverrule() {
+        var habits = Habits()
+        let often = UUID(), rare = UUID()
+        XCTAssertNil(habits.peak)
+        for _ in 0..<10 {
+            habits.opened(note: often, tags: ["đọc"])
+            habits.worked(at: Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: .now)!)
+        }
+        XCTAssertGreaterThan(habits.boost(note: often, tags: ["đọc"]), habits.boost(note: rare, tags: []))
+        XCTAssertLessThanOrEqual(habits.boost(note: often, tags: ["đọc"]), 1.6)
+        XCTAssertEqual(habits.favouriteTags, ["đọc"])
+        XCTAssertTrue([8, 9].contains(habits.peak))
+        habits.isOn = false
+        XCTAssertEqual(habits.boost(note: often, tags: ["đọc"]), 1)
+    }
+
+    func testPlannerPlacesEveryTaskAndKeepsDueTimes() {
+        let line = NoteLine(index: 0, kind: .todo(done: false), text: "a")
+        var tasks = (1...7).map { PlanTask(id: $0, note: UUID(), noteTitle: "", line: line) }
+        tasks[6].due = .now
+        let result = Planner.assign(tasks, slots: [0, 1, 2], habits: Habits(), best: 1) { _ in 2 }
+        XCTAssertEqual(result.count, 7)
+        XCTAssertEqual(result[7], 2)
+        XCTAssertEqual(result.values.filter { $0 == 1 }.count, 4)
+        XCTAssertEqual(Planner.assign(tasks, slots: [], habits: Habits(), best: nil) { _ in nil }, [:])
+        XCTAssertEqual([3, 9, 14, 20].map(Planner.slot(hour:)), [2, 0, 1, 2])
+    }
+}

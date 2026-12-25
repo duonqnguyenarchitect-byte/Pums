@@ -1,0 +1,306 @@
+import SwiftData
+import SwiftUI
+
+struct LibraryView: View {
+    @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query(filter: #Predicate<Note> { $0.trashedAt == nil }, sort: \Note.updated, order: .reverse) private var notes: [Note]
+    @AppStorage("libraryFold") private var levelRaw = 0
+    @State private var search = ""
+    @State private var tag: String?
+    @State private var limit = 60
+    @GestureState private var pinch = 1.0
+    @Namespace private var space
+
+    private var level: FoldLevel { FoldLevel(rawValue: levelRaw) ?? .open }
+
+    private var shown: [Note] {
+        let query = search.trimmingCharacters(in: .whitespaces)
+        let found = notes.filter { note in
+            if let tag, !NoteText.tags(in: note.body).contains(tag) { return false }
+            guard !query.isEmpty else { return true }
+            return NoteText.plain(note.title + " " + (note.locked ? "" : note.body)).contains(NoteText.plain(query))
+        }
+        return found.filter(\.pinned) + found.filter { !$0.pinned }
+    }
+
+    private var tags: [String] {
+        let all = notes.filter { !$0.locked }.flatMap { NoteText.tags(in: $0.body) }
+        return Dictionary(grouping: all, by: \.self).sorted { ($0.value.count, $1.key) > ($1.value.count, $0.key) }.map(\.key)
+    }
+
+    var body: some View {
+        @Bindable var router = router
+        NavigationStack(path: $router.path) {
+            ScrollView {
+                VStack(spacing: 14) {
+                    if !tags.isEmpty { tagRow }
+                    if notes.isEmpty {
+                        empty
+                    } else if shown.isEmpty {
+                        ContentUnavailableView("Không thấy ghi chú nào", systemImage: "magnifyingglass",
+                                               description: Text("Thử từ khác, hoặc hỏi AI bằng một câu.")).padding(.top, 80)
+                    } else {
+                        sheets
+                    }
+                }
+                .padding(.bottom, 40)
+            }
+            .background(.black)
+            .simultaneousGesture(fold)
+            .sensoryFeedback(.impact(weight: .medium), trigger: levelRaw)
+            .navigationTitle(AppInfo.name)
+            .searchable(text: $search, prompt: "Tìm ghi chú")
+            .toolbar { toolbar }
+            .navigationDestination(for: UUID.self) { id in
+                if let note = notes.first(where: { $0.id == id }) {
+                    EditorView(note: note).navigationTransition(.zoom(sourceID: id, in: space))
+                }
+            }
+        }
+        .sheet(item: $router.sheet) { sheet in
+            switch sheet {
+            case .ask: AskView()
+            case .settings: SettingsView()
+            case .studio: WidgetStudioView()
+            case .pro: ProView()
+            }
+        }
+        #if DEBUG
+        .task { if notes.isEmpty, ProcessInfo.processInfo.arguments.contains("-samples") { Library.addSamples() } }
+        #endif
+    }
+
+    // MARK: Các tờ giấy
+
+    private var sheets: some View {
+        VStack(spacing: 16) {
+            Masonry(minimum: level == .open ? 160 : 320, spacing: level == .gist ? 6 : 10) {
+                ForEach(shown.prefix(limit)) { note in
+                    Button { router.path.append(note.id) } label: { NoteCard(note: note, level: level) }
+                        .buttonStyle(SheetPress())
+                        .matchedTransitionSource(id: note.id, in: space)
+                        .contextMenu { NoteActions(note: note) }
+                        // Chụm tay tới đâu, giấy ép xuống tới đó.
+                        .scaleEffect(y: reduceMotion ? 1 : min(max(1 - (1 - pinch) * 0.35, 0.8), 1.06), anchor: .top)
+                        .transition(.scale(scale: 0.9).combined(with: .opacity))
+                }
+            }
+            if shown.count > limit {
+                Button("Hiện thêm") { limit += 60 }.buttonStyle(.glass)
+            }
+        }
+        .padding(.horizontal, 14)
+        .animation(.spring(duration: 0.5, bounce: 0.22), value: levelRaw)
+        .animation(.smooth, value: shown.map(\.id))
+    }
+
+    private var fold: some Gesture {
+        MagnifyGesture()
+            .updating($pinch) { value, state, _ in state = value.magnification }
+            .onEnded { value in
+                if value.magnification < 0.82 { set(level.folded) }
+                if value.magnification > 1.2 { set(level.unfolded) }
+            }
+    }
+
+    private func set(_ new: FoldLevel) {
+        withAnimation(reduceMotion ? .smooth(duration: 0.2) : .spring(duration: 0.5, bounce: 0.22)) { levelRaw = new.rawValue }
+    }
+
+    private var tagRow: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(tags, id: \.self) { name in
+                    Button("#" + name) { withAnimation(.smooth) { tag = tag == name ? nil : name } }
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(tag == name ? .black : .white)
+                        .padding(.horizontal, 14).frame(minHeight: 36)
+                        .background(tag == name ? AnyShapeStyle(.white) : AnyShapeStyle(Paper.den.color), in: .capsule)
+                        .contentShape(.capsule)
+                        .accessibilityAddTraits(tag == name ? .isSelected : [])
+                }
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 14)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private var empty: some View {
+        VStack(spacing: 14) {
+            FoldGlyph(closed: 0)
+                .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                .frame(width: 72, height: 56)
+                .padding(.bottom, 14)
+            Text("Chưa có ghi chú nào").font(.title2.bold())
+            Text("Viết điều đầu tiên bạn đang nghĩ. Khi bài dài ra, chụm hai ngón để gấp lại.")
+                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Button("Viết ghi chú") { router.create() }
+                .buttonStyle(.glassProminent).foregroundStyle(.black).controlSize(.large).padding(.top, 8)
+            Button("Xem vài ghi chú mẫu") { withAnimation(.smooth) { Library.addSamples() } }
+                .buttonStyle(.plain).foregroundStyle(.secondary).frame(minHeight: 44)
+        }
+        .padding(.horizontal, 40).padding(.top, 110)
+    }
+
+    // MARK: Thanh công cụ
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button { set(level.next) } label: {
+                FoldGlyph(level: level)
+                    .stroke(.white, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+                    .frame(width: 20, height: 14)
+            }
+            .accessibilityLabel("Gấp tất cả, đang ở mức \(level.name)")
+            Button("Cài đặt", systemImage: "ellipsis") { router.sheet = .settings }
+        }
+        ToolbarItem(placement: .bottomBar) {
+            Button("Hỏi ghi chú", systemImage: "text.bubble") { router.sheet = .ask }
+        }
+        ToolbarSpacer(.fixed, placement: .bottomBar)
+        DefaultToolbarItem(kind: .search, placement: .bottomBar)
+        ToolbarSpacer(.fixed, placement: .bottomBar)
+        ToolbarItem(placement: .bottomBar) {
+            Menu {
+                ForEach(CaptureMode.allCases.reversed()) { mode in
+                    Button(mode.name, systemImage: mode.symbol) { router.create(mode) }
+                }
+            } label: {
+                Label("Ghi chú mới", systemImage: "plus")
+            } primaryAction: {
+                router.create()
+            }
+        }
+    }
+}
+
+// MARK: - Thẻ
+
+struct NoteCard: View {
+    var note: Note
+    var level: FoldLevel
+
+    var body: some View {
+        let snapshot = note.snapshot
+        Group {
+            if note.locked {
+                HStack {
+                    Text(note.title.isEmpty ? String(localized: "Ghi chú đã khoá") : note.title).font(.system(size: 17, weight: .semibold)).lineLimit(2)
+                    Spacer()
+                    Image(systemName: "lock.fill")
+                }
+                .foregroundStyle(note.paper.ink)
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    if level == .open, let data = note.drawing {
+                        DrawingPreview(data: data, dark: note.paper == .den).frame(maxHeight: 140)
+                    }
+                    if level == .open, let data = note.photos.first {
+                        PhotoThumb(data: data).frame(maxHeight: 160)
+                    }
+                    FoldedContent(note: snapshot, level: level)
+                }
+            }
+        }
+        .padding(.trailing, note.pinned ? 14 : 0)
+        .padding(level == .gist ? 14 : 16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background { SheetBackground(paper: note.paper, pinned: note.pinned) }
+        .contentShape(.contextMenuPreview, SheetShape(ear: note.pinned ? 26 : 0))
+    }
+}
+
+struct DrawingPreview: View {
+    var data: Data
+    var dark: Bool
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            if let image { Image(uiImage: image).resizable().scaledToFit() }
+        }
+        .task(id: "\(NoteText.fingerprint(data.base64EncodedString()))\(dark)") { image = DrawView.image(data, dark: dark) }
+        .accessibilityLabel("Hình vẽ")
+    }
+}
+
+struct SheetPress: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.spring(duration: 0.3, bounce: 0.4), value: configuration.isPressed)
+    }
+}
+
+/// Các thao tác dùng chung cho thẻ và trang viết.
+struct NoteActions: View {
+    @Environment(Router.self) private var router
+    @Environment(Pro.self) private var pro
+    var note: Note
+
+    var body: some View {
+        Button(note.pinned ? "Bỏ ghim" : "Ghim", systemImage: note.pinned ? "pin.slash" : "pin") {
+            withAnimation(.spring(duration: 0.4, bounce: 0.3)) { note.pinned.toggle() }
+            Library.sync()
+        }
+        Menu("Giấy", systemImage: "swatchpalette") {
+            Picker("Giấy", selection: Binding(get: { note.paper }, set: { choose($0) })) {
+                ForEach(Paper.allCases) { paper in
+                    Text(paper.isPro && !pro.isActive ? "\(paper.name) (Pro)" : paper.name).tag(paper)
+                }
+            }
+        }
+        Button(note.locked ? "Bỏ khoá" : "Khoá", systemImage: note.locked ? "lock.open" : "lock") {
+            Task {
+                // Bỏ khoá phải xác thực, nếu không ai cầm máy cũng mở được.
+                if note.locked { guard await Lock.unlock() else { return } }
+                withAnimation(.smooth) { note.locked.toggle() }
+                Library.sync()
+            }
+        }
+        Divider()
+        Button("Xoá", systemImage: "trash", role: .destructive) {
+            if router.path.last == note.id { router.path.removeLast() }
+            withAnimation(.smooth) { note.trashedAt = .now }
+            Reminder.cancel(note)
+            Library.sync()
+        }
+    }
+
+    private func choose(_ paper: Paper) {
+        guard !paper.isPro || pro.isActive else { router.sheet = .pro; return }
+        withAnimation(.smooth) { note.paper = paper }
+        Library.sync()
+    }
+}
+
+/// Xếp thẻ so le: thẻ kế tiếp vào cột đang ngắn nhất. Đổi số cột thì thẻ trượt tới chỗ mới.
+struct Masonry: Layout {
+    var minimum: CGFloat
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 360
+        return CGSize(width: width, height: frames(width, subviews).map(\.maxY).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, frame) in zip(subviews, frames(bounds.width, subviews)) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        }
+    }
+
+    private func frames(_ width: CGFloat, _ subviews: Subviews) -> [CGRect] {
+        let count = max(1, Int((width + spacing) / (minimum + spacing)))
+        let column = (width - spacing * CGFloat(count - 1)) / CGFloat(count)
+        var heights = [CGFloat](repeating: 0, count: count)
+        return subviews.map { view in
+            let index = heights.indices.min { heights[$0] < heights[$1] } ?? 0
+            let height = view.sizeThatFits(ProposedViewSize(width: column, height: nil)).height
+            defer { heights[index] += height + spacing }
+            return CGRect(x: CGFloat(index) * (column + spacing), y: heights[index], width: column, height: height)
+        }
+    }
+}

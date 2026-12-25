@@ -1,0 +1,152 @@
+import StoreKit
+import SwiftUI
+
+@MainActor @Observable
+final class Pro {
+    static let shared = Pro()
+    static let yearly = "pums.pro.yearly", lifetime = "pums.pro.lifetime"
+
+    private(set) var isActive = SharedStore.shared.isPro
+    private(set) var products: [Product] = []
+    private(set) var problem: String?
+    @ObservationIgnored private var updates: Task<Void, Never>?
+
+    func start() async {
+        guard updates == nil else { return }
+        updates = Task { [weak self] in
+            for await result in Transaction.updates {
+                if case .verified(let transaction) = result { await transaction.finish() }
+                await self?.refresh()
+            }
+        }
+        await refresh()
+        await load()
+    }
+
+    func load() async {
+        products = ((try? await Product.products(for: [Self.yearly, Self.lifetime])) ?? []).sorted { $0.price < $1.price }
+    }
+
+    func refresh() async {
+        var active = false
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result, transaction.revocationDate == nil,
+               [Self.yearly, Self.lifetime].contains(transaction.productID) { active = true }
+        }
+        isActive = active
+        SharedStore.shared.isPro = active
+    }
+
+    func buy(_ product: Product) async {
+        problem = nil
+        do {
+            switch try await product.purchase() {
+            case .success(.verified(let transaction)):
+                await transaction.finish()
+                await refresh()
+            case .success(.unverified): problem = String(localized: "App Store chưa xác nhận được giao dịch này.")
+            case .pending: problem = String(localized: "Giao dịch đang chờ duyệt.")
+            case .userCancelled: break
+            @unknown default: break
+            }
+        } catch {
+            problem = String(localized: "Chưa mua được. Thử lại nhé.")
+        }
+    }
+
+    func restore() async {
+        problem = nil
+        do {
+            try await AppStore.sync()
+            await refresh()
+            if !isActive { problem = String(localized: "Không thấy giao dịch Pro nào với Apple ID này.") }
+        } catch {
+            problem = String(localized: "Chưa khôi phục được. Thử lại nhé.")
+        }
+    }
+}
+
+struct ProView: View {
+    @Environment(Pro.self) private var pro
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var opened = false
+    @State private var choice: String?
+    @State private var isBuying = false
+
+    private let papers: [Paper] = [.lam, .luc, .vang, .cam]
+
+    var body: some View {
+        VStack(spacing: 22) {
+            HStack {
+                Spacer()
+                Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
+            }
+            Spacer(minLength: 0)
+            // Bốn tờ giấy màu xoè ra như quạt.
+            ZStack {
+                ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
+                    SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: 16)
+                        .frame(width: 128, height: 172)
+                        .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
+                        .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
+                }
+            }
+            .padding(.bottom, 12)
+            .accessibilityHidden(true)
+            .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
+
+            Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
+            Text("Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.")
+                .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Spacer(minLength: 0)
+            if pro.isActive {
+                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+            } else {
+                offers
+            }
+        }
+        .padding(24)
+        .background(.black)
+        .presentationDragIndicator(.visible)
+        .task { if pro.products.isEmpty { await pro.load() } }
+    }
+
+    @ViewBuilder private var offers: some View {
+        if pro.products.isEmpty {
+            Text("Chưa tải được giá từ App Store.").foregroundStyle(.secondary)
+            Button("Tải lại") { Task { await pro.load() } }.buttonStyle(.glass).controlSize(.large)
+        } else {
+            let selected = pro.products.first { $0.id == choice } ?? pro.products[0]
+            VStack(spacing: 10) {
+                ForEach(pro.products) { product in
+                    let isOn = product.id == selected.id
+                    Button { withAnimation(.snappy) { choice = product.id } } label: {
+                        HStack {
+                            Text(product.id == Pro.lifetime ? "Mua một lần" : "Theo năm").font(.headline)
+                            Spacer()
+                            Text(product.displayPrice).font(.headline).monospacedDigit()
+                        }
+                        .foregroundStyle(isOn ? .black : .white)
+                        .padding(18)
+                        .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Paper.den.color), in: .rect(cornerRadius: 18))
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+            Button {
+                Task { isBuying = true; await pro.buy(selected); isBuying = false }
+            } label: {
+                Text(selected.id == Pro.lifetime ? "Mua Pro" : "Đăng ký Pro").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass).controlSize(.extraLarge).disabled(isBuying)
+            if selected.id == Pro.yearly {
+                Text("Tự gia hạn mỗi năm. Huỷ bất cứ lúc nào trong Cài đặt.").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        if let problem = pro.problem { Text(problem).font(.footnote).foregroundStyle(.secondary) }
+        Button("Khôi phục giao dịch") { Task { await pro.restore() } }.buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary).frame(minHeight: 44)
+    }
+}

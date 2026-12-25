@@ -1,0 +1,81 @@
+name: Pums
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: vi
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Pums:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PUMS_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Entitlements/App-$(PUMS_CLOUD).entitlements
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: $(PUMS_APP_NAME)
+        CFBundleLocalizations: [vi, en, ko, ja, zh-Hans, es, th]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PUMS_BUNDLE_ID)
+            CFBundleURLSchemes: [pums]
+        PumsAppGroup: group.$(PUMS_BUNDLE_ID)
+        PumsCloudContainer: iCloud.$(PUMS_BUNDLE_ID)
+        PumsCloud: $(PUMS_CLOUD)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIBackgroundModes: [remote-notification]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Pums nghe giọng bạn để chép lời thành ghi chú.
+        NSSpeechRecognitionUsageDescription: Pums chuyển giọng nói, ghi âm và video thành chữ trong ghi chú.
+        NSCameraUsageDescription: Pums quét giấy tờ và lấy chữ vào ghi chú.
+        NSFaceIDUsageDescription: Mở những ghi chú bạn đã khoá.
+    dependencies:
+      - target: PumsWidgets
+  PumsWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PUMS_BUNDLE_ID).widgets
+        CODE_SIGN_ENTITLEMENTS: Entitlements/Widgets.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: Generated/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: $(PUMS_APP_NAME)
+        CFBundleLocalizations: [vi, en, ko, ja, zh-Hans, es, th]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        PumsAppGroup: group.$(PUMS_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+fileGroups: [Products.storekit, Config.xcconfig, README.md]
+schemes:
+  Pums:
+    build:
+      targets:
+        Pums: all
+    run:
+      config: Debug
+      storeKitConfiguration: Products.storekit

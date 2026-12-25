@@ -1,0 +1,69 @@
+{
+  "identifier": "9A1C04E7",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": true,
+      "internalID": "6700000001",
+      "localizations": [
+        {
+          "locale": "vi",
+          "displayName": "Pums Pro một lần",
+          "description": "Giấy màu và kiểu widget tự thiết kế."
+        },
+        {
+          "locale": "en_US",
+          "displayName": "Pums Pro Lifetime",
+          "description": "Coloured paper and custom widget styles."
+        }
+      ],
+      "productID": "pums.pro.lifetime",
+      "referenceName": "Pro một lần",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "vi",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21500001",
+      "localizations": [],
+      "name": "Pums Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "locale": "vi",
+              "displayName": "Pums Pro theo năm",
+              "description": "Giấy màu và kiểu widget tự thiết kế."
+            },
+            {
+              "locale": "en_US",
+              "displayName": "Pums Pro Yearly",
+              "description": "Coloured paper and custom widget styles."
+            }
+          ],
+          "productID": "pums.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Pro theo năm",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

@@ -1,0 +1,537 @@
+import LocalAuthentication
+import SwiftData
+import SwiftUI
+import UserNotifications
+
+struct EditorView: View {
+    @Bindable var note: Note
+    @Environment(Router.self) private var router
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query(filter: #Predicate<Note> { $0.trashedAt == nil }) private var notes: [Note]
+
+    @State private var controller = TextController()
+    @State private var level = FoldLevel.open
+    /// Ảnh của trang, chỉ tồn tại khi giấy đang gấp dở.
+    @State private var page: UIImage?
+    @State private var lastPage: UIImage?
+    @State private var progress = 0.0
+    @State private var pinchStart: FoldLevel?
+    @State private var sheet: Panel?
+    @State private var isOpen = false
+    @State private var original = ""
+    @FocusState private var titleFocused: Bool
+
+    enum Panel: Identifiable {
+        case speak, scan, draw, file, link, reminder, rewrite(Rewrite), photo(Int)
+        var id: String { String(describing: self) }
+    }
+
+    private var ink: Color { note.paper.ink }
+    private var isSettled: Bool { page == nil }
+
+    var body: some View {
+        Group {
+            if note.locked && !isOpen {
+                LockedView(note: note) { withAnimation(.smooth) { isOpen = true } }
+            } else {
+                content
+            }
+        }
+        .background(note.paper.page.ignoresSafeArea())
+        .environment(\.colorScheme, note.paper.scheme)
+        .toolbarColorScheme(note.paper.scheme, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !note.locked || isOpen {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    ShareLink(item: NoteText.markdown(title: note.title, body: note.body)) {
+                        Label("Chia sẻ", systemImage: "square.and.arrow.up")
+                    }
+                    Menu("Thêm", systemImage: "ellipsis") {
+                        Button("Nhắc tôi", systemImage: "bell") { sheet = .reminder }
+                        Button("Chụp hoặc thêm ảnh", systemImage: "camera") { sheet = .scan }
+                        Button("Nhập tệp", systemImage: "tray.and.arrow.down") { sheet = .file }
+                        Button("Vẽ", systemImage: "scribble") { sheet = .draw }
+                        NoteActions(note: note)
+                    }
+                }
+            }
+        }
+        .tint(ink)
+        .sheet(item: $sheet, content: panel)
+        .onAppear(perform: start)
+        .onDisappear(perform: close)
+        .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false } }
+        .onChange(of: note.body) { note.updated = .now }
+        .onChange(of: note.title) { note.updated = .now }
+    }
+
+    // MARK: Trang giấy
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            TextField("Tiêu đề", text: $note.title, axis: .vertical)
+                .font(.system(.title, weight: .bold))
+                .focused($titleFocused)
+                .submitLabel(.next)
+                .onChange(of: note.title) { _, new in
+                    // Return ở tiêu đề thì nhảy xuống bài.
+                    if new.contains("\n") {
+                        note.title = new.replacingOccurrences(of: "\n", with: "")
+                        controller.focus()
+                    }
+                }
+                .padding(.horizontal, 24).padding(.top, 4).padding(.bottom, 6)
+
+            if let data = note.drawing, level == .open {
+                Button { sheet = .draw } label: {
+                    DrawingPreview(data: data, dark: note.paper == .den).frame(maxHeight: 220).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(SheetPress()).padding(.horizontal, 24).padding(.bottom, 8)
+            }
+
+            if !note.photos.isEmpty, level == .open { photoStrip }
+
+            GeometryReader { area in
+                ZStack(alignment: .top) {
+                    NoteTextView(text: $note.body, ink: UIColor(ink), controller: controller, openLink: follow)
+                        .opacity(isSettled && level == .open ? 1 : 0)
+                        .allowsHitTesting(level == .open)
+                        .accessibilityHidden(level != .open)
+
+                    if page != nil || level != .open {
+                        VStack(alignment: .leading, spacing: 0) {
+                            if let page {
+                                PleatedSheet(progress: progress, size: area.size, paper: note.paper == .den ? note.paper.color : note.paper.page) {
+                                    Image(uiImage: page).resizable()
+                                }
+                            }
+                            folded.opacity(page == nil ? 1 : progress)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .clipped()
+            }
+            .frame(maxWidth: 720).frame(maxWidth: .infinity)
+        }
+        .foregroundStyle(ink)
+        .contentShape(.rect)
+        .simultaneousGesture(pinch)
+        .sensoryFeedback(.impact(weight: .medium), trigger: level)
+        .safeAreaInset(edge: .bottom) { bar }
+    }
+
+    private var photoStrip: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 10) {
+                ForEach(Array(note.photos.enumerated()), id: \.offset) { index, data in
+                    Button { sheet = .photo(index) } label: { PhotoThumb(data: data).frame(height: 130) }
+                        .buttonStyle(SheetPress())
+                        .contextMenu {
+                            Button("Xoá ảnh", systemImage: "trash", role: .destructive) {
+                                withAnimation(.smooth) { _ = note.photos.remove(at: index) }
+                            }
+                        }
+                }
+            }
+            .padding(.horizontal, 24)
+        }
+        .scrollIndicators(.hidden)
+        .padding(.bottom, 8)
+    }
+
+    private var folded: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                if note.points.isEmpty && note.gist.isEmpty {
+                    Text("Chưa có gì để gấp. Mở ra và viết vài dòng nhé.").foregroundStyle(ink.opacity(0.65))
+                } else if level == .gist {
+                    Text(note.gist).font(.system(.largeTitle, weight: .semibold)).lineSpacing(4)
+                } else {
+                    ForEach(Array(note.points.enumerated()), id: \.offset) { _, point in
+                        Text(point).font(.system(.title3, weight: .medium)).lineSpacing(3)
+                    }
+                }
+            }
+            .id("\(level.rawValue)\(note.foldedFrom)\(note.foldedByAI)")
+            .transition(.blurReplace)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 24).padding(.top, 16)
+            .textSelection(.enabled)
+        }
+        .animation(.smooth, value: note.foldedByAI)
+    }
+
+    // MARK: Gấp
+
+    private var pinch: some Gesture {
+        MagnifyGesture()
+            .onChanged { value in
+                if pinchStart == nil { pinchStart = level }
+                if pinchStart == .open, value.magnification < 1 {
+                    guard prepare() else { return }
+                    progress = min((1 - value.magnification) * 1.5, 1)
+                } else if pinchStart == .points, value.magnification > 1, let lastPage {
+                    if page == nil { page = lastPage; progress = 1 }
+                    progress = max(1 - (value.magnification - 1) * 0.9, 0)
+                }
+            }
+            .onEnded { value in
+                defer { pinchStart = nil }
+                switch pinchStart {
+                case .open where page != nil: finish(progress > 0.3 ? .points : .open)
+                case .points where value.magnification > 1: finish(value.magnification > 1.25 ? .open : .points)
+                case .points where value.magnification < 0.82: go(to: .gist)
+                case .gist where value.magnification > 1.2: go(to: .points)
+                default: break
+                }
+            }
+    }
+
+    private func go(to target: FoldLevel) {
+        guard target != level else { return }
+        if level == .open {
+            guard prepare() else { return }
+            finish(target)
+        } else if target == .open {
+            page = lastPage
+            progress = 1
+            finish(.open)
+        } else {
+            withAnimation(.spring(duration: 0.45, bounce: 0.2)) { level = target }
+        }
+    }
+
+    /// Chụp trang và gấp nội dung trước khi giấy bắt đầu chuyển động.
+    private func prepare() -> Bool {
+        guard page == nil else { return true }
+        titleFocused = false
+        controller.resign()
+        guard let image = controller.image() else { return false }
+        note.foldLocally()
+        page = image
+        lastPage = image
+        progress = 0
+        Task { await Intelligence.fold(note) }
+        return true
+    }
+
+    private func finish(_ target: FoldLevel) {
+        let end = target == .open ? 0.0 : 1.0
+        let motion: Animation = reduceMotion ? .linear(duration: 0.15) : .spring(duration: 0.6, bounce: 0.14)
+        if target != .open { level = target }
+        withAnimation(motion, completionCriteria: .logicallyComplete) {
+            progress = end
+        } completion: {
+            level = target
+            page = nil
+        }
+    }
+
+    // MARK: Thanh dưới
+
+    @ViewBuilder private var bar: some View {
+        GlassEffectContainer(spacing: 10) {
+            if controller.isEditing {
+                HStack(spacing: 0) {
+                    tool("Việc cần làm", "checklist") { controller.togglePrefix(NoteText.todo) }
+                    tool("Gạch đầu dòng", "list.bullet") { controller.togglePrefix(NoteText.bullet) }
+                    tool("Tiêu đề mục", "textformat.size") { controller.togglePrefix(NoteText.heading) }
+                    tool("Liên kết", "link") { sheet = .link }
+                    tool("Nói", "waveform") { sheet = .speak }
+                    tool("Quét thành chữ", "doc.viewfinder") { sheet = .scan }
+                    tool("Ẩn bàn phím", "keyboard.chevron.compact.down") { controller.resign() }
+                }
+                .glassEffect(.regular.interactive(), in: .capsule)
+            } else {
+                HStack(spacing: 10) {
+                    HStack(spacing: 0) {
+                        ForEach(FoldLevel.allCases) { item in
+                            Button { go(to: item) } label: {
+                                FoldGlyph(level: item)
+                                    .stroke(ink.opacity(item == level ? 1 : 0.45),
+                                            style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+                                    .frame(width: 22, height: 15)
+                                    .frame(width: 60, height: 48)
+                                    .background { if item == level { Capsule().fill(ink.opacity(0.14)).padding(4) } }
+                                    .contentShape(.rect)
+                            }
+                            .accessibilityLabel(item.name)
+                            .accessibilityAddTraits(item == level ? .isSelected : [])
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!isSettled)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+
+                    Menu {
+                        ForEach(Rewrite.forNotes) { kind in
+                            Button(kind.name, systemImage: kind.symbol) { sheet = .rewrite(kind) }
+                        }
+                        TranslateMenu { sheet = .rewrite($0) }
+                    } label: {
+                        Image(systemName: "wand.and.sparkles").font(.system(size: 19)).frame(width: 48, height: 48)
+                    }
+                    .accessibilityLabel("Nhờ AI sửa")
+                    .disabled(note.body.isEmpty)
+                    .glassEffect(.regular.interactive(), in: .circle)
+                }
+            }
+        }
+        .foregroundStyle(ink)
+        .padding(.bottom, 8)
+        .animation(.snappy, value: controller.isEditing)
+    }
+
+    private func tool(_ name: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 18)).frame(width: 46, height: 48).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(name)
+    }
+
+    @ViewBuilder private func panel(_ panel: Panel) -> some View {
+        switch panel {
+        case .speak: SpeakView(insert: insert)
+        case .scan: PhotoDesk(insert: insert) { note.photos += $0 }
+        case .photo(let index):
+            PhotoDesk(insert: insert, open: note.photos.indices.contains(index) ? UIImage(data: note.photos[index]) : nil) { edited in
+                if let photo = edited.first, note.photos.indices.contains(index) { note.photos[index] = photo }
+            }
+        case .draw: DrawView(data: $note.drawing)
+        case .file: ImportView(finish: imported)
+        case .reminder: ReminderView(note: note)
+        case .rewrite(let kind): RewriteView(note: note, kind: kind)
+        case .link:
+            LinkPicker(notes: notes.filter { $0.id != note.id && !$0.title.isEmpty }) { controller.insert("[[\($0)]] ") }
+        }
+    }
+
+    // MARK: Việc nhỏ
+
+    /// Chữ từ tệp vào bài, rồi trang tự gấp thành ý chính.
+    private func imported(_ file: ImportedText) {
+        if note.title.isEmpty { note.title = file.title }
+        insert(file.text)
+        Task {
+            try? await Task.sleep(for: .seconds(0.9))
+            go(to: .points)
+        }
+    }
+
+    private func start() {
+        let tags = note.locked ? [] : NoteText.tags(in: note.body)
+        SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
+        original = note.fingerprint
+        switch router.takeCapture(for: note.id) {
+        case .write: Task { try? await Task.sleep(for: .milliseconds(450)); titleFocused = true }
+        case .speak: sheet = .speak
+        case .scan: sheet = .scan
+        case .draw: sheet = .draw
+        case .file: sheet = .file
+        case nil: break
+        }
+    }
+
+    private func close() {
+        if note.fingerprint != original { SharedStore.shared.learn { $0.worked() } }
+        // Khi mở một liên kết, trang này vẫn nằm trong đường dẫn.
+        guard !router.path.contains(note.id), note.trashedAt == nil else { return }
+        if note.isBlank {
+            Library.context.delete(note)
+        } else {
+            note.foldLocally()
+            Task {
+                await Intelligence.fold(note)
+                Library.sync()
+            }
+        }
+        Library.sync()
+    }
+
+    private func insert(_ text: String) {
+        note.body += note.body.isEmpty || note.body.hasSuffix("\n") ? text : "\n" + text
+    }
+
+    private func follow(_ title: String) {
+        if let target = notes.first(where: { NoteText.plain($0.title) == NoteText.plain(title) }) {
+            if target.id != note.id { router.path.append(target.id) }
+        } else {
+            router.create(title: title)
+        }
+    }
+}
+
+// MARK: - Khoá
+
+enum Lock {
+    @MainActor
+    static func unlock() async -> Bool {
+        let context = LAContext()
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) else { return false }
+        return (try? await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Mở ghi chú đã khoá"))) ?? false
+    }
+}
+
+private struct LockedView: View {
+    var note: Note
+    var opened: () -> Void
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "lock.fill").font(.system(size: 44))
+            Text(note.title.isEmpty ? String(localized: "Ghi chú đã khoá") : note.title).font(.title2.bold()).multilineTextAlignment(.center)
+            Button("Mở khoá") { Task { await unlock() } }.buttonStyle(.glass).controlSize(.large)
+        }
+        .foregroundStyle(note.paper.ink)
+        .padding(40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task { await unlock() }
+    }
+
+    private func unlock() async { if await Lock.unlock() { opened() } }
+}
+
+// MARK: - Nhắc
+
+enum Reminder {
+    static func cancel(_ note: Note) {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [note.id.uuidString])
+        note.reminder = nil
+    }
+
+    /// false khi người dùng chưa cho phép thông báo.
+    @MainActor
+    static func set(_ note: Note, at date: Date) async -> Bool {
+        let center = UNUserNotificationCenter.current()
+        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+        let content = UNMutableNotificationContent()
+        // Ghi chú khoá thì không để lộ nội dung ra màn hình chính.
+        content.title = note.locked ? AppInfo.name : note.snapshot.displayTitle
+        content.body = note.locked ? String(localized: "Bạn có một lời nhắc.") : note.gist
+        content.sound = .default
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+        guard (try? await center.add(UNNotificationRequest(identifier: note.id.uuidString, content: content, trigger: trigger))) != nil
+        else { return false }
+        note.reminder = date
+        return true
+    }
+}
+
+private struct ReminderView: View {
+    var note: Note
+    @Environment(\.dismiss) private var dismiss
+    @State private var date = Date.now.addingTimeInterval(3_600)
+    @State private var denied = false
+
+    var body: some View {
+        NavigationStack {
+            VStack {
+                DatePicker("Thời điểm", selection: $date, in: Date.now...).datePickerStyle(.graphical).labelsHidden()
+                if denied {
+                    Text("Cho phép thông báo trong Cài đặt để nhận lời nhắc.").foregroundStyle(.secondary)
+                }
+                if note.reminder != nil {
+                    Button("Bỏ lời nhắc", role: .destructive) { Reminder.cancel(note); dismiss() }.frame(minHeight: 44)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 20)
+            .navigationTitle("Nhắc tôi")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Đặt nhắc", systemImage: "checkmark") {
+                        Task { if await Reminder.set(note, at: date) { dismiss() } else { withAnimation { denied = true } } }
+                    }
+                }
+            }
+        }
+        .presentationDetents([.large])
+        .onAppear { if let old = note.reminder, old > .now { date = old } }
+    }
+}
+
+// MARK: - Liên kết
+
+private struct LinkPicker: View {
+    var notes: [Note]
+    var pick: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+
+    var body: some View {
+        NavigationStack {
+            List(notes.filter { search.isEmpty || NoteText.plain($0.title).contains(NoteText.plain(search)) }) { note in
+                Button(note.title) { pick(note.title); dismiss() }.foregroundStyle(.primary)
+            }
+            .overlay {
+                if notes.isEmpty {
+                    ContentUnavailableView("Chưa có ghi chú khác", systemImage: "link", description: Text("Cần một ghi chú có tiêu đề để liên kết tới."))
+                }
+            }
+            .searchable(text: $search, prompt: "Tìm ghi chú")
+            .navigationTitle("Liên kết tới")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+// MARK: - Nhờ AI sửa
+
+private struct RewriteView: View {
+    var note: Note
+    var kind: Rewrite
+    @Environment(\.dismiss) private var dismiss
+    @State private var result = ""
+    @State private var problem: String?
+    @State private var isDone = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                Text(problem ?? (result.isEmpty ? String(localized: "Đang viết") : result))
+                    .foregroundStyle(result.isEmpty ? .secondary : .primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(24)
+                    .contentTransition(.opacity)
+                    .animation(.smooth, value: result)
+            }
+            .navigationTitle(kind.name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Bỏ", systemImage: "xmark") { dismiss() } }
+                if isDone {
+                    ToolbarItemGroup(placement: .confirmationAction) {
+                        if !kind.appends { Button("Chèn xuống dưới", systemImage: "text.append") { append() } }
+                        Button(kind.appends ? "Thêm vào bài" : "Thay cả bài", systemImage: "checkmark") {
+                            if kind.appends { append() } else { note.body = result; dismiss() }
+                        }
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .task {
+            if let reason = Intelligence.problem { problem = reason; return }
+            do {
+                for try await part in Intelligence.rewrite(note.body, as: kind) { result = part.content }
+                isDone = !result.isEmpty
+            } catch {
+                problem = Intelligence.message(for: error)
+                result = ""
+            }
+        }
+    }
+
+    private func append() {
+        note.body += "\n" + result
+        dismiss()
+    }
+}

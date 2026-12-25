@@ -1,0 +1,165 @@
+import Foundation
+import NaturalLanguage
+
+/// Ba mức gấp dùng chung cho trang viết, thư viện và widget.
+enum FoldLevel: Int, Codable, CaseIterable, Identifiable {
+    case open, points, gist
+    var id: Int { rawValue }
+
+    var name: String {
+        switch self {
+        case .open: String(localized: "Toàn bài")
+        case .points: String(localized: "Ý chính")
+        case .gist: String(localized: "Một câu")
+        }
+    }
+
+    var folded: FoldLevel { FoldLevel(rawValue: rawValue + 1) ?? .gist }
+    var unfolded: FoldLevel { FoldLevel(rawValue: rawValue - 1) ?? .open }
+    /// Vòng lặp cho nút gấp trên widget.
+    var next: FoldLevel { FoldLevel(rawValue: (rawValue + 1) % 3) ?? .open }
+}
+
+struct NoteLine: Equatable, Identifiable {
+    enum Kind: Equatable { case heading, todo(done: Bool), bullet, text }
+    var index: Int
+    var kind: Kind
+    var text: String
+    var id: Int { index }
+
+    var isTodo: Bool { if case .todo = kind { true } else { false } }
+    var isDone: Bool { kind == .todo(done: true) }
+}
+
+/// Nội dung ghi chú là chữ thuần; đầu dòng quyết định kiểu dòng.
+enum NoteText {
+    static let todo = "○ "
+    static let done = "✓ "
+    static let bullet = "• "
+    static let heading = "# "
+
+    // MARK: Đọc
+
+    static func lines(_ body: String) -> [NoteLine] {
+        body.components(separatedBy: "\n").enumerated().map { index, raw in
+            for (prefix, kind) in [(todo, NoteLine.Kind.todo(done: false)), (done, .todo(done: true)),
+                                   (bullet, .bullet), (heading, .heading)] where raw.hasPrefix(prefix) {
+                return NoteLine(index: index, kind: kind, text: String(raw.dropFirst(prefix.count)))
+            }
+            return NoteLine(index: index, kind: .text, text: raw)
+        }
+    }
+
+    static func tags(in body: String) -> [String] {
+        unique(matches(#"(?<![\p{L}\p{N}#])#([\p{L}\p{N}_-]+)"#, in: body).map { $0.lowercased() })
+    }
+
+    static func links(in body: String) -> [String] {
+        unique(matches(#"\[\[([^\[\]\n]+)\]\]"#, in: body).map { $0.trimmingCharacters(in: .whitespaces) })
+    }
+
+    // MARK: Sửa
+
+    /// Đặt trạng thái một việc. Ưu tiên đúng vị trí; nếu bài đã đổi thì tìm việc cùng nội dung.
+    static func setDone(_ body: String, index: Int, text: String, done isDone: Bool) -> String {
+        var raw = body.components(separatedBy: "\n")
+        let parsed = lines(body)
+        let target = parsed.first { $0.index == index && $0.isTodo && $0.text == text }
+            ?? parsed.first { $0.isTodo && $0.text == text }
+        guard let target else { return body }
+        raw[target.index] = (isDone ? done : todo) + target.text
+        return raw.joined(separator: "\n")
+    }
+
+    // MARK: Xuất
+
+    static func markdown(title: String, body: String) -> String {
+        let content = lines(body).map { line in
+            switch line.kind {
+            case .heading: "## " + line.text
+            case .todo(let done): (done ? "- [x] " : "- [ ] ") + line.text
+            case .bullet: "- " + line.text
+            case .text: line.text
+            }
+        }.joined(separator: "\n")
+        return title.isEmpty ? content : "# \(title)\n\n\(content)"
+    }
+
+    // MARK: Gấp không cần AI
+
+    /// Chọn các câu tiêu biểu có sẵn trong bài. Dùng khi máy không có Apple Intelligence.
+    static func extract(_ body: String, limit: Int) -> [String] {
+        let sentences = lines(body).filter { $0.kind != .heading }.flatMap { split($0.text) }
+        guard sentences.count > limit else { return sentences }
+
+        var frequency: [String: Int] = [:]
+        for word in sentences.flatMap(words) { frequency[word, default: 0] += 1 }
+        let scored = sentences.enumerated().map { index, sentence -> (Int, Double) in
+            let list = words(sentence)
+            guard !list.isEmpty else { return (index, 0) }
+            let weight = list.reduce(0.0) { $0 + Double(frequency[$1] ?? 0) } / pow(Double(list.count), 0.6)
+            return (index, weight * (index == 0 ? 1.5 : 1))
+        }
+        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0).sorted().map { sentences[$0] }
+    }
+
+    // MARK: Tìm
+
+    /// Điểm khớp giữa câu hỏi và ghi chú, không phân biệt dấu.
+    static func score(query: String, title: String, body: String) -> Double {
+        let wanted = Set(words(query))
+        guard !wanted.isEmpty else { return 0 }
+        let inTitle = matcher(title), inBody = matcher(body)
+        let hits = wanted.reduce(0.0) { $0 + (inTitle($1) ? 2 : 0) + (inBody($1) ? 1 : 0) }
+        return hits / Double(wanted.count)
+    }
+
+    /// Chữ viết liền có thể bị tách khác nhau tuỳ câu, nên với chúng chỉ cần chuỗi xuất hiện trong bài.
+    private static func matcher(_ text: String) -> (String) -> Bool {
+        let list = Set(words(text)), whole = plain(text)
+        return { word in list.contains(word) || (isUnspaced(word) && whole.contains(word)) }
+    }
+
+    private static func isUnspaced(_ text: String) -> Bool { text.unicodeScalars.contains { $0.value >= 0x0E00 } }
+
+    /// Dấu vân tay ổn định giữa các lần chạy, để biết bản gấp còn khớp nội dung không.
+    static func fingerprint(_ text: String) -> String {
+        var hash: UInt64 = 0xcbf2_9ce4_8422_2325
+        for byte in text.utf8 { hash = (hash ^ UInt64(byte)) &* 0x100_0000_01b3 }
+        return String(hash, radix: 16)
+    }
+
+    static func plain(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "vi"))
+            .replacingOccurrences(of: "đ", with: "d").replacingOccurrences(of: "Đ", with: "d")
+    }
+
+    static func words(_ text: String) -> [String] {
+        plain(text).components(separatedBy: CharacterSet.alphanumerics.inverted.subtracting(.nonBaseCharacters)).flatMap { run -> [String] in
+            // Trung, Nhật, Thái viết liền nên phải nhờ hệ thống tách từ.
+            guard isUnspaced(run) else { return run.count > 1 ? [run] : [] }
+            let tokenizer = NLTokenizer(unit: .word)
+            tokenizer.string = run
+            return tokenizer.tokens(for: run.startIndex..<run.endIndex).map { String(run[$0]) }
+        }
+    }
+
+    private static func split(_ text: String) -> [String] {
+        let tokenizer = NLTokenizer(unit: .sentence)
+        tokenizer.string = text
+        return tokenizer.tokens(for: text.startIndex..<text.endIndex)
+            .map { text[$0].trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+    }
+
+    private static func matches(_ pattern: String, in text: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        return regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap {
+            Range($0.range(at: 1), in: text).map { String(text[$0]) }
+        }
+    }
+
+    private static func unique(_ items: [String]) -> [String] {
+        var seen = Set<String>()
+        return items.filter { seen.insert($0).inserted }
+    }
+}

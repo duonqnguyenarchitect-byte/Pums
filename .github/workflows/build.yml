@@ -1,0 +1,41 @@
+name: Build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test lõi
+        run: swift test
+      - name: Build app và widget
+        if: always()
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build -project Pums.xcodeproj -scheme Pums -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO PUMS_CLOUD=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
+      - name: Chụp màn hình
+        run: |
+          mkdir -p shots
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Pums.app
+          xcrun simctl launch "$ID" com.example.pums -samples; sleep 12
+          xcrun simctl io "$ID" screenshot shots/1-mo-dau.png
+          xcrun simctl terminate "$ID" com.example.pums || true
+          xcrun simctl launch "$ID" com.example.pums -samples -welcomed YES; sleep 8
+          xcrun simctl io "$ID" screenshot shots/2-thu-vien.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ket-qua
+          path: |
+            build.log
+            shots

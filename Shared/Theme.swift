@@ -1,0 +1,187 @@
+import SwiftUI
+
+extension Paper {
+    /// Màu của tờ giấy khi nằm trên nền đen.
+    var color: Color {
+        switch self {
+        case .den: Color(red: 0.11, green: 0.11, blue: 0.115)
+        case .trang: Color(red: 0.96, green: 0.96, blue: 0.965)
+        case .cam: Color(red: 1.0, green: 0.55, blue: 0.33)
+        case .vang: Color(red: 1.0, green: 0.83, blue: 0.33)
+        case .luc: Color(red: 0.62, green: 0.84, blue: 0.51)
+        case .lam: Color(red: 0.58, green: 0.72, blue: 1.0)
+        }
+    }
+
+    /// Màu khi giấy mở ra kín màn hình. Giấy đen hoà hẳn vào nền.
+    var page: Color { self == .den ? .black : color }
+    var ink: Color { self == .den ? .white : .black }
+    var scheme: ColorScheme { self == .den ? .dark : .light }
+    /// Đen và trắng miễn phí; giấy màu thuộc Pro.
+    var isPro: Bool { self != .den && self != .trang }
+}
+
+/// Tờ giấy. Khi ghim, góc trên bên phải được gấp xuống.
+struct SheetShape: Shape {
+    var ear: CGFloat = 0
+    var radius: CGFloat = 20
+    var animatableData: CGFloat {
+        get { ear }
+        set { ear = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let r = max(min(radius, rect.height / 2, rect.width / 2), 0.01)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX + r, y: rect.minY))
+        if ear > 1 {
+            path.addLine(to: CGPoint(x: rect.maxX - ear, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + ear))
+        } else {
+            path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.maxY), radius: r)
+        }
+        path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.maxY), radius: r)
+        path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.minY), radius: r)
+        path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.minY), radius: r)
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Phần giấy gập xuống ở góc ghi chú đã ghim.
+struct EarShape: Shape {
+    var ear: CGFloat
+    var animatableData: CGFloat {
+        get { ear }
+        set { ear = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let soft = min(ear * 0.3, 6)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.maxX - ear, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + ear))
+        path.addLine(to: CGPoint(x: rect.maxX - ear + soft, y: rect.minY + ear))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX - ear, y: rect.minY + ear - soft),
+                          control: CGPoint(x: rect.maxX - ear, y: rect.minY + ear))
+        path.closeSubpath()
+        return path
+    }
+}
+
+struct SheetBackground: View {
+    var paper: Paper
+    var pinned = false
+    var radius: CGFloat = 20
+
+    var body: some View {
+        let ear: CGFloat = pinned ? 26 : 0
+        SheetShape(ear: ear, radius: radius)
+            .fill(paper.color)
+            .overlay { EarShape(ear: ear).fill(paper.ink.opacity(0.22)) }
+    }
+}
+
+/// Ký hiệu nếp gấp: tờ phẳng, gấp chữ Z, rồi khép lại thành một vạch.
+struct FoldGlyph: Shape {
+    var closed: CGFloat
+
+    init(level: FoldLevel) { closed = CGFloat(level.rawValue) / 2 }
+    init(closed: CGFloat) { self.closed = closed }
+
+    var animatableData: CGFloat {
+        get { closed }
+        set { closed = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let half = rect.height / 2 * (1 - closed)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.midY - half))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY - half))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.midY + half))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY + half))
+        return path
+    }
+}
+
+/// Nội dung một ghi chú ở mức gấp cho trước. Thẻ trong app và widget dùng chung.
+struct FoldedContent: View {
+    var note: NoteSnapshot
+    var level: FoldLevel
+    var limit = 8
+    var scale = 1.0
+    var showsTitle = true
+    /// Widget: chạm được vào từng việc.
+    var interactive = false
+
+    private var lines: [NoteLine] {
+        let all = NoteText.lines(note.body).filter { !$0.text.isEmpty }
+        // Không lặp lại dòng đầu khi nó đang làm tiêu đề.
+        return Array((note.title.isEmpty && showsTitle ? all.dropFirst() : all[...]).prefix(limit))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6 * scale) {
+            if showsTitle, level != .gist || note.gist.isEmpty {
+                Text(note.displayTitle)
+                    .font(.system(size: 17 * scale, weight: .semibold))
+                    .lineLimit(level == .gist ? 2 : 3)
+            }
+            switch level {
+            case .open:
+                ForEach(lines) { line($0) }
+            case .points:
+                ForEach(Array(note.points.prefix(limit).enumerated()), id: \.offset) { _, point in
+                    Text(point)
+                        .font(.system(size: 15 * scale))
+                        .foregroundStyle(note.paper.ink.opacity(0.78))
+                        .lineLimit(3)
+                }
+            case .gist:
+                if !note.gist.isEmpty {
+                    Text(note.gist)
+                        .font(.system(size: 17 * scale, weight: .medium))
+                        .lineLimit(interactive ? 6 : 2)
+                }
+            }
+        }
+        .foregroundStyle(note.paper.ink)
+        .multilineTextAlignment(.leading)
+    }
+
+    @ViewBuilder private func line(_ line: NoteLine) -> some View {
+        let faded = note.paper.ink.opacity(0.78)
+        switch line.kind {
+        case .todo(let done):
+            if interactive {
+                Button(intent: ToggleTodoIntent(note: note.id, line: line)) { todo(line, done: done) }
+                    .buttonStyle(.plain)
+            } else {
+                todo(line, done: done)
+            }
+        case .heading:
+            Text(line.text).font(.system(size: 15 * scale, weight: .semibold)).lineLimit(1)
+        case .bullet:
+            HStack(alignment: .firstTextBaseline, spacing: 7 * scale) {
+                Circle().frame(width: 4 * scale, height: 4 * scale).offset(y: -4 * scale)
+                Text(line.text).lineLimit(2)
+            }
+            .font(.system(size: 15 * scale)).foregroundStyle(faded)
+        case .text:
+            Text(line.text).font(.system(size: 15 * scale)).foregroundStyle(faded).lineLimit(4)
+        }
+    }
+
+    private func todo(_ line: NoteLine, done: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8 * scale) {
+            Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                .contentTransition(.symbolEffect(.replace))
+            Text(line.text).strikethrough(done).lineLimit(2)
+        }
+        .font(.system(size: 15 * scale))
+        .foregroundStyle(note.paper.ink.opacity(done ? 0.55 : 0.9))
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(done ? "Đã xong" : "Chưa xong")
+    }
+}

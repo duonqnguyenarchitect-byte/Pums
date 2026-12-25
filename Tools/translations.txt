@@ -1,0 +1,288 @@
+# vi | en | ko | ja | zh-Hans | es | th
+Ghi chú|Note|메모|メモ|笔记|Nota|โน้ต
+Kiểu widget|Widget style|위젯 스타일|ウィジェットのスタイル|小组件样式|Estilo del widget|สไตล์วิดเจ็ต
+Mức gấp|Fold level|접기 단계|折りたたみ|折叠程度|Nivel de plegado|ระดับการพับ
+Toàn bài|Full note|전체|全文|全文|Nota completa|ทั้งหมด
+Ý chính|Key points|핵심|要点|要点|Puntos clave|ประเด็นหลัก
+Một câu|One line|한 문장|ひとこと|一句话|Una frase|หนึ่งประโยค
+Chọn ghi chú, mức gấp và kiểu.|Choose a note, fold level and style.|메모, 접기 단계, 스타일을 선택하세요.|メモ、折りたたみ、スタイルを選びます。|选择笔记、折叠程度和样式。|Elige nota, nivel de plegado y estilo.|เลือกโน้ต ระดับการพับ และสไตล์
+Kiểu|Style|스타일|スタイル|样式|Estilo|สไตล์
+Một ghi chú biết gấp, ngay trên màn hình chính.|A note that folds, right on your Home Screen.|홈 화면에서 접히는 메모.|ホーム画面で折りたためるメモ。|主屏幕上可以折叠的笔记。|Una nota que se pliega en tu pantalla de inicio.|โน้ตที่พับได้บนหน้าจอโฮม
+Chọn một ghi chú để đặt ở đây|Choose a note to show here|여기에 표시할 메모를 선택하세요|ここに表示するメモを選んでください|选择要显示在这里的笔记|Elige una nota para mostrar aquí|เลือกโน้ตที่จะแสดงที่นี่
+Việc còn lại|Open tasks|남은 할 일|残りのタスク|待办事项|Tareas pendientes|งานที่เหลือ
+Gom việc chưa xong từ mọi ghi chú.|Unfinished tasks from all your notes.|모든 메모의 미완료 할 일을 모아 보여줘요.|すべてのメモから未完了のタスクを集めます。|汇总所有笔记中未完成的事项。|Reúne las tareas sin terminar de todas tus notas.|รวมงานที่ยังไม่เสร็จจากทุกโน้ต
+Chỉ lấy thẻ|Only this tag|이 태그만|このタグのみ|仅限标签|Solo esta etiqueta|เฉพาะแท็กนี้
+Đánh dấu xong mà không cần mở app.|Tick things off without opening the app.|앱을 열지 않고 완료 표시하세요.|アプリを開かずに完了できます。|无需打开应用即可勾选完成。|Marca tareas sin abrir la app.|ทำเครื่องหมายว่าเสร็จได้โดยไม่ต้องเปิดแอป
+Còn %lld việc|%lld tasks left|할 일 %lld개 남음|残り%lld件|还剩 %lld 项|Quedan %lld tareas|เหลือ %lld งาน
+Xong hết rồi|All done|모두 완료|すべて完了|全部完成|Todo listo|เสร็จหมดแล้ว
+Chọn các nút bạn muốn có.|Choose the buttons you want.|원하는 버튼을 선택하세요.|表示するボタンを選びます。|选择你想要的按钮。|Elige los botones que quieras.|เลือกปุ่มที่ต้องการ
+Nút|Buttons|버튼|ボタン|按钮|Botones|ปุ่ม
+Viết, nói, chụp hoặc nhập tệp chỉ với một chạm.|Write, speak, scan or import with one tap.|한 번의 탭으로 쓰고, 말하고, 스캔하고, 가져오세요.|書く、話す、スキャン、読み込みをワンタップで。|轻点一下即可书写、口述、扫描或导入。|Escribe, habla, escanea o importa con un toque.|เขียน พูด สแกน หรือนำเข้าได้ในแตะเดียว
+Cuối tuần|Weekend|주말|週末|周末|Fin de semana|สุดสัปดาห์
+Mua cà phê|Buy coffee|커피 사기|コーヒーを買う|买咖啡|Comprar café|ซื้อกาแฟ
+Gọi cho mẹ|Call Mum|엄마에게 전화하기|母に電話する|给妈妈打电话|Llamar a mamá|โทรหาแม่
+Gấp ghi chú, đang ở mức %@|Fold note, now at %@|메모 접기, 현재 %@|メモを折りたたむ、現在は%@|折叠笔记，当前为%@|Plegar nota, ahora en %@|พับโน้ต ตอนนี้อยู่ที่ %@
+Đánh dấu việc|Tick task|할 일 완료 표시|タスクを完了にする|勾选事项|Marcar tarea|ทำเครื่องหมายงาน
+Dòng|Line|줄|行|行|Línea|บรรทัด
+Nội dung|Text|내용|内容|内容|Texto|ข้อความ
+Xong|Done|완료|完了|完成|Listo|เสร็จ
+Gấp ghi chú|Fold note|메모 접기|メモを折りたたむ|折叠笔记|Plegar nota|พับโน้ต
+Cách ghi|Capture method|기록 방법|記録方法|记录方式|Forma de anotar|วิธีจด
+Viết|Write|쓰기|書く|书写|Escribir|เขียน
+Nói|Speak|말하기|話す|口述|Hablar|พูด
+Quét giấy|Scan|스캔|スキャン|扫描|Escanear|สแกน
+Vẽ|Draw|그리기|描く|绘图|Dibujar|วาด
+Nhập tệp|Import file|파일 가져오기|ファイルを読み込む|导入文件|Importar archivo|นำเข้าไฟล์
+Ghi nhanh|Quick note|빠른 메모|クイックメモ|快速记录|Nota rápida|จดด่วน
+Mở một ghi chú mới.|Opens a new note.|새 메모를 열어요.|新しいメモを開きます。|打开一条新笔记。|Abre una nota nueva.|เปิดโน้ตใหม่
+Đã xong|Done|완료됨|完了|已完成|Hecha|เสร็จแล้ว
+Chưa xong|Not done|미완료|未完了|未完成|Sin hacer|ยังไม่เสร็จ
+Đen|Black|검정|黒|黑色|Negro|ดำ
+Trắng|White|흰색|白|白色|Blanco|ขาว
+Cam|Orange|주황|オレンジ|橙色|Naranja|ส้ม
+Vàng|Yellow|노랑|黄|黄色|Amarillo|เหลือง
+Lục|Green|초록|緑|绿色|Verde|เขียว
+Lam|Blue|파랑|青|蓝色|Azul|น้ำเงิน
+Đỏ|Red|빨강|赤|红色|Rojo|แดง
+Ghi chú mới|New note|새 메모|新規メモ|新笔记|Nota nueva|โน้ตใหม่
+Kiểu của tôi|My style|내 스타일|マイスタイル|我的样式|Mi estilo|สไตล์ของฉัน
+Theo ghi chú|Match note|메모에 맞춤|メモに合わせる|跟随笔记|Según la nota|ตามโน้ต
+Đang kiểm tra iCloud|Checking iCloud|iCloud 확인 중|iCloudを確認中|正在检查 iCloud|Comprobando iCloud|กำลังตรวจสอบ iCloud
+Đăng nhập iCloud trong Cài đặt để đồng bộ. Ghi chú vẫn lưu trên máy này.|Sign in to iCloud in Settings to sync. Your notes stay saved on this device.|동기화하려면 설정에서 iCloud에 로그인하세요. 메모는 이 기기에 저장돼 있어요.|同期するには設定でiCloudにサインインしてください。メモはこのデバイスに保存されています。|请在“设置”中登录 iCloud 以同步。笔记仍保存在此设备上。|Inicia sesión en iCloud en Ajustes para sincronizar. Tus notas siguen guardadas en este dispositivo.|ลงชื่อเข้าใช้ iCloud ในการตั้งค่าเพื่อซิงค์ โน้ตยังบันทึกอยู่ในเครื่องนี้
+iCloud tạm thời chưa dùng được. Ghi chú vẫn lưu trên máy này.|iCloud is unavailable right now. Your notes stay saved on this device.|지금은 iCloud를 사용할 수 없어요. 메모는 이 기기에 저장돼 있어요.|現在iCloudを利用できません。メモはこのデバイスに保存されています。|iCloud 暂时不可用。笔记仍保存在此设备上。|iCloud no está disponible ahora. Tus notas siguen guardadas en este dispositivo.|ขณะนี้ใช้ iCloud ไม่ได้ โน้ตยังบันทึกอยู่ในเครื่องนี้
+Ghi chú chỉ lưu trên máy này.|Notes are saved on this device only.|메모는 이 기기에만 저장돼요.|メモはこのデバイスにのみ保存されます。|笔记仅保存在此设备上。|Las notas se guardan solo en este dispositivo.|โน้ตบันทึกไว้ในเครื่องนี้เท่านั้น
+Lần đồng bộ gần nhất chưa xong. Hệ thống sẽ tự thử lại.|The last sync didn’t finish. It will retry automatically.|마지막 동기화가 완료되지 않았어요. 자동으로 다시 시도해요.|前回の同期が完了していません。自動的に再試行します。|上次同步未完成，系统会自动重试。|La última sincronización no terminó. Se reintentará automáticamente.|การซิงค์ล่าสุดยังไม่เสร็จ ระบบจะลองใหม่เอง
+Đồng bộ iCloud lúc %@|Synced with iCloud at %@|%@에 iCloud 동기화됨|%@にiCloudと同期|已于 %@ 与 iCloud 同步|Sincronizado con iCloud a las %@|ซิงค์กับ iCloud เมื่อ %@
+iCloud đang bật|iCloud is on|iCloud 켜짐|iCloudはオンです|iCloud 已开启|iCloud está activado|iCloud เปิดอยู่
+App Store chưa xác nhận được giao dịch này.|The App Store couldn’t verify this purchase.|App Store에서 이 구매를 확인하지 못했어요.|App Storeでこの購入を確認できませんでした。|App Store 无法验证此次购买。|App Store no pudo verificar esta compra.|App Store ยืนยันการซื้อนี้ไม่ได้
+Giao dịch đang chờ duyệt.|This purchase is waiting for approval.|구매 승인을 기다리는 중이에요.|購入は承認待ちです。|购买正在等待批准。|La compra está pendiente de aprobación.|การซื้อกำลังรออนุมัติ
+Chưa mua được. Thử lại nhé.|The purchase didn’t go through. Try again.|구매하지 못했어요. 다시 시도하세요.|購入できませんでした。もう一度お試しください。|购买未完成，请重试。|No se completó la compra. Inténtalo de nuevo.|ซื้อไม่สำเร็จ ลองอีกครั้ง
+Không thấy giao dịch Pro nào với Apple ID này.|No Pro purchase was found for this Apple Account.|이 Apple 계정에서 Pro 구매를 찾을 수 없어요.|このAppleアカウントでのPro購入は見つかりませんでした。|未找到此 Apple 账户的 Pro 购买记录。|No hay compras de Pro con esta cuenta de Apple.|ไม่พบการซื้อ Pro ในบัญชี Apple นี้
+Chưa khôi phục được. Thử lại nhé.|Couldn’t restore purchases. Try again.|복원하지 못했어요. 다시 시도하세요.|復元できませんでした。もう一度お試しください。|无法恢复购买，请重试。|No se pudo restaurar. Inténtalo de nuevo.|กู้คืนไม่สำเร็จ ลองอีกครั้ง
+Đóng|Close|닫기|閉じる|关闭|Cerrar|ปิด
+Bạn đang dùng Pro|You have Pro|Pro 사용 중|Proをご利用中です|你已拥有 Pro|Tienes Pro|คุณใช้ Pro อยู่
+%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro
+Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.|Coloured paper for every note, and widget styles you design yourself.|메모마다 색종이를, 위젯은 직접 디자인한 스타일로.|メモごとに色紙を、ウィジェットは自分だけのデザインに。|为每条笔记选择彩色纸张，并亲自设计小组件样式。|Papel de color para cada nota y estilos de widget diseñados por ti.|กระดาษสีสำหรับทุกโน้ต และสไตล์วิดเจ็ตที่คุณออกแบบเอง
+Chưa tải được giá từ App Store.|Couldn’t load prices from the App Store.|App Store에서 가격을 불러오지 못했어요.|App Storeから価格を読み込めませんでした。|无法从 App Store 加载价格。|No se pudieron cargar los precios de App Store.|โหลดราคาจาก App Store ไม่ได้
+Tải lại|Reload|다시 불러오기|再読み込み|重新加载|Recargar|โหลดใหม่
+Mua một lần|One-time purchase|한 번 구매|買い切り|一次性购买|Pago único|ซื้อครั้งเดียว
+Theo năm|Yearly|매년|年額|按年|Anual|รายปี
+Mua Pro|Buy Pro|Pro 구매|Proを購入|购买 Pro|Comprar Pro|ซื้อ Pro
+Đăng ký Pro|Subscribe to Pro|Pro 구독|Proに登録|订阅 Pro|Suscribirse a Pro|สมัคร Pro
+Tự gia hạn mỗi năm. Huỷ bất cứ lúc nào trong Cài đặt.|Renews every year. Cancel any time in Settings.|매년 자동 갱신돼요. 설정에서 언제든 취소할 수 있어요.|毎年自動更新されます。設定からいつでも解約できます。|每年自动续订，可随时在“设置”中取消。|Se renueva cada año. Cancela cuando quieras en Ajustes.|ต่ออายุอัตโนมัติทุกปี ยกเลิกได้ทุกเมื่อในการตั้งค่า
+Khôi phục giao dịch|Restore purchases|구매 복원|購入を復元|恢复购买|Restaurar compras|กู้คืนการซื้อ
+Thêm ghi chú|Add note|메모 추가|メモを追加|添加笔记|Añadir nota|เพิ่มโน้ต
+Lưu một đoạn chữ thành ghi chú mới.|Saves text as a new note.|텍스트를 새 메모로 저장해요.|テキストを新しいメモとして保存します。|将文字保存为新笔记。|Guarda texto como nota nueva.|บันทึกข้อความเป็นโน้ตใหม่
+Bạn muốn ghi gì?|What would you like to note?|무엇을 적을까요?|何をメモしますか？|想记点什么？|¿Qué quieres anotar?|อยากจดอะไร
+Đã lưu ghi chú.|Note saved.|메모를 저장했어요.|メモを保存しました。|笔记已保存。|Nota guardada.|บันทึกโน้ตแล้ว
+Buổi sáng|Morning|오전|午前|上午|Mañana|ช่วงเช้า
+Buổi chiều|Afternoon|오후|午後|下午|Tarde|ช่วงบ่าย
+Buổi tối|Evening|저녁|夜|晚上|Noche|ช่วงเย็น
+Hôm nay|Today|오늘|今日|今天|Hoy|วันนี้
+Khoảng thời gian|Time span|기간|期間|时间范围|Periodo|ช่วงเวลา
+Tuần này|This week|이번 주|今週|本周|Esta semana|สัปดาห์นี้
+Không còn việc nào|Nothing left to do|남은 할 일이 없어요|残りのタスクはありません|没有待办事项|No queda nada pendiente|ไม่มีงานเหลือแล้ว
+Thêm việc cần làm trong ghi chú, chúng sẽ được xếp lịch ở đây.|Add tasks to your notes and they’ll be planned here.|메모에 할 일을 추가하면 여기에 일정이 잡혀요.|メモにタスクを追加すると、ここで予定が組まれます。|在笔记中添加事项，这里会为你安排。|Añade tareas a tus notas y se planificarán aquí.|เพิ่มงานในโน้ต แล้วแผนจะแสดงที่นี่
+Đang xếp theo thói quen của bạn|Arranging around your habits|습관에 맞춰 정리하는 중|習慣に合わせて調整中|正在按你的习惯安排|Organizando según tus hábitos|กำลังจัดตามนิสัยของคุณ
+Kế hoạch|Plan|계획|予定|计划|Plan|แผน
+Lưu thành ghi chú|Save as note|메모로 저장|メモとして保存|保存为笔记|Guardar como nota|บันทึกเป็นโน้ต
+Dời sang|Move to|다음으로 옮기기|移動先|移至|Mover a|ย้ายไป
+Cỡ widget|Widget size|위젯 크기|ウィジェットのサイズ|小组件尺寸|Tamaño del widget|ขนาดวิดเจ็ต
+Nhỏ|Small|작게|小|小|Pequeño|เล็ก
+Vừa|Medium|중간|中|中|Mediano|กลาง
+Lớn|Large|크게|大|大|Grande|ใหญ่
+Đặt widget ra màn hình chính, chạm giữ, chọn Sửa widget rồi chọn ghi chú, mức gấp và kiểu này.|Add the widget to your Home Screen, touch and hold it, tap Edit Widget, then pick a note, fold level and this style.|홈 화면에 위젯을 추가하고 길게 누른 뒤 위젯 편집에서 메모, 접기 단계, 이 스타일을 선택하세요.|ホーム画面にウィジェットを追加し、長押しして「ウィジェットを編集」からメモ、折りたたみ、このスタイルを選びます。|将小组件添加到主屏幕，按住后选择“编辑小组件”，再选择笔记、折叠程度和此样式。|Añade el widget a la pantalla de inicio, mantenlo pulsado, toca Editar widget y elige nota, nivel de plegado y este estilo.|เพิ่มวิดเจ็ตบนหน้าจอโฮม แตะค้างไว้ เลือกแก้ไขวิดเจ็ต แล้วเลือกโน้ต ระดับการพับ และสไตล์นี้
+Xưởng widget|Widget studio|위젯 스튜디오|ウィジェット工房|小组件工坊|Estudio de widgets|สตูดิโอวิดเจ็ต
+Lưu kiểu|Save style|스타일 저장|スタイルを保存|保存样式|Guardar estilo|บันทึกสไตล์
+Xem trước widget|Widget preview|위젯 미리보기|ウィジェットのプレビュー|小组件预览|Vista previa del widget|ตัวอย่างวิดเจ็ต
+Chạm để đổi mức gấp|Tap to change the fold level|탭하여 접기 단계 변경|タップで折りたたみを変更|轻点以更改折叠程度|Toca para cambiar el plegado|แตะเพื่อเปลี่ยนระดับการพับ
+Cỡ chữ|Text size|글자 크기|文字サイズ|文字大小|Tamaño del texto|ขนาดตัวอักษร
+Tiêu đề|Title|제목|タイトル|标题|Título|ชื่อเรื่อง
+Ngày sửa|Date edited|수정일|編集日|编辑日期|Fecha de edición|วันที่แก้ไข
+Nút gấp|Fold button|접기 버튼|折りたたみボタン|折叠按钮|Botón de plegar|ปุ่มพับ
+Tên kiểu|Style name|스타일 이름|スタイル名|样式名称|Nombre del estilo|ชื่อสไตล์
+Kiểu đã lưu|Saved styles|저장된 스타일|保存したスタイル|已保存的样式|Estilos guardados|สไตล์ที่บันทึกไว้
+Xoá kiểu|Delete style|스타일 삭제|スタイルを削除|删除样式|Eliminar estilo|ลบสไตล์
+Tài khoản Apple|Apple Account|Apple 계정|Appleアカウント|Apple 账户|Cuenta de Apple|บัญชี Apple
+Đã đăng nhập|Signed in|로그인됨|サインイン済み|已登录|Sesión iniciada|ลงชื่อเข้าใช้แล้ว
+Đăng xuất|Sign out|로그아웃|サインアウト|退出登录|Cerrar sesión|ลงชื่อออก
+Thói quen|Habits|습관|習慣|习惯|Hábitos|นิสัย
+Đã xoá|Deleted|삭제됨|削除済み|已删除|Eliminadas|ที่ลบแล้ว
+Đang dùng|Active|사용 중|利用中|已启用|Activo|ใช้งานอยู่
+Quản lý đăng ký|Manage subscription|구독 관리|サブスクリプションを管理|管理订阅|Gestionar suscripción|จัดการการสมัคร
+Ngôn ngữ và quyền truy cập|Language and permissions|언어 및 권한|言語とアクセス権|语言与权限|Idioma y permisos|ภาษาและสิทธิ์
+AI chạy ngay trên máy bằng Apple Intelligence. Ghi chú không gửi đi đâu.|AI runs on your device with Apple Intelligence. Your notes aren’t sent anywhere.|AI는 Apple Intelligence로 기기에서 실행돼요. 메모는 어디로도 전송되지 않아요.|AIはApple Intelligenceによりデバイス上で動作します。メモはどこにも送信されません。|AI 通过 Apple 智能在设备上运行，笔记不会发送到任何地方。|La IA funciona en tu dispositivo con Apple Intelligence. Tus notas no se envían a ningún sitio.|AI ทำงานบนเครื่องด้วย Apple Intelligence โน้ตไม่ถูกส่งไปที่ใด
+Cài đặt|Settings|설정|設定|设置|Ajustes|การตั้งค่า
+Học thói quen của tôi|Learn my habits|내 습관 학습|習慣を学習|学习我的习惯|Aprender mis hábitos|เรียนรู้นิสัยของฉัน
+Bạn hay ghi nhất từ %lld đến %lld giờ|You write most between %lld:00 and %lld:00|%lld시에서 %lld시 사이에 가장 많이 써요|%lld時から%lld時によく書いています|你最常在 %lld 点到 %lld 点记录|Escribes más entre las %lld y las %lld h|คุณจดบ่อยที่สุดช่วง %lld ถึง %lld นาฬิกา
+Dùng thêm vài ngày để thấy giờ bạn hay ghi|Use the app a few more days to see when you write most|며칠 더 사용하면 자주 쓰는 시간이 보여요|あと数日使うと、よく書く時間がわかります|再用几天，就能看到你常记录的时段|Usa la app unos días más para ver cuándo escribes más|ใช้อีกสองสามวันเพื่อดูช่วงเวลาที่จดบ่อย
+Chủ đề hay mở|Topics you open often|자주 여는 주제|よく開くトピック|常打开的主题|Temas que abres a menudo|หัวข้อที่เปิดบ่อย
+Pums chỉ đếm giờ dùng, thẻ và số lần mở, để xếp kế hoạch và kết quả hỏi. Số liệu nằm trên máy này, không đồng bộ, không gửi đi.|Pums only counts hours of use, tags and opens, to arrange plans and answers. The counts stay on this device and are never synced or sent.|Pums는 계획과 답변을 정리하기 위해 사용 시간, 태그, 연 횟수만 세요. 이 수치는 기기에만 있고 동기화되거나 전송되지 않아요.|Pumsは予定と回答の調整のため、利用時間、タグ、開いた回数だけを数えます。データはこのデバイスに留まり、同期も送信もされません。|Pums 只统计使用时段、标签和打开次数，用于安排计划和回答。数据仅保存在此设备上，不同步也不发送。|Pums solo cuenta horas de uso, etiquetas y aperturas para ordenar planes y respuestas. Los datos se quedan en este dispositivo; no se sincronizan ni se envían.|Pums นับเฉพาะช่วงเวลาใช้งาน แท็ก และจำนวนครั้งที่เปิด เพื่อจัดแผนและคำตอบ ข้อมูลอยู่ในเครื่องนี้ ไม่ซิงค์และไม่ถูกส่งออก
+Xoá những gì đã học|Clear what was learned|학습한 내용 지우기|学習内容を消去|清除已学习的内容|Borrar lo aprendido|ล้างสิ่งที่เรียนรู้
+Ghi chú đã khoá|Locked note|잠긴 메모|ロックされたメモ|已锁定的笔记|Nota bloqueada|โน้ตที่ล็อกไว้
+Khôi phục|Restore|복원|復元|恢复|Restaurar|กู้คืน
+Xoá hẳn|Delete permanently|영구 삭제|完全に削除|永久删除|Eliminar definitivamente|ลบถาวร
+Thùng rác trống|Nothing deleted|삭제한 메모 없음|削除したメモはありません|没有已删除的笔记|No hay notas eliminadas|ไม่มีโน้ตที่ลบ
+Ghi chú đã xoá ở đây 30 ngày rồi mất hẳn.|Deleted notes stay here for 30 days, then they’re gone for good.|삭제한 메모는 30일 동안 보관된 뒤 영구 삭제돼요.|削除したメモは30日間ここに残り、その後完全に削除されます。|已删除的笔记会在此保留 30 天，之后永久删除。|Las notas eliminadas se quedan aquí 30 días y luego desaparecen.|โน้ตที่ลบจะอยู่ที่นี่ 30 วัน แล้วจะหายไปถาวร
+Xoá hết|Delete all|모두 삭제|すべて削除|全部删除|Eliminar todo|ลบทั้งหมด
+Xoá hẳn mọi ghi chú trong thùng rác?|Permanently delete all these notes?|이 메모를 모두 영구 삭제할까요?|これらのメモをすべて完全に削除しますか？|要永久删除所有这些笔记吗？|¿Eliminar definitivamente todas estas notas?|ลบโน้ตทั้งหมดนี้ถาวรหรือไม่
+Không khôi phục lại được, kể cả trên các máy khác dùng chung iCloud.|You can’t undo this, including on other devices using the same iCloud.|같은 iCloud를 쓰는 다른 기기에서도 되돌릴 수 없어요.|同じiCloudを使う他のデバイスでも元に戻せません。|此操作无法撤销，使用同一 iCloud 的其他设备也会受影响。|No se puede deshacer, tampoco en otros dispositivos con el mismo iCloud.|เลิกทำไม่ได้ รวมถึงบนอุปกรณ์อื่นที่ใช้ iCloud เดียวกัน
+Bút bi|Ballpoint|볼펜|ボールペン|圆珠笔|Bolígrafo|ปากกาลูกลื่น
+Bút máy|Fountain pen|만년필|万年筆|钢笔|Pluma|ปากกาหมึกซึม
+Bút chì|Pencil|연필|鉛筆|铅笔|Lápiz|ดินสอ
+Dạ quang|Highlighter|형광펜|蛍光ペン|荧光笔|Marcador|ปากกาเน้นข้อความ
+Màu nước|Watercolour|수채화|水彩|水彩|Acuarela|สีน้ำ
+Tẩy|Eraser|지우개|消しゴム|橡皮擦|Goma|ยางลบ
+Độ dày nét|Stroke width|선 굵기|線の太さ|笔画粗细|Grosor del trazo|ความหนาเส้น
+Hoàn tác|Undo|실행 취소|取り消す|撤销|Deshacer|เลิกทำ
+Lưu|Save|저장|保存|保存|Guardar|บันทึก
+Nội dung ghi chú|Note text|메모 내용|メモの本文|笔记内容|Texto de la nota|เนื้อหาโน้ต
+Chị Linh muốn bếp mở về phía đông.|Linh wants the kitchen to open east.|린 씨는 동쪽으로 트인 주방을 원해요.|リンさんは東に開いたキッチンを希望。|Linh 想要朝东的开放式厨房。|Linh quiere la cocina abierta al este.|คุณลินห์อยากให้ครัวเปิดไปทางทิศตะวันออก
+Phòng làm việc phải thật yên tĩnh.|The study has to be really quiet.|서재는 아주 조용해야 해요.|書斎はとにかく静かに。|书房一定要非常安静。|El estudio debe ser muy silencioso.|ห้องทำงานต้องเงียบจริง ๆ
+Gỗ óc chó, đá xám, không dùng màu vàng.|Walnut, grey stone, no yellow.|월넛, 회색 석재, 노란색은 제외.|ウォールナット、グレーの石、黄色は使わない。|胡桃木、灰色石材，不用黄色。|Nogal, piedra gris, nada de amarillo.|ไม้วอลนัท หินเทา ไม่ใช้สีเหลือง
+Gửi hai phương án trước thứ sáu.|Send two options by Friday.|금요일까지 두 가지 안 보내기.|金曜までに2案を送る。|周五前发送两个方案。|Enviar dos opciones antes del viernes.|ส่งสองแบบก่อนวันศุกร์
+Hỏi lại giá đá ốp bếp.|Ask again about the worktop price.|주방 상판 가격 다시 묻기.|天板の価格を再確認。|再问一次台面石材的价格。|Volver a preguntar el precio de la encimera.|ถามราคาหินเคาน์เตอร์อีกครั้ง
+Đo cửa sổ phòng khách.|Measure the living room windows.|거실 창문 치수 재기.|リビングの窓を測る。|测量客厅窗户。|Medir las ventanas del salón.|วัดหน้าต่างห้องนั่งเล่น
+Bếp hướng đông, phòng làm việc yên tĩnh.|East-facing kitchen, quiet study.|동향 주방, 조용한 서재.|東向きのキッチン、静かな書斎。|朝东的厨房，安静的书房。|Cocina al este, estudio silencioso.|ครัวหันตะวันออก ห้องทำงานเงียบ
+Tờ giấy gấp lại thành một câu|A sheet of paper folding into one line|한 문장으로 접히는 종이|ひとことに折りたたまれる紙|一张折叠成一句话的纸|Una hoja que se pliega en una frase|กระดาษที่พับเหลือหนึ่งประโยค
+Ghi hết ra. Rồi gấp lại.|Write it all. Then fold it.|다 적고, 접으세요.|全部書いて、折りたたむ。|尽情写下，然后折起来。|Escríbelo todo. Luego pliégalo.|จดให้หมด แล้วพับเก็บ
+Vuốt tờ giấy lên để thử.|Swipe the paper up to try it.|종이를 위로 밀어 보세요.|紙を上にスワイプしてみてください。|向上轻扫纸张试试看。|Desliza la hoja hacia arriba para probar.|ปัดกระดาษขึ้นเพื่อลอง
+Chưa đăng nhập được. Bạn vẫn có thể bắt đầu và đăng nhập sau.|Sign-in didn’t finish. You can start now and sign in later.|로그인하지 못했어요. 먼저 시작하고 나중에 로그인해도 돼요.|サインインできませんでした。先に始めて、後でサインインできます。|登录未完成。你可以先开始使用，稍后再登录。|No se pudo iniciar sesión. Puedes empezar y hacerlo después.|ลงชื่อเข้าใช้ไม่สำเร็จ เริ่มใช้ก่อนแล้วลงชื่อทีหลังได้
+Để sau|Not now|나중에|あとで|以后再说|Ahora no|ไว้ทีหลัง
+Bắt đầu|Get started|시작하기|始める|开始|Empezar|เริ่มเลย
+Cho phép trước, dùng cho nhanh|Allow now, capture faster|미리 허용하고 바로 쓰세요|先に許可して、すぐ使う|先允许，用起来更快|Permite ahora y anota más rápido|อนุญาตไว้ก่อน ใช้ได้ทันที
+Đã cho phép|Allowed|허용됨|許可済み|已允许|Permitido|อนุญาตแล้ว
+Chưa cho phép|Not allowed|허용 안 됨|未許可|未允许|No permitido|ยังไม่อนุญาต
+Giọng nói và ảnh được xử lý trên máy khi máy hỗ trợ. Bạn đổi lại được trong Cài đặt.|Speech and photos are processed on your device when it supports that. You can change these in Settings.|기기가 지원하면 음성과 사진은 기기에서 처리돼요. 설정에서 바꿀 수 있어요.|対応デバイスでは音声と写真はデバイス上で処理されます。設定で変更できます。|在设备支持时，语音和照片会在设备上处理。你可以在“设置”中更改。|La voz y las fotos se procesan en tu dispositivo cuando es compatible. Puedes cambiarlo en Ajustes.|เสียงและรูปจะประมวลผลบนเครื่องเมื่อเครื่องรองรับ เปลี่ยนได้ในการตั้งค่า
+Tiếp tục|Continue|계속|続ける|继续|Continuar|ดำเนินการต่อ
+Bỏ qua|Skip|건너뛰기|スキップ|跳过|Omitir|ข้าม
+Thông báo|Notifications|알림|通知|通知|Notificaciones|การแจ้งเตือน
+Micrô|Microphone|마이크|マイク|麦克风|Micrófono|ไมโครโฟน
+Nhận dạng giọng nói|Speech recognition|음성 인식|音声認識|语音识别|Reconocimiento de voz|การรู้จำเสียงพูด
+Camera|Camera|카메라|カメラ|相机|Cámara|กล้อง
+Nhắc bạn về ghi chú đúng giờ đã đặt.|Reminds you of notes at the time you set.|설정한 시간에 메모를 알려드려요.|設定した時刻にメモをお知らせします。|在你设定的时间提醒笔记。|Te recuerda tus notas a la hora que elijas.|เตือนโน้ตตามเวลาที่ตั้งไว้
+Nghe khi bạn chọn ghi bằng giọng nói.|Listens when you choose to take a note by voice.|음성으로 기록할 때만 들어요.|音声で記録するときだけ使います。|仅在你选择语音记录时使用。|Escucha cuando eliges anotar con la voz.|ฟังเมื่อคุณเลือกจดด้วยเสียง
+Chép lời nói, ghi âm và video thành chữ.|Turns speech, recordings and videos into text.|말, 녹음, 동영상을 글로 옮겨요.|話した内容、録音、ビデオを文字にします。|将讲话、录音和视频转成文字。|Convierte voz, grabaciones y vídeos en texto.|แปลงคำพูด เสียงบันทึก และวิดีโอเป็นข้อความ
+Chụp giấy tờ và lấy chữ vào ghi chú.|Scans documents and brings the text into your notes.|문서를 찍어 글자를 메모에 넣어요.|書類を撮影し、文字をメモに取り込みます。|拍摄文件并将文字放入笔记。|Escanea documentos y lleva el texto a tus notas.|ถ่ายเอกสารแล้วดึงข้อความลงโน้ต
+Căn hộ chị Linh|Linh’s flat|린 씨 아파트|リンさんの家|Linh 的公寓|El piso de Linh|คอนโดคุณลินห์
+Chị Linh muốn bếp mở về phía đông để có nắng sớm. Phòng làm việc cần yên tĩnh, tách khỏi phòng khách bằng tủ sách. Chị thích gỗ óc chó và đá xám, không thích màu vàng.\n# Cần làm\n○ Gửi hai phương án mặt bằng\n○ Hỏi giá đá\n✓ Đo lại cửa sổ\n#dự-án|Linh wants the kitchen to open east for the morning sun. The study should be quiet, separated from the living room by a bookcase. She likes walnut and grey stone, and dislikes yellow.\n# To do\n○ Send two floor plans\n○ Ask about stone prices\n✓ Re-measure the windows\n#project|린 씨는 아침 햇살이 드는 동향 주방을 원해요. 서재는 책장으로 거실과 나누고 조용해야 해요. 월넛과 회색 석재를 좋아하고 노란색은 싫어해요.\n# 할 일\n○ 평면도 두 가지 보내기\n○ 석재 가격 문의\n✓ 창문 다시 재기\n#프로젝트|リンさんは朝日が入る東向きのキッチンを希望。書斎は本棚でリビングと仕切り、静かに。ウォールナットとグレーの石が好みで、黄色は苦手。\n# やること\n○ 平面図を2案送る\n○ 石の価格を聞く\n✓ 窓を測り直す\n#プロジェクト|Linh 想要朝东的厨房，迎接晨光。书房要安静，用书柜与客厅隔开。她喜欢胡桃木和灰色石材，不喜欢黄色。\n# 待办\n○ 发送两个平面方案\n○ 询问石材价格\n✓ 重新测量窗户\n#项目|Linh quiere la cocina abierta al este para tener sol por la mañana. El estudio debe ser silencioso, separado del salón por una librería. Le gustan el nogal y la piedra gris, y no el amarillo.\n# Por hacer\n○ Enviar dos planos\n○ Preguntar el precio de la piedra\n✓ Volver a medir las ventanas\n#proyecto|คุณลินห์อยากให้ครัวเปิดรับแดดเช้าทางตะวันออก ห้องทำงานต้องเงียบ กั้นจากห้องนั่งเล่นด้วยตู้หนังสือ ชอบไม้วอลนัทและหินเทา ไม่ชอบสีเหลือง\n# ต้องทำ\n○ ส่งผังสองแบบ\n○ ถามราคาหิน\n✓ วัดหน้าต่างใหม่\n#โปรเจกต์
+○ Mua cà phê\n○ Gọi cho mẹ\n○ Thay lốp xe\n✓ Đặt bàn tối thứ bảy|○ Buy coffee\n○ Call Mum\n○ Change the tyres\n✓ Book a table for Saturday night|○ 커피 사기\n○ 엄마에게 전화하기\n○ 타이어 교체\n✓ 토요일 저녁 예약|○ コーヒーを買う\n○ 母に電話する\n○ タイヤ交換\n✓ 土曜の夜の席を予約|○ 买咖啡\n○ 给妈妈打电话\n○ 换轮胎\n✓ 预订周六晚餐|○ Comprar café\n○ Llamar a mamá\n○ Cambiar los neumáticos\n✓ Reservar mesa para el sábado|○ ซื้อกาแฟ\n○ โทรหาแม่\n○ เปลี่ยนยางรถ\n✓ จองโต๊ะคืนวันเสาร์
+Ý tưởng|Idea|아이디어|アイデア|点子|Idea|ไอเดีย
+Một cuốn sổ mỗi trang chỉ có một câu. Người đọc tự gấp trang để giấu câu đó đi. Cuối sách, chỉ những câu còn mở mới là của bạn.\n#ý-tưởng|A notebook with one sentence on each page. Readers fold a page to hide its sentence. By the end, only the open sentences are yours.\n#idea|페이지마다 한 문장만 있는 노트. 독자는 페이지를 접어 문장을 숨겨요. 끝에는 펼쳐진 문장만 당신의 것이에요.\n#아이디어|1ページに一文だけのノート。読者はページを折ってその文を隠す。最後に開いている文だけが、あなたのもの。\n#アイデア|一本每页只有一句话的本子。读者折起书页，藏起那句话。到最后，只有仍然展开的句子属于你。\n#点子|Un cuaderno con una sola frase por página. El lector pliega la página para ocultarla. Al final, solo las frases abiertas son tuyas.\n#idea|สมุดที่แต่ละหน้ามีเพียงประโยคเดียว ผู้อ่านพับหน้าเพื่อซ่อนประโยคนั้น ท้ายเล่ม มีเพียงประโยคที่ยังเปิดอยู่เท่านั้นที่เป็นของคุณ\n#ไอเดีย
+Sách nên đọc|Books to read|읽을 책|読みたい本|想读的书|Libros por leer|หนังสือน่าอ่าน
+• Ca ngợi bóng tối\n• Tư duy về kiến trúc\n• Cuộc đời của những toà nhà\nLiên quan: [[Ý tưởng]]\n#đọc|• In Praise of Shadows\n• Thinking Architecture\n• How Buildings Learn\nRelated: [[Idea]]\n#reading|• 음예 예찬\n• 건축을 생각하다\n• 건물은 어떻게 배우는가\n관련: [[아이디어]]\n#독서|• 陰翳礼讃\n• 建築を考える\n• How Buildings Learn\n関連：[[アイデア]]\n#読書|• 阴翳礼赞\n• 思考建筑\n• 建筑如何学习\n相关：[[点子]]\n#阅读|• El elogio de la sombra\n• Pensar la arquitectura\n• How Buildings Learn\nRelacionado: [[Idea]]\n#lectura|• เยิรเงาสลัว\n• Thinking Architecture\n• How Buildings Learn\nเกี่ยวข้อง: [[ไอเดีย]]\n#อ่าน
+Tuần này tôi còn việc gì?|What’s left for me this week?|이번 주에 남은 일은?|今週やり残していることは？|我这周还有什么要做？|¿Qué me queda esta semana?|สัปดาห์นี้เหลืออะไรต้องทำ
+Tôi đã ghi gì về khách hàng?|What have I noted about clients?|고객에 대해 뭐라고 적었지?|クライアントについて何を書いた？|关于客户我记了什么？|¿Qué anoté sobre los clientes?|ฉันจดอะไรเกี่ยวกับลูกค้าไว้บ้าง
+Những ý tưởng nào chưa làm?|Which ideas haven’t I tried?|아직 해보지 않은 아이디어는?|まだ試していないアイデアは？|哪些点子还没做？|¿Qué ideas no he probado?|ไอเดียไหนยังไม่ได้ทำ
+Lập kế hoạch hôm nay|Plan today|오늘 계획 세우기|今日の予定を立てる|安排今天|Planificar hoy|วางแผนวันนี้
+Lập kế hoạch tuần này|Plan this week|이번 주 계획 세우기|今週の予定を立てる|安排本周|Planificar la semana|วางแผนสัปดาห์นี้
+Đang đọc ghi chú|Reading your notes|메모를 읽는 중|メモを読んでいます|正在阅读笔记|Leyendo tus notas|กำลังอ่านโน้ต
+Hỏi ghi chú của bạn|Ask your notes|메모에 물어보기|メモに質問する|向笔记提问|Pregunta a tus notas|ถามโน้ตของคุณ
+Hỏi|Ask|질문|質問|提问|Preguntar|ถาม
+Đây là những ghi chú gần nhất với câu hỏi.|These notes match your question best.|질문과 가장 가까운 메모예요.|質問に最も近いメモです。|以下是与问题最相关的笔记。|Estas notas son las más cercanas a tu pregunta.|โน้ตที่ตรงกับคำถามมากที่สุด
+Chưa có ghi chú nào để đọc.|There are no notes to read yet.|아직 읽을 메모가 없어요.|まだ読むメモがありません。|还没有可读的笔记。|Aún no hay notas que leer.|ยังไม่มีโน้ตให้อ่าน
+Chia sẻ|Share|공유|共有|共享|Compartir|แชร์
+Thêm|More|더 보기|その他|更多|Más|เพิ่มเติม
+Nhắc tôi|Remind me|알림 설정|リマインド|提醒我|Recordármelo|เตือนฉัน
+Chụp hoặc thêm ảnh|Take or add photo|사진 찍기 또는 추가|写真を撮る・追加|拍照或添加照片|Hacer o añadir foto|ถ่ายหรือเพิ่มรูป
+Xoá ảnh|Delete photo|사진 삭제|写真を削除|删除照片|Eliminar foto|ลบรูป
+Chưa có gì để gấp. Mở ra và viết vài dòng nhé.|Nothing to fold yet. Open it and write a few lines.|아직 접을 내용이 없어요. 펼쳐서 몇 줄 적어 보세요.|まだ折りたたむ内容がありません。開いて数行書いてみましょう。|还没有可折叠的内容，展开写几行吧。|Aún no hay nada que plegar. Ábrela y escribe unas líneas.|ยังไม่มีอะไรให้พับ เปิดแล้วเขียนสักสองสามบรรทัด
+Việc cần làm|To-do|할 일|タスク|待办|Tarea|สิ่งที่ต้องทำ
+Gạch đầu dòng|Bullet|글머리 기호|箇条書き|项目符号|Viñeta|หัวข้อย่อย
+Tiêu đề mục|Heading|소제목|見出し|小标题|Encabezado|หัวข้อ
+Liên kết|Link|링크|リンク|链接|Enlace|ลิงก์
+Quét thành chữ|Scan text|텍스트 스캔|テキストをスキャン|扫描文字|Escanear texto|สแกนข้อความ
+Ẩn bàn phím|Hide keyboard|키보드 숨기기|キーボードを隠す|隐藏键盘|Ocultar teclado|ซ่อนแป้นพิมพ์
+Nhờ AI sửa|Edit with AI|AI로 다듬기|AIで編集|用 AI 修改|Editar con IA|แก้ด้วย AI
+Mở ghi chú đã khoá|Open your locked note|잠긴 메모 열기|ロックされたメモを開く|打开已锁定的笔记|Abrir la nota bloqueada|เปิดโน้ตที่ล็อกไว้
+Mở khoá|Unlock|잠금 해제|ロックを解除|解锁|Desbloquear|ปลดล็อก
+Bạn có một lời nhắc.|You have a reminder.|알림이 있어요.|リマインダーがあります。|你有一条提醒。|Tienes un recordatorio.|คุณมีการเตือน
+Thời điểm|Time|시간|日時|时间|Momento|เวลา
+Cho phép thông báo trong Cài đặt để nhận lời nhắc.|Allow notifications in Settings to get reminders.|알림을 받으려면 설정에서 알림을 허용하세요.|リマインダーを受け取るには、設定で通知を許可してください。|请在“设置”中允许通知以接收提醒。|Permite las notificaciones en Ajustes para recibir recordatorios.|อนุญาตการแจ้งเตือนในการตั้งค่าเพื่อรับการเตือน
+Bỏ lời nhắc|Remove reminder|알림 삭제|リマインダーを削除|移除提醒|Quitar recordatorio|ลบการเตือน
+Đặt nhắc|Set reminder|알림 설정|リマインダーを設定|设置提醒|Crear recordatorio|ตั้งการเตือน
+Chưa có ghi chú khác|No other notes yet|다른 메모가 없어요|他のメモはありません|还没有其他笔记|Aún no hay otras notas|ยังไม่มีโน้ตอื่น
+Cần một ghi chú có tiêu đề để liên kết tới.|You need a note with a title to link to.|연결하려면 제목이 있는 메모가 필요해요.|リンクするにはタイトル付きのメモが必要です。|需要一条有标题的笔记才能链接。|Necesitas una nota con título para enlazar.|ต้องมีโน้ตที่มีชื่อเรื่องจึงจะลิงก์ได้
+Tìm ghi chú|Search notes|메모 검색|メモを検索|搜索笔记|Buscar notas|ค้นหาโน้ต
+Liên kết tới|Link to|연결할 메모|リンク先|链接到|Enlazar a|ลิงก์ไปยัง
+Đang viết|Writing|작성 중|作成中|正在书写|Escribiendo|กำลังเขียน
+Bỏ|Discard|버리기|破棄|放弃|Descartar|ทิ้ง
+Chèn xuống dưới|Insert below|아래에 삽입|下に挿入|插入到下方|Insertar debajo|แทรกด้านล่าง
+Thêm vào bài|Add to note|메모에 추가|メモに追加|添加到笔记|Añadir a la nota|เพิ่มลงโน้ต
+Thay cả bài|Replace note|전체 바꾸기|全文を置き換え|替换全文|Reemplazar nota|แทนที่ทั้งโน้ต
+Không thấy ghi chú nào|No notes found|메모를 찾을 수 없음|メモが見つかりません|未找到笔记|No se encontraron notas|ไม่พบโน้ต
+Thử từ khác, hoặc hỏi AI bằng một câu.|Try another word, or ask AI in a sentence.|다른 단어로 찾거나 AI에게 문장으로 물어보세요.|別の言葉を試すか、AIに文章で質問してください。|换个词试试，或用一句话问 AI。|Prueba otra palabra o pregunta a la IA con una frase.|ลองคำอื่น หรือถาม AI เป็นประโยค
+Hiện thêm|Show more|더 보기|さらに表示|显示更多|Mostrar más|แสดงเพิ่ม
+Chưa có ghi chú nào|No notes yet|아직 메모가 없어요|まだメモがありません|还没有笔记|Aún no hay notas|ยังไม่มีโน้ต
+Viết điều đầu tiên bạn đang nghĩ. Khi bài dài ra, chụm hai ngón để gấp lại.|Write the first thing on your mind. When it gets long, pinch to fold it.|지금 떠오르는 것을 적어 보세요. 길어지면 두 손가락을 모아 접으세요.|今思っていることを書いてみましょう。長くなったら、ピンチで折りたためます。|写下此刻的第一个想法。内容变长时，双指捏合即可折叠。|Escribe lo primero que pienses. Cuando se alargue, pellizca para plegarla.|เขียนสิ่งแรกที่คิด เมื่อยาวขึ้น บีบสองนิ้วเพื่อพับ
+Viết ghi chú|Write a note|메모 쓰기|メモを書く|写笔记|Escribir una nota|เขียนโน้ต
+Xem vài ghi chú mẫu|Add sample notes|예시 메모 추가|サンプルメモを追加|添加示例笔记|Añadir notas de ejemplo|เพิ่มโน้ตตัวอย่าง
+Gấp tất cả, đang ở mức %@|Fold all, now at %@|모두 접기, 현재 %@|すべて折りたたむ、現在は%@|全部折叠，当前为%@|Plegar todo, ahora en %@|พับทั้งหมด ตอนนี้อยู่ที่ %@
+Hỏi ghi chú|Ask notes|메모에 질문|メモに質問|向笔记提问|Preguntar a las notas|ถามโน้ต
+Hình vẽ|Drawing|그림|描画|绘图|Dibujo|ภาพวาด
+Bỏ ghim|Unpin|고정 해제|ピンを外す|取消置顶|Desfijar|เลิกปักหมุด
+Ghim|Pin|고정|ピンで固定|置顶|Fijar|ปักหมุด
+Giấy|Paper|종이|紙|纸张|Papel|กระดาษ
+Bỏ khoá|Remove lock|잠금 제거|ロックを外す|移除锁定|Quitar bloqueo|เอาล็อกออก
+Khoá|Lock|잠그기|ロック|锁定|Bloquear|ล็อก
+Xoá|Delete|삭제|削除|删除|Eliminar|ลบ
+Chữ|Text|텍스트|テキスト|文字|Texto|ข้อความ
+Chọn chữ|Select text|텍스트 선택|テキストを選択|选择文字|Seleccionar texto|เลือกข้อความ
+Cắt|Crop|자르기|切り抜き|裁剪|Recortar|ครอบตัด
+Bút|Pens|펜|ペン|画笔|Lápices|ปากกา
+Thêm chữ|Add text|텍스트 추가|テキストを追加|添加文字|Añadir texto|เพิ่มข้อความ
+Chụp giấy tờ|Scan document|문서 스캔|書類をスキャン|扫描文件|Escanear documento|สแกนเอกสาร
+Chọn từ Ảnh|Choose from Photos|사진에서 선택|写真から選択|从照片中选取|Elegir de Fotos|เลือกจากรูปภาพ
+Lấy tất cả chữ|Get all text|모든 텍스트 가져오기|すべてのテキストを取得|提取全部文字|Obtener todo el texto|ดึงข้อความทั้งหมด
+Lấy chữ đã chọn|Get selected text|선택한 텍스트 가져오기|選択したテキストを取得|提取所选文字|Obtener texto seleccionado|ดึงข้อความที่เลือก
+Không thấy chữ trong ảnh|No text found in this photo|사진에서 텍스트를 찾을 수 없음|写真に文字が見つかりません|照片中没有文字|No hay texto en esta foto|ไม่พบข้อความในรูปนี้
+Xoay|Rotate|회전|回転|旋转|Girar|หมุน
+Cắt theo khung|Crop to frame|프레임에 맞춰 자르기|枠に合わせて切り抜く|按边框裁剪|Recortar al marco|ครอบตัดตามกรอบ
+Chạm vào ảnh để đặt chữ|Tap the photo to place text|사진을 탭하여 텍스트 넣기|写真をタップしてテキストを配置|轻点照片以放置文字|Toca la foto para poner texto|แตะรูปเพื่อวางข้อความ
+Làm nét|Enhance|선명하게|補正|增强|Mejorar|ปรับให้คมชัด
+Trang trước|Previous page|이전 페이지|前のページ|上一页|Página anterior|หน้าก่อนหน้า
+Trang sau|Next page|다음 페이지|次のページ|下一页|Página siguiente|หน้าถัดไป
+Giữ ảnh trong ghi chú|Keep photo in note|사진을 메모에 보관|写真をメモに保存|将照片保留在笔记中|Guardar foto en la nota|เก็บรูปไว้ในโน้ต
+Đang đọc chữ|Reading text|텍스트 읽는 중|文字を読み取り中|正在识别文字|Leyendo texto|กำลังอ่านข้อความ
+Góc cắt %lld|Crop corner %lld|자르기 모서리 %lld|切り抜きの角%lld|裁剪角 %lld|Esquina de recorte %lld|มุมครอบตัด %lld
+Viết lên ảnh|Write on the photo|사진에 쓰기|写真に書き込む|在照片上写字|Escribe en la foto|เขียนบนรูป
+Nền chữ|Text background|텍스트 배경|文字の背景|文字背景|Fondo del texto|พื้นหลังข้อความ
+Xoá chữ|Delete text|텍스트 삭제|テキストを削除|删除文字|Eliminar texto|ลบข้อความ
+Ảnh trong ghi chú|Photo in note|메모 속 사진|メモ内の写真|笔记中的照片|Foto de la nota|รูปในโน้ต
+Chữ nhận được, có thể sửa|Recognised text, editable|인식한 텍스트, 편집 가능|認識したテキスト、編集可能|识别出的文字，可编辑|Texto reconocido, editable|ข้อความที่อ่านได้ แก้ไขได้
+Đã chép|Copied|복사됨|コピーしました|已拷贝|Copiado|คัดลอกแล้ว
+Sao chép|Copy|복사|コピー|拷贝|Copiar|คัดลอก
+Nhờ AI|Ask AI|AI에게 맡기기|AIに頼む|使用 AI|Usar IA|ใช้ AI
+Chữ trong ảnh|Text in photo|사진 속 텍스트|写真の文字|照片中的文字|Texto de la foto|ข้อความในรูป
+Chèn vào ghi chú|Insert into note|메모에 삽입|メモに挿入|插入笔记|Insertar en la nota|แทรกลงโน้ต
+Dịch sang|Translate to|번역|翻訳|翻译为|Traducir a|แปลเป็น
+Viết gọn lại|Make shorter|짧게 다듬기|短くまとめる|精简|Acortar|ย่อให้สั้นลง
+Trang trọng hơn|More formal|더 격식 있게|よりフォーマルに|更正式|Más formal|เป็นทางการขึ้น
+Thân mật hơn|More friendly|더 친근하게|より親しみやすく|更亲切|Más cercano|เป็นกันเองขึ้น
+Viết tiếp|Continue writing|이어서 쓰기|続きを書く|续写|Seguir escribiendo|เขียนต่อ
+Rút việc cần làm|Pull out tasks|할 일 뽑기|タスクを抽出|提取待办|Extraer tareas|ดึงงานที่ต้องทำ
+Tóm tắt|Summarise|요약|要約|总结|Resumir|สรุป
+Bật Apple Intelligence trong Cài đặt để dùng phần này.|Turn on Apple Intelligence in Settings to use this.|이 기능을 쓰려면 설정에서 Apple Intelligence를 켜세요.|この機能を使うには、設定でApple Intelligenceをオンにしてください。|请在“设置”中开启 Apple 智能以使用此功能。|Activa Apple Intelligence en Ajustes para usar esto.|เปิด Apple Intelligence ในการตั้งค่าเพื่อใช้ส่วนนี้
+Máy đang tải mô hình AI. Thử lại sau ít phút.|The AI model is still downloading. Try again in a few minutes.|AI 모델을 내려받는 중이에요. 몇 분 뒤에 다시 시도하세요.|AIモデルをダウンロード中です。数分後にお試しください。|AI 模型正在下载，请几分钟后重试。|El modelo de IA se está descargando. Inténtalo en unos minutos.|กำลังดาวน์โหลดโมเดล AI ลองอีกครั้งในอีกไม่กี่นาที
+Máy này không có Apple Intelligence. Gấp ghi chú vẫn chạy bằng cách chọn câu có sẵn.|This device doesn’t support Apple Intelligence. Folding still works by picking sentences from your note.|이 기기는 Apple Intelligence를 지원하지 않아요. 접기는 메모의 문장을 골라 계속 작동해요.|このデバイスはApple Intelligenceに対応していません。折りたたみはメモ内の文を選んで動作します。|此设备不支持 Apple 智能。折叠仍可使用，会从笔记中挑选句子。|Este dispositivo no admite Apple Intelligence. Plegar sigue funcionando con frases de tu nota.|เครื่องนี้ไม่รองรับ Apple Intelligence การพับยังใช้ได้โดยเลือกประโยคจากโน้ต
+Apple Intelligence hiện chưa dùng được.|Apple Intelligence isn’t available right now.|지금은 Apple Intelligence를 사용할 수 없어요.|現在Apple Intelligenceを利用できません。|Apple 智能目前不可用。|Apple Intelligence no está disponible ahora.|ขณะนี้ใช้ Apple Intelligence ไม่ได้
+Chưa làm được. Thử lại nhé.|That didn’t work. Try again.|처리하지 못했어요. 다시 시도하세요.|うまくいきませんでした。もう一度お試しください。|未能完成，请重试。|No ha funcionado. Inténtalo de nuevo.|ทำไม่สำเร็จ ลองอีกครั้ง
+Ghi chú dài quá. Thử với một đoạn ngắn hơn.|This is too long. Try a shorter passage.|너무 길어요. 더 짧은 글로 시도하세요.|長すぎます。短い文章でお試しください。|内容太长，请用较短的段落重试。|Es demasiado largo. Prueba con un texto más corto.|ยาวเกินไป ลองข้อความที่สั้นลง
+Apple Intelligence chưa hỗ trợ ngôn ngữ này trên máy. Kiểm tra ngôn ngữ trong Cài đặt.|Apple Intelligence doesn’t support this language here. Check your language in Settings.|Apple Intelligence가 이 언어를 지원하지 않아요. 설정에서 언어를 확인하세요.|Apple Intelligenceはこの言語に対応していません。設定で言語を確認してください。|Apple 智能不支持此语言，请在“设置”中检查语言。|Apple Intelligence no admite este idioma. Revisa el idioma en Ajustes.|Apple Intelligence ไม่รองรับภาษานี้ ตรวจสอบภาษาในการตั้งค่า
+Apple Intelligence từ chối nội dung này.|Apple Intelligence declined this content.|Apple Intelligence가 이 내용을 거부했어요.|Apple Intelligenceはこの内容を処理できませんでした。|Apple 智能拒绝处理此内容。|Apple Intelligence ha rechazado este contenido.|Apple Intelligence ปฏิเสธเนื้อหานี้
+Máy đang bận. Thử lại sau giây lát.|The device is busy. Try again in a moment.|기기가 바빠요. 잠시 뒤 다시 시도하세요.|デバイスが混み合っています。少し待ってお試しください。|设备正忙，请稍后重试。|El dispositivo está ocupado. Inténtalo en un momento.|เครื่องกำลังทำงานหนัก ลองอีกครั้งในอีกสักครู่
+Chưa đọc được loại tệp này. Với Word đời cũ (.doc), hãy lưu lại thành .docx.|This file type can’t be read. For older Word files (.doc), save them as .docx.|이 파일 형식은 읽을 수 없어요. 예전 Word 파일(.doc)은 .docx로 저장하세요.|このファイル形式は読み込めません。古いWord（.doc）は.docxで保存し直してください。|无法读取此类文件。旧版 Word (.doc) 请另存为 .docx。|No se puede leer este tipo de archivo. Guarda los Word antiguos (.doc) como .docx.|อ่านไฟล์ชนิดนี้ไม่ได้ ไฟล์ Word รุ่นเก่า (.doc) ให้บันทึกเป็น .docx
+Không thấy chữ nào trong tệp này.|No text was found in this file.|이 파일에서 텍스트를 찾을 수 없어요.|このファイルに文字が見つかりません。|此文件中没有文字。|No se encontró texto en este archivo.|ไม่พบข้อความในไฟล์นี้
+Không nghe được lời nói trong tệp. Kiểm tra ngôn ngữ đã chọn.|No speech was recognised. Check the language you chose.|음성을 인식하지 못했어요. 선택한 언어를 확인하세요.|音声を認識できませんでした。選択した言語を確認してください。|未识别到语音，请检查所选语言。|No se reconoció voz. Revisa el idioma elegido.|ไม่พบเสียงพูดในไฟล์ ตรวจสอบภาษาที่เลือก
+Cho phép Nhận dạng giọng nói trong Cài đặt để chép lời từ ghi âm và video.|Allow Speech Recognition in Settings to transcribe recordings and videos.|녹음과 동영상을 받아쓰려면 설정에서 음성 인식을 허용하세요.|録音やビデオを文字にするには、設定で音声認識を許可してください。|请在“设置”中允许语音识别，以转写录音和视频。|Permite el reconocimiento de voz en Ajustes para transcribir grabaciones y vídeos.|อนุญาตการรู้จำเสียงพูดในการตั้งค่าเพื่อถอดเสียงจากไฟล์บันทึกและวิดีโอ
+Đang đọc tệp|Reading file|파일 읽는 중|ファイルを読み込み中|正在读取文件|Leyendo archivo|กำลังอ่านไฟล์
+Ảnh, ghi âm, video, PDF, Word, PowerPoint hoặc tệp chữ. Pums lấy chữ ra rồi gấp lại thành ý chính.|Photos, recordings, videos, PDF, Word, PowerPoint or text files. Pums takes out the text and folds it into key points.|사진, 녹음, 동영상, PDF, Word, PowerPoint 또는 텍스트 파일. Pums가 글을 꺼내 핵심으로 접어요.|写真、録音、ビデオ、PDF、Word、PowerPoint、テキスト。Pumsが文字を取り出し、要点に折りたたみます。|照片、录音、视频、PDF、Word、PowerPoint 或文本文件。Pums 会提取文字并折叠成要点。|Fotos, grabaciones, vídeos, PDF, Word, PowerPoint o texto. Pums extrae el texto y lo pliega en puntos clave.|รูป เสียงบันทึก วิดีโอ PDF, Word, PowerPoint หรือไฟล์ข้อความ Pums จะดึงข้อความออกมาแล้วพับเป็นประเด็นหลัก
+Chọn tệp|Choose file|파일 선택|ファイルを選択|选择文件|Elegir archivo|เลือกไฟล์
+Ngôn ngữ trong ghi âm và video|Language spoken in recordings and videos|녹음과 동영상의 언어|録音とビデオの言語|录音和视频的语言|Idioma de grabaciones y vídeos|ภาษาในเสียงบันทึกและวิดีโอ
+Không đọc được tệp. Thử lại nhé.|Couldn’t read the file. Try again.|파일을 읽지 못했어요. 다시 시도하세요.|ファイルを読み込めませんでした。もう一度お試しください。|无法读取文件，请重试。|No se pudo leer el archivo. Inténtalo de nuevo.|อ่านไฟล์ไม่ได้ ลองอีกครั้ง
+Cho phép Micrô và Nhận dạng giọng nói trong Cài đặt để dùng phần này.|Allow Microphone and Speech Recognition in Settings to use this.|이 기능을 쓰려면 설정에서 마이크와 음성 인식을 허용하세요.|この機能を使うには、設定でマイクと音声認識を許可してください。|请在“设置”中允许麦克风和语音识别以使用此功能。|Permite el micrófono y el reconocimiento de voz en Ajustes para usar esto.|อนุญาตไมโครโฟนและการรู้จำเสียงพูดในการตั้งค่าเพื่อใช้ส่วนนี้
+Chưa nhận dạng được ngôn ngữ này. Kiểm tra kết nối mạng rồi thử lại.|This language can’t be recognised right now. Check your connection and try again.|지금은 이 언어를 인식할 수 없어요. 연결을 확인하고 다시 시도하세요.|現在この言語を認識できません。接続を確認してもう一度お試しください。|目前无法识别此语言，请检查网络后重试。|Ahora no se puede reconocer este idioma. Revisa la conexión e inténtalo de nuevo.|ขณะนี้รู้จำภาษานี้ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่
+Không mở được micrô. Có thể app khác đang dùng.|Couldn’t open the microphone. Another app may be using it.|마이크를 열 수 없어요. 다른 앱이 사용 중일 수 있어요.|マイクを使用できません。他のアプリが使用中の可能性があります。|无法打开麦克风，可能有其他应用正在使用。|No se pudo abrir el micrófono. Puede que lo use otra app.|เปิดไมโครโฟนไม่ได้ อาจมีแอปอื่นใช้อยู่
+Ngôn ngữ nói|Spoken language|말하는 언어|話す言語|口述语言|Idioma hablado|ภาษาที่พูด
+Bạn cứ nói|Go ahead, speak|말씀하세요|どうぞ話してください|请讲|Habla cuando quieras|พูดได้เลย
+Nói lại|Speak again|다시 말하기|もう一度話す|重新口述|Hablar de nuevo|พูดอีกครั้ง
