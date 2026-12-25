@@ -188,6 +188,10 @@ struct ImportView: View {
             }
         }
         .onDisappear { task?.cancel() }
+        #if DEBUG
+        // Bài thử tự động đưa tệp vào thẳng, vì không bấm được trong app Tệp của hệ thống.
+        .task { if let path = UserDefaults.standard.string(forKey: "testFile") { read { try Self.copy(URL(filePath: path)) } } }
+        #endif
     }
 
     private func read(_ source: @escaping () async throws -> URL) {

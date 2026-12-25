@@ -8,7 +8,7 @@ concurrency:
 jobs:
   core:
     runs-on: macos-26-intel
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: swift test
@@ -35,7 +35,8 @@ jobs:
           - { nhom: chao, bai: test1Welcome }
           - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
           - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings }
-          - { nhom: anh-ngon-ngu, bai: test8Photo test9Languages }
+          - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
+          - { nhom: ngon-ngu, bai: test9Languages }
     runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
@@ -50,7 +51,7 @@ jobs:
           xcodebuild build-for-testing -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO PUMS_CLOUD=NO 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
       - name: Bấm thử từng màn hình
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: |
           set -o pipefail
           xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM"
@@ -60,8 +61,13 @@ jobs:
             trap 'kill -INT $QUAY; wait $QUAY || true' EXIT
           fi
           CHON=(); for BAI in ${{ matrix.bai }}; do CHON+=("-only-testing:PumsUITests/TourTests/$BAI"); done
-          xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build "${CHON[@]}" \
-            -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
+          thu() {
+            rm -rf ket-qua.xcresult
+            xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build "${CHON[@]}" \
+              -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
+          }
+          # Chỉ thử lại khi máy ảo chưa sẵn sàng nên chưa bài nào được chạy. Bài hỏng thật thì vẫn báo hỏng.
+          thu || { ! grep -q "Test Case.*started" test.log && grep -q "failed to initialize for UI testing" test.log && echo "Máy ảo chưa sẵn sàng, thử lại" && thu; }
       - name: Lấy ảnh
         if: always()
         run: xcrun xcresulttool export attachments --path ket-qua.xcresult --output-path shots

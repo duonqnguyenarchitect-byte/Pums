@@ -6,9 +6,10 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi") {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
         // Phải đứng cuối, nếu không hệ thống coi tham số sau là giá trị của nó.
         if samples { app.launchArguments.append("-samples") }
@@ -72,9 +73,9 @@ final class TourTests: XCTestCase {
     }
 
     /// Mức gấp đang chọn ở thanh dưới của trang viết.
-    private func expectLevel(_ name: String, line: UInt = #line) {
+    private func expectLevel(_ name: String, within seconds: TimeInterval = 15, line: UInt = #line) {
         let button = app.buttons.matching(NSPredicate(format: "label == %@ AND selected == true", name)).firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 15), "Chưa ở mức: \(name)", line: line)
+        XCTAssertTrue(button.waitForExistence(timeout: seconds), "Chưa ở mức: \(name)", line: line)
     }
 
     /// Chụm hai ngón trên chính tờ giấy, như khi dùng thật. Chụm cả màn hình thì có ngón rơi vào thanh trên cùng.
@@ -171,6 +172,32 @@ final class TourTests: XCTestCase {
         find(app.buttons, "Thêm chữ").tap()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
         shot("25-them-chu", after: 2)
+    }
+
+    /// PDF có lớp chữ và PDF scan (chỉ là ảnh) đều phải ra chữ, rồi trang tự gấp thành ý chính.
+    func test10ImportPDF() throws {
+        let words = "Hop dong thiet ke nha pho. Ben A thanh toan ba dot. Ben B giao ban ve trong 45 ngay. Bao hanh ban ve 12 thang."
+        let page = CGRect(x: 0, y: 0, width: 595, height: 842)
+        func draw() {
+            UIColor.white.setFill(); UIRectFill(page)
+            (words as NSString).draw(in: page.insetBy(dx: 50, dy: 60), withAttributes: [.font: UIFont.systemFont(ofSize: 24), .foregroundColor: UIColor.black])
+        }
+        let picture = UIGraphicsImageRenderer(size: page.size).image { _ in draw() }
+        let pdf = UIGraphicsPDFRenderer(bounds: page)
+        let files = [("Hop dong", pdf.pdfData { $0.beginPage(); draw() }),
+                     ("Ban scan", pdf.pdfData { $0.beginPage(); picture.draw(in: page) })]
+        for (name, data) in files {
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".pdf")
+            try data.write(to: file)
+            launch(file: file)
+            find(app.buttons, "Ghi chú mới").tap()
+            find(app.buttons, "Thêm").tap()
+            find(app.buttons, "Nhập tệp").tap()
+            expectLevel("Ý chính", within: 60)
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "45 ngay")).firstMatch.waitForExistence(timeout: 10), "Không thấy chữ của tệp: \(name)")
+            shot("26-nhap-\(name)", after: 2)
+            app.terminate()
+        }
     }
 
     func test9Languages() {
