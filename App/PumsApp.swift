@@ -62,13 +62,17 @@ private struct RootView: View {
                 }
             }
             .accessibilityHidden(showsIntro)
-            if showsIntro {
-                ArchIntro(isReady: phase == .active && !AppLock.shared.isCovering) {
-                    withAnimation(.smooth(duration: 0.7)) { showsIntro = false }
+            ZStack {
+                if showsIntro {
+                    ArchIntro(isReady: phase == .active && !AppLock.shared.isCovering) {
+                        withAnimation(.smooth(duration: 0.7)) { showsIntro = false }
+                    }
+                    .transition(.opacity)
                 }
-                .transition(.opacity)
-                .zIndex(1)
             }
+            // Lúc intro mờ dần thì app bên dưới đã bấm được, không nuốt cú chạm.
+            .allowsHitTesting(showsIntro)
+            .zIndex(1)
         }
         .tint(.fore)
         .preferredColorScheme(Theme.shared.choice.scheme)
