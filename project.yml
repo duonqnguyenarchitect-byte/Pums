@@ -70,12 +70,26 @@ targets:
         PumsAppGroup: group.$(PUMS_BUNDLE_ID)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  PumsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PUMS_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Pums
+    dependencies:
+      - target: Pums
 fileGroups: [Products.storekit, Config.xcconfig, README.md]
 schemes:
   Pums:
     build:
       targets:
         Pums: all
+    test:
+      config: Debug
+      targets: [PumsUITests]
     run:
       config: Debug
       storeKitConfiguration: Products.storekit

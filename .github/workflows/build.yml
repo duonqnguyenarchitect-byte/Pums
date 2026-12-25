@@ -13,34 +13,35 @@ jobs:
       matrix:
         os: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Khởi động iPhone ảo
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
+          echo "SIM=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"
       - name: Test lõi
         run: swift test
       - name: Build app và widget
-        if: always()
         run: |
           set -o pipefail
-          xcodebuild -version
-          xcodebuild build -project Pums.xcodeproj -scheme Pums -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO PUMS_CLOUD=NO ARCHS=$(uname -m) 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
-      - name: Chụp màn hình
+          xcodebuild build-for-testing -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO PUMS_CLOUD=NO 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
+      - name: Bấm thử từng màn hình
         run: |
-          mkdir -p shots
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
-          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
-          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Pums.app
-          xcrun simctl launch "$ID" com.example.pums -samples; sleep 12
-          xcrun simctl io "$ID" screenshot shots/1-mo-dau.png
-          xcrun simctl terminate "$ID" com.example.pums || true
-          xcrun simctl launch "$ID" com.example.pums -samples -welcomed YES; sleep 8
-          xcrun simctl io "$ID" screenshot shots/2-thu-vien.png
+          set -o pipefail
+          xcrun simctl bootstatus "$SIM"
+          xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
+            -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
+      - name: Lấy ảnh
+        if: always()
+        run: xcrun xcresulttool export attachments --path ket-qua.xcresult --output-path shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ket-qua-${{ matrix.os }}
           path: |
             build.log
+            test.log
             shots

@@ -1,0 +1,129 @@
+import XCTest
+
+/// Bấm qua các màn chính như người dùng thật và chụp lại từng bước.
+final class TourTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() { continueAfterFailure = false }
+
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi") {
+        app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        if welcomed { app.launchArguments += ["-welcomed", "YES"] }
+        // Phải đứng cuối, nếu không hệ thống coi tham số sau là giá trị của nó.
+        if samples { app.launchArguments.append("-samples") }
+        app.launch()
+    }
+
+    private func shot(_ name: String, after delay: TimeInterval = 1.5) {
+        Thread.sleep(forTimeInterval: delay)
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    @discardableResult
+    private func find(_ query: XCUIElementQuery, _ text: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let element = query.matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 30), "Không thấy: \(text)", file: file, line: line)
+        return element
+    }
+
+    private func openSample() {
+        let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Căn hộ chị Linh")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60))
+        card.tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30))
+    }
+
+    func test1Welcome() {
+        launch(welcomed: false, samples: false)
+        find(app.buttons, "Bắt đầu")
+        shot("01-chao", after: 7)
+        find(app.buttons, "Bắt đầu").tap()
+        find(app.buttons, "Bỏ qua")
+        shot("02-xin-quyen")
+        find(app.buttons, "Bỏ qua").tap()
+        find(app.buttons, "Viết ghi chú")
+        shot("03-trong")
+    }
+
+    func test2Library() {
+        launch()
+        find(app.buttons, "Gấp tất cả")
+        shot("04-thu-vien", after: 3)
+        find(app.buttons, "Gấp tất cả").tap()
+        shot("05-thu-vien-y-chinh")
+        find(app.buttons, "Gấp tất cả").tap()
+        shot("06-thu-vien-mot-cau")
+        find(app.buttons, "Gấp tất cả").tap()
+    }
+
+    func test3FoldNote() {
+        launch()
+        openSample()
+        shot("07-trang-viet")
+        app.pinch(withScale: 0.4, velocity: -1.5)
+        shot("08-gap-y-chinh", after: 2.5)
+        app.pinch(withScale: 0.4, velocity: -1.5)
+        shot("09-gap-mot-cau", after: 2.5)
+    }
+
+    func test4WriteNote() {
+        launch()
+        find(app.buttons, "Ghi chú mới").tap()
+        let body = app.textViews.firstMatch
+        XCTAssertTrue(body.waitForExistence(timeout: 30))
+        body.tap()
+        body.typeText("Pums test one\nSecond line")
+        shot("10-dang-viet")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Pums test one")).firstMatch.waitForExistence(timeout: 20))
+    }
+
+    func test5Draw() {
+        launch()
+        openSample()
+        find(app.buttons, "Thêm").tap()
+        find(app.buttons, "Vẽ").tap()
+        find(app.buttons, "Bút máy").tap()
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.3))
+        from.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
+        shot("11-ve")
+        find(app.buttons, "Lưu").tap()
+        shot("12-ghi-chu-co-hinh-ve")
+    }
+
+    func test6Plan() {
+        launch()
+        find(app.buttons, "Hỏi ghi chú").tap()
+        find(app.buttons, "Lập kế hoạch tuần này")
+        shot("13-hoi")
+        find(app.buttons, "Lập kế hoạch tuần này").tap()
+        find(app.buttons, "Lưu thành ghi chú")
+        shot("14-ke-hoach", after: 4)
+    }
+
+    func test7Settings() {
+        launch()
+        find(app.buttons, "Cài đặt").tap()
+        find(app.buttons, "Xưởng widget")
+        shot("15-cai-dat")
+        find(app.buttons, "Xưởng widget").tap()
+        shot("16-xuong-widget", after: 3)
+        app.navigationBars.buttons.firstMatch.tap()
+        find(app.buttons, "Pums Pro").tap()
+        shot("17-pro", after: 4)
+    }
+
+    func test8Languages() {
+        for language in ["en", "ko", "ja", "zh-Hans", "es", "th"] {
+            launch(samples: false, language: language)
+            XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 30))
+            app.navigationBars.buttons.element(boundBy: 1).tap()
+            shot("20-cai-dat-\(language)", after: 2)
+            app.terminate()
+        }
+    }
+}

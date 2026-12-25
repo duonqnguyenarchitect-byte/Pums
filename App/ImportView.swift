@@ -211,7 +211,7 @@ struct ImportView: View {
     }
 
     /// Chép vào thư mục tạm, vì quyền đọc tệp gốc chỉ có trong chốc lát.
-    private static func copy(_ url: URL) throws -> URL {
+    private nonisolated static func copy(_ url: URL) throws -> URL {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
