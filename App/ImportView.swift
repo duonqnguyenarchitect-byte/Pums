@@ -68,7 +68,7 @@ enum FileReader {
             guard let page = document.page(at: index) else { continue }
             let text = (page.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             if text.count > 20 {
-                pages.append(text)
+                pages.append(NoteText.unwrapped(text))
             } else {
                 // Trang scan không có lớp chữ thì quét như ảnh.
                 let size = page.bounds(for: .mediaBox).size

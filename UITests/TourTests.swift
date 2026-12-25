@@ -6,11 +6,12 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
         if adviser { app.launchArguments += ["-testAdviser", "YES"] }
+        if let photo { app.launchArguments += ["-testPhoto", photo.path] }
         if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
         // Phải đứng cuối, nếu không hệ thống coi tham số sau là giá trị của nó.
@@ -204,18 +205,13 @@ final class TourTests: XCTestCase {
         shot("19-ma-dung", after: 2)
     }
 
-    func test8Photo() {
-        launch()
+    func test8Photo() throws {
+        let photo = FileManager.default.temporaryDirectory.appendingPathComponent("anh-mau.png")
+        try Data(contentsOf: URL(filePath: #filePath).deletingLastPathComponent().appending(path: "anh-mau.png")).write(to: photo)
+        launch(photo: photo)
         openSample()
         find(app.buttons, "Thêm").tap()
         find(app.buttons, "Chụp hoặc thêm ảnh").tap()
-        find(app.buttons, "Chọn từ Ảnh").tap()
-        let photo = app.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'")).firstMatch
-        XCTAssertTrue(photo.waitForExistence(timeout: 60))
-        shot("21-chon-anh")
-        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        let done = app.buttons.matching(NSPredicate(format: "label IN {'Add', 'Thêm', 'Done', 'Xong'}"))
-        if done.firstMatch.waitForExistence(timeout: 10) { done.allElementsBoundByIndex.last { $0.isHittable }?.tap() }
         find(app.buttons, "Cắt")
         shot("22-ban-anh", after: 6)
         find(app.buttons, "Cắt").tap()

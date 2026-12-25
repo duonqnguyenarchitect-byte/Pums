@@ -113,6 +113,33 @@ enum NoteText {
             .trimmingCharacters(in: .whitespaces)
     }
 
+    /// Thái, Hán, Nhật. Tiếng Hàn có dấu cách; chữ Việt có dấu nằm ở 1E00–1EFF nên không tính.
+    private static func isSolid(_ character: Character?) -> Bool {
+        guard let value = character?.unicodeScalars.first?.value else { return false }
+        return (0x0E00...0x0E7F).contains(value) || (0x3040...0x30FF).contains(value) || (0x3400...0x9FFF).contains(value)
+    }
+
+    /// PDF ngắt dòng theo bề rộng trang, nên câu bị cắt đôi. Nối lại dòng chưa hết câu; giữ dòng ngắn, mục và gạch đầu dòng.
+    static func unwrapped(_ text: String) -> String {
+        let rows = text.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }
+        let full = rows.map(\.count).max() ?? 0
+        var result: [String] = []
+        var continues = false
+        for row in rows {
+            let startsItem = row.range(of: #"^([•○✓▪◦*–—-]|\d+[.)]|\p{L}[.)])\s"#, options: .regularExpression) != nil
+            if continues, !row.isEmpty, !startsItem {
+                // Chữ Hán, Nhật, Thái viết liền, không thêm dấu cách.
+                let joint = isSolid(result[result.count - 1].last) && isSolid(row.first) ? "" : " "
+                result[result.count - 1] += joint + row
+            } else {
+                result.append(row)
+            }
+            let ends = row.last.map { ".!?:;。！？…".contains($0) } ?? true
+            continues = !ends && Double(row.count) >= Double(full) * 0.6
+        }
+        return result.joined(separator: "\n")
+    }
+
     // MARK: Tìm
 
     /// Điểm khớp giữa câu hỏi và ghi chú, không phân biệt dấu.

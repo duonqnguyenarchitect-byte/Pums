@@ -53,8 +53,8 @@ private struct RedeemView: View {
                     .phaseAnimator(reduceMotion ? [0.0] : [0, -8, 7, -4, 0], trigger: misses) { view, x in view.offset(x: x) } animation: { _ in .snappy(duration: 0.09) }
                     .onChange(of: code) { _, new in
                         problem = nil
-                        let tidy = GiftCode.grouped(new)
-                        if tidy != new { code = tidy }
+                        // Chỉ chia nhóm khi vừa gõ đủ. Sửa chữ sau từng phím làm ô nhập kẹt khi gõ hoặc xoá nhanh.
+                        if new.count == GiftCode.length, GiftCode.clean(new).count == GiftCode.length { code = GiftCode.grouped(new) }
                     }
                 Text(problem ?? String(localized: "Mã gồm 16 chữ và số.")).font(.footnote).foregroundStyle(.secondary)
                 Button("Dùng mã", action: redeem)

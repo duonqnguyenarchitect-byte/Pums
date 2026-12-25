@@ -185,4 +185,13 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Planner.assign(tasks, slots: [], habits: Habits(), best: nil) { _ in nil }, [:])
         XCTAssertEqual([3, 9, 14, 20].map(Planner.slot(hour:)), [2, 0, 1, 2])
     }
+
+    func testWrappedPagesReadAsWholeSentences() {
+        XCTAssertEqual(NoteText.unwrapped("Hop dong thiet ke nha pho. Ben A thanh toan ba\ndot. Ben B giao ban ve trong 45 ngay. Bao hanh\nban ve 12 thang."),
+                       "Hop dong thiet ke nha pho. Ben A thanh toan ba dot. Ben B giao ban ve trong 45 ngay. Bao hanh ban ve 12 thang.")
+        XCTAssertEqual(NoteText.unwrapped("Chủ nhà muốn xem bản thiết kế\nở phòng khách trước."), "Chủ nhà muốn xem bản thiết kế ở phòng khách trước.")
+        let list = "Vật liệu\n• Đá xám cho mặt bếp và đảo bếp ở giữa\n• Gỗ óc chó cho toàn bộ hệ tủ trong nhà\n\nGhi chú"
+        XCTAssertEqual(NoteText.unwrapped(list), list)
+        XCTAssertEqual(NoteText.unwrapped("我们决定先完成厨房的设计方案\n然后再选石材。"), "我们决定先完成厨房的设计方案然后再选石材。")
+    }
 }

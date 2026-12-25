@@ -259,6 +259,12 @@ struct PhotoDesk: View {
             .toolbar { toolbar }
         }
         .interactiveDismissDisabled(!history.isEmpty)
+        #if DEBUG
+        // Bảng chọn ảnh của hệ thống hay treo trên iPhone ảo, nên bài thử đưa ảnh vào thẳng.
+        .task {
+            if pages.isEmpty, let path = UserDefaults.standard.string(forKey: "testPhoto"), let image = UIImage(contentsOfFile: path) { load([image]) }
+        }
+        #endif
         .fullScreenCover(isPresented: $showsCamera) {
             DocumentCamera { found in
                 showsCamera = false

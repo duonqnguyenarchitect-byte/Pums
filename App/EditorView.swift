@@ -208,6 +208,7 @@ struct EditorView: View {
                 case .points where value.magnification > 1: finish(value.magnification > 1.25 ? .open : .points)
                 case .points where value.magnification < 0.82: go(to: .gist)
                 case .gist where value.magnification > 1.2: go(to: .points)
+                case .points where page != nil: finish(.points)
                 default: break
                 }
             }
@@ -223,6 +224,9 @@ struct EditorView: View {
             progress = 1
             finish(.open)
         } else {
+            // Đầu cú chụm, hai ngón có thể nhích ra làm tờ giấy bung hé; dọn nó trước khi đổi mức.
+            page = nil
+            progress = 1
             withAnimation(.spring(duration: 0.45, bounce: 0.2)) { level = target }
         }
     }
