@@ -99,11 +99,13 @@ struct ArchIntro: View {
             .task {
                 if reduceMotion {
                     drawn = 1
+                    try? await Task.sleep(for: .seconds(1.15))
                 } else {
-                    try? await Task.sleep(for: .seconds(0.15))
-                    withAnimation(.smooth(duration: 0.85)) { drawn = 1 }
+                    try? await Task.sleep(for: .seconds(0.35))
+                    withAnimation(.smooth(duration: 1.5)) { drawn = 1 }
+                    // Vẽ xong thì đứng yên một nhịp cho mắt kịp nhìn.
+                    try? await Task.sleep(for: .seconds(2.2))
                 }
-                try? await Task.sleep(for: .seconds(1.15))
                 done()
             }
     }

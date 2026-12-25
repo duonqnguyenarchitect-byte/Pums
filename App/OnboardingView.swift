@@ -14,7 +14,7 @@ struct OnboardingView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if step < 0 {
-                ArchIntro { withAnimation(Motion.page) { step = 0 } }.transition(.blurReplace)
+                ArchIntro { withAnimation(.smooth(duration: 0.8)) { step = 0 } }.transition(.blurReplace)
             } else if step == 0 {
                 WelcomeStep { withAnimation(Motion.page) { step = 1 } }.transition(.blurReplace)
             } else if step == 1 {
