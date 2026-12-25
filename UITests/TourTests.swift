@@ -123,7 +123,7 @@ final class TourTests: XCTestCase {
         shot("15-cai-dat")
         find(app.buttons, "Xưởng widget").tap()
         shot("16-xuong-widget", after: 3)
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars["Xưởng widget"].buttons.element(boundBy: 0).tap()
         find(app.buttons, "Pums Pro").tap()
         shot("17-pro", after: 4)
     }

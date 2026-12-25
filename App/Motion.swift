@@ -84,13 +84,17 @@ struct ArchIntro: View {
     @State private var drawn = 0.0
 
     var body: some View {
-        Arch()
-            .trim(from: 0, to: drawn)
-            .stroke(.white, style: StrokeStyle(lineWidth: 27, lineCap: .round, lineJoin: .round))
+        let stroke = StrokeStyle(lineWidth: 27, lineCap: .round, lineJoin: .round)
+        ZStack {
+            // Trùng khít với ảnh LaunchArch ở màn khởi động, nên nét trắng như chạy tiếp trên dấu mờ.
+            Arch().stroke(Color(white: 0.28), style: stroke)
+            Arch().trim(from: 0, to: drawn).stroke(.white, style: stroke)
+                // Đầu nét tròn vẫn hiện một chấm khi độ dài bằng 0.
+                .opacity(drawn > 0 ? 1 : 0)
+        }
             .frame(width: 85, height: 72)
-            // Đầu nét tròn vẫn hiện một chấm khi độ dài bằng 0.
-            .opacity(drawn > 0 ? 1 : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea()
             .accessibilityHidden(true)
             .task {
                 if reduceMotion {

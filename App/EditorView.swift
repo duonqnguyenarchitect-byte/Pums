@@ -60,7 +60,7 @@ struct EditorView: View {
             }
         }
         .tint(ink)
-        .sheet(item: $sheet, content: panel)
+        .sheet(item: $sheet) { panel($0).presentationBackground(.black) }
         .onAppear(perform: start)
         .onDisappear(perform: close)
         .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false } }

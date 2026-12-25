@@ -127,7 +127,7 @@
 		E9E9D378B9179FF92F7155AB /* PumsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PumsApp.swift; sourceTree = "<group>"; };
 		EA50ECD8A2A371001281108D /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		F1F58BF61C6B04118C191101 /* AskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskView.swift; sourceTree = "<group>"; };
-		"TEMP_73CADA6B-2E25-4E7B-AECF-FBBBC75C65BA" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		"TEMP_22EF967D-9AB5-4676-B7DA-C909E6819F3E" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -225,10 +225,10 @@
 			path = App;
 			sourceTree = "<group>";
 		};
-		"TEMP_3B694D24-A4DA-4E3F-836B-CAC2722EDE71" /* pums */ = {
+		"TEMP_D505F3AE-44D5-467C-BF6A-8241DEEE9807" /* pums */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_73CADA6B-2E25-4E7B-AECF-FBBBC75C65BA" /* Config.xcconfig */,
+				"TEMP_22EF967D-9AB5-4676-B7DA-C909E6819F3E" /* Config.xcconfig */,
 			);
 			path = pums;
 			sourceTree = "<group>";
@@ -514,7 +514,7 @@
 		};
 		95B2D35E8BAF271DAB3A65E8 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_73CADA6B-2E25-4E7B-AECF-FBBBC75C65BA" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_22EF967D-9AB5-4676-B7DA-C909E6819F3E" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -618,7 +618,7 @@
 		};
 		FFA577CADA0EC5D83E6A2AE9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_73CADA6B-2E25-4E7B-AECF-FBBBC75C65BA" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_22EF967D-9AB5-4676-B7DA-C909E6819F3E" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

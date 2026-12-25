@@ -62,12 +62,15 @@ struct LibraryView: View {
             }
         }
         .sheet(item: $router.sheet) { sheet in
-            switch sheet {
-            case .ask: AskView()
-            case .settings: SettingsView()
-            case .studio: WidgetStudioView()
-            case .pro: ProView()
+            Group {
+                switch sheet {
+                case .ask: AskView()
+                case .settings: SettingsView()
+                case .studio: WidgetStudioView()
+                case .pro: ProView()
+                }
             }
+            .presentationBackground(.black)
         }
         .onChange(of: router.sheet) { profile = SharedStore.shared.profile() }
         #if DEBUG
