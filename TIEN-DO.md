@@ -25,10 +25,10 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 
 ## Việc đang dở
 
-1. Thử trên iPhone thật, chưa ai xác nhận: chụm tay để gấp giấy trong ghi chú (không còn đóng trang, nhưng lượt thử 25/12 giấy không gấp; đang tìm nguyên nhân), chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu, widget.
+1. Thử trên iPhone thật, chưa ai xác nhận: chụm tay để gấp giấy trong ghi chú (máy ảo: Toàn bài → Ý chính đạt; Ý chính → Một câu vừa sửa, chờ lượt thử), chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu, widget.
 2. Bài thử `test3FoldNote` (chụm) và `test3FoldWithButtons` (nút) trên GitHub Actions: đọc kết quả ở lượt mới nhất. `anh-ngon-ngu` từng hỏng do máy ảo không khởi động được, chưa có kết quả thật.
-3. Nhánh `cai-dat`: khoá app bằng Face ID, nhắc hằng ngày, xuất ghi chú. Chưa build trên macOS, chưa gộp.
-4. Mức "Ý chính" đang tính cả thẻ `#...` và dòng "Liên quan: [[...]]" là ý chính; cần lọc bỏ.
+3. Phần Cài đặt (khoá app, giờ nhắc, giấy mới, nút dấu cộng, xuất ghi chú) đã gộp vào `main`, chưa có trong bản TestFlight 202612251812.
+4. Giá Pro đang chờ chốt.
 
 ## Trước khi lên App Store
 

@@ -118,10 +118,11 @@ struct EditorView: View {
             .frame(maxWidth: 720).frame(maxWidth: .infinity)
         }
         .foregroundStyle(ink)
-        .contentShape(.rect)
-        .simultaneousGesture(pinch)
         .sensoryFeedback(.impact(weight: .medium), trigger: level)
         .safeAreaInset(edge: .bottom) { bar }
+        // Nhận cả ngón tay đặt lên vùng thanh dưới, vì khi chụm rộng một ngón hay rơi vào đó.
+        .contentShape(.rect)
+        .simultaneousGesture(pinch)
     }
 
     private var photoStrip: some View {
