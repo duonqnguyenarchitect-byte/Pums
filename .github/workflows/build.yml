@@ -25,13 +25,14 @@ jobs:
           ls Pums.xcarchive/Products/Applications/Pums.app Pums.xcarchive/Products/Applications/Pums.app/PlugIns
           test -f Pums.xcarchive/Products/Applications/Pums.app/PrivacyInfo.xcprivacy
   build:
-    # Chia bài thử cho bốn máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
+    # Chia bài thử cho nhiều máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
     name: build (${{ matrix.nhom }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { nhom: chao-gap, bai: test1Welcome test3FoldNote, phim: true }
+          - { nhom: gap, bai: test3FoldNote, phim: true }
+          - { nhom: chao, bai: test1Welcome }
           - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
           - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings }
           - { nhom: anh-ngon-ngu, bai: test8Photo test9Languages }

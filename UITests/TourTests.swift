@@ -71,14 +71,25 @@ final class TourTests: XCTestCase {
         find(app.buttons, "Gấp tất cả").tap()
     }
 
+    /// Mức gấp đang chọn ở thanh dưới của trang viết.
+    private func expectLevel(_ name: String, line: UInt = #line) {
+        let button = app.buttons.matching(NSPredicate(format: "label == %@ AND selected == true", name)).firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 15), "Chưa ở mức: \(name)", line: line)
+    }
+
     func test3FoldNote() {
         launch()
         openSample()
         shot("07-trang-viet")
         app.pinch(withScale: 0.4, velocity: -1.5)
+        expectLevel("Ý chính")
         shot("08-gap-y-chinh", after: 2.5)
         app.pinch(withScale: 0.4, velocity: -1.5)
+        expectLevel("Một câu")
         shot("09-gap-mot-cau", after: 2.5)
+        app.buttons.matching(NSPredicate(format: "label == %@", "Toàn bài")).firstMatch.tap()
+        expectLevel("Toàn bài")
+        shot("09b-mo-lai", after: 2)
     }
 
     func test4WriteNote() {

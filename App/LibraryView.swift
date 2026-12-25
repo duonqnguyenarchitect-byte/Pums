@@ -9,7 +9,6 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var tag: String?
     @State private var limit = 60
-    @Namespace private var space
     @State private var profile = SharedStore.shared.profile()
 
     private var level: FoldLevel { FoldLevel(rawValue: levelRaw) ?? .open }
@@ -57,7 +56,8 @@ struct LibraryView: View {
             .toolbar { toolbar }
             .navigationDestination(for: UUID.self) { id in
                 if let note = notes.first(where: { $0.id == id }) {
-                    EditorView(note: note).navigationTransition(.zoom(sourceID: id, in: space))
+                    // Không dùng chuyển cảnh .zoom: nó giành cử chỉ chụm hai ngón để đóng trang, đè lên thao tác gấp giấy.
+                    EditorView(note: note)
                 }
             }
         }
@@ -86,7 +86,6 @@ struct LibraryView: View {
                 ForEach(Array(shown.prefix(limit).enumerated()), id: \.element.id) { index, note in
                     Button { router.path.append(note.id) } label: { NoteCard(note: note, level: level) }
                         .buttonStyle(SheetPress())
-                        .matchedTransitionSource(id: note.id, in: space)
                         .contextMenu { NoteActions(note: note) }
                         // Chụm tay tới đâu, giấy ép xuống tới đó.
                         .modifier(Squash())
