@@ -77,9 +77,9 @@ struct WidgetStudioView: View {
                 Slider(value: $draft.textScale, in: 0.8...1.5).accessibilityLabel("Cỡ chữ")
                 Image(systemName: "textformat.size.larger")
             }
-            Toggle("Tiêu đề", isOn: $draft.showsTitle)
-            Toggle("Ngày sửa", isOn: $draft.showsDate)
-            Toggle("Nút gấp", isOn: $draft.showsFoldButton)
+            Toggle("Tiêu đề", isOn: $draft.showsTitle).tint(.green)
+            Toggle("Ngày sửa", isOn: $draft.showsDate).tint(.green)
+            Toggle("Nút gấp", isOn: $draft.showsFoldButton).tint(.green)
             TextField("Tên kiểu", text: $draft.name).padding(14).background(Paper.den.color, in: .capsule)
         }
         .tint(.gray)

@@ -140,6 +140,7 @@ final class TourTests: XCTestCase {
         find(app.buttons, "Cài đặt").tap()
         find(app.buttons, "Xưởng widget")
         shot("34-cai-dat-trang")
+        app.swipeUp()
         find(app.buttons, "Pums Pro").tap()
         shot("35-pro-trang", after: 3)
     }

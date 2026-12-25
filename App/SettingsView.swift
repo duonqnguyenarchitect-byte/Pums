@@ -45,7 +45,7 @@ struct SettingsView: View {
                             Text(item.isPro && !pro.isActive ? "\(item.name) (Pro)" : item.name).tag(item.rawValue)
                         }
                     } label: { Label("Giấy mới", systemImage: "swatchpalette") }
-                    Toggle(isOn: $profile.reminds) { Label("Nhắc xem lại việc", systemImage: "bell") }
+                    Toggle(isOn: $profile.reminds) { Label("Nhắc xem lại việc", systemImage: "bell") }.tint(.green)
                     if profile.reminds {
                         DatePicker("Giờ nhắc", selection: reminderTime, displayedComponents: .hourAndMinute)
                     }
@@ -58,9 +58,9 @@ struct SettingsView: View {
                     NavigationLink { TrashView() } label: { Label("Đã xoá", systemImage: "trash") }
                 }
                 Section {
-                    Toggle(isOn: Binding(get: { isLocked }, set: lock)) { Label("Khoá app", systemImage: "faceid") }
+                    Toggle(isOn: Binding(get: { isLocked }, set: lock)) { Label("Khoá app", systemImage: "faceid") }.tint(.green)
                         .disabled(!Lock.isAvailable)
-                    Toggle(isOn: $shakeLocks) { Label("Lắc để khoá ghi chú", systemImage: "iphone.radiowaves.left.and.right") }
+                    Toggle(isOn: $shakeLocks) { Label("Lắc để khoá ghi chú", systemImage: "iphone.radiowaves.left.and.right") }.tint(.green)
                     ShareLink(item: NotesExport(), preview: SharePreview("Pums.md")) { Label("Xuất ghi chú", systemImage: "square.and.arrow.up") }
                 } footer: {
                     Text("Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.")
@@ -150,7 +150,7 @@ private struct HabitsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Toggle("Học thói quen của tôi", isOn: Binding(get: { habits.isOn }, set: { value in update { $0.isOn = value } }))
+                Toggle("Học thói quen của tôi", isOn: Binding(get: { habits.isOn }, set: { value in update { $0.isOn = value } })).tint(.green)
                 if habits.isOn {
                     VStack(alignment: .leading, spacing: 12) {
                         if let peak = habits.peak {
