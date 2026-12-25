@@ -32,7 +32,12 @@ struct SettingsView: View {
                 }
                 Section {
                     NavigationLink { ProView().toolbar(.hidden, for: .navigationBar) } label: {
-                        LabeledContent("\(AppInfo.name) Pro", value: pro.isActive ? String(localized: "Đang dùng") : "")
+                        // Giá trị rỗng làm nút mất nhãn với VoiceOver, nên chỉ thêm khi đã mua.
+                        if pro.isActive {
+                            LabeledContent("\(AppInfo.name) Pro", value: String(localized: "Đang dùng"))
+                        } else {
+                            Text("\(AppInfo.name) Pro")
+                        }
                     }
                     if pro.isActive { Button("Quản lý đăng ký") { showsSubscription = true } }
                 }
