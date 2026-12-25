@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 concurrency:
-  group: build-${{ github.ref }}
+  group: thu-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   core:
@@ -13,13 +13,18 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift test
   build:
-    # Hai loại máy để không phải chờ khi một loại hết chỗ.
+    # Chia bài thử cho bốn máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
+    name: build (${{ matrix.nhom }})
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-26-intel]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+        include:
+          - { nhom: chao-gap, bai: test1Welcome test3FoldNote, phim: true }
+          - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
+          - { nhom: ke-hoach-cai-dat, bai: test6Plan test7Settings }
+          - { nhom: anh-ngon-ngu, bai: test8Photo test9Languages }
+    runs-on: macos-26-intel
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Chọn iPhone ảo
@@ -32,13 +37,17 @@ jobs:
           xcodebuild build-for-testing -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO PUMS_CLOUD=NO 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' | sort -u
       - name: Bấm thử từng màn hình
+        timeout-minutes: 20
         run: |
           set -o pipefail
           xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM"
           xcrun simctl addmedia "$SIM" UITests/anh-mau.png
-          xcrun simctl io "$SIM" recordVideo --codec h264 --force quay.mp4 & QUAY=$!
-          trap 'kill -INT $QUAY; wait $QUAY || true' EXIT
-          xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
+          if [ "${{ matrix.phim }}" = true ]; then
+            xcrun simctl io "$SIM" recordVideo --codec h264 --force quay.mp4 & QUAY=$!
+            trap 'kill -INT $QUAY; wait $QUAY || true' EXIT
+          fi
+          CHON=(); for BAI in ${{ matrix.bai }}; do CHON+=("-only-testing:PumsUITests/TourTests/$BAI"); done
+          xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build "${CHON[@]}" \
             -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
       - name: Lấy ảnh
         if: always()
@@ -46,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ket-qua-${{ matrix.os }}
+          name: ket-qua-${{ matrix.nhom }}
           path: |
             build.log
             test.log
