@@ -1,0 +1,39 @@
+#!/bin/zsh
+# Đóng gói, ký và tải Pums lên TestFlight. Cần Local.xcconfig (mã app, Team ID) và Apple ID đã đăng nhập trong Xcode.
+cd "${0:A:h}/.." || exit 1
+TEAM=$(sed -n 's/^DEVELOPMENT_TEAM *= *//p' Local.xcconfig 2>/dev/null)
+APP=$(sed -n 's/^PUMS_BUNDLE_ID *= *//p' Local.xcconfig 2>/dev/null)
+if [[ -z "$TEAM" || -z "$APP" ]]; then echo "Thiếu PUMS_BUNDLE_ID hoặc DEVELOPMENT_TEAM trong Local.xcconfig"; exit 1; fi
+
+OUT=.testflight/$(date +%Y%m%d%H%M)
+mkdir -p "$OUT"
+BUILD=${OUT:t}
+
+fail() { echo "\n❌ $1\n"; grep -hE 'error:|error ' "$2" | sort -u | tail -12; echo "\nNhật ký đầy đủ: $PWD/$2"; exit 1; }
+
+echo "1/2  Đóng gói và ký $APP, bản $BUILD. Mất vài phút..."
+xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' \
+  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" \
+  > "$OUT/dong-goi.log" 2>&1 || fail "Chưa đóng gói được." "$OUT/dong-goi.log"
+echo "     Xong."
+
+echo "\nNếu chưa có app Pums trên App Store Connect, tạo ngay bây giờ:"
+echo "  appstoreconnect.apple.com > Apps > + > New App > iOS, tên Pums, Bundle ID $APP, SKU pums"
+read "?Có rồi thì nhấn Enter để tải lên... "
+
+cat > "$OUT/tuy-chon.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>method</key><string>app-store-connect</string>
+<key>destination</key><string>upload</string>
+<key>signingStyle</key><string>automatic</string>
+<key>teamID</key><string>$TEAM</string>
+<key>testFlightInternalTestingOnly</key><true/>
+</dict></plist>
+PLIST
+echo "2/2  Tải lên Apple..."
+xcodebuild -exportArchive -archivePath "$OUT/Pums.xcarchive" -exportPath "$OUT/xuat" \
+  -exportOptionsPlist "$OUT/tuy-chon.plist" -allowProvisioningUpdates \
+  > "$OUT/tai-len.log" 2>&1 || fail "Chưa tải lên được." "$OUT/tai-len.log"
+echo "\n✅ Đã tải lên. Apple cần xử lý một lúc rồi bản $BUILD sẽ hiện trong mục TestFlight."
