@@ -27,13 +27,16 @@ struct SettingsView: View {
                         Button("Đăng xuất", role: .destructive) { account.signOut() }
                     } else if AppInfo.usesCloud {
                         SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName] } onCompletion: { _ = account.finish($0) }
-                            .signInWithAppleButtonStyle(.white).frame(height: 48).clipShape(.capsule)
+                            .signInWithAppleButtonStyle(Theme.isLight ? .black : .white).frame(height: 48).clipShape(.capsule)
                             .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                     }
                 } footer: {
                     Text(account.cloudText)
                 }
                 Section {
+                    Picker(selection: Bindable(Theme.shared).choice) {
+                        ForEach(Theme.Choice.allCases) { Text($0.name).tag($0) }
+                    } label: { Label("Giao diện", systemImage: "circle.lefthalf.filled") }
                     Picker(selection: $profile.capture) {
                         ForEach(CaptureMode.allCases) { Text($0.name).tag($0.rawValue) }
                     } label: { Label("Nút dấu cộng", systemImage: "plus") }
@@ -82,10 +85,10 @@ struct SettingsView: View {
                     Text(Intelligence.problem ?? String(localized: "AI chạy ngay trên máy bằng Apple Intelligence. Ghi chú không gửi đi đâu."))
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(.fore)
             .animation(.smooth, value: profile.reminds)
             .scrollContentBackground(.hidden)
-            .background(.black)
+            .background(.group)
             .onChange(of: profile) { old, new in
                 SharedStore.shared.write(new)
                 guard old.reminds != new.reminds || old.reminderTime != new.reminderTime else { return }
@@ -98,7 +101,7 @@ struct SettingsView: View {
             // Khảo sát ở mục Thói quen cũng sửa các lựa chọn này.
             .onAppear { profile = SharedStore.shared.profile() }
             .redeemCode(isPresented: $showsCode)
-            .sheet(isPresented: $showsPro) { ProView().presentationBackground(.black) }
+            .sheet(isPresented: $showsPro) { ProView().presentationBackground(.back) }
             .navigationTitle("Cài đặt")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } } }
@@ -158,7 +161,7 @@ private struct HabitsView: View {
                         HStack(alignment: .bottom, spacing: 3) {
                             ForEach(0..<24, id: \.self) { hour in
                                 let isPeak = habits.peak.map { hour == $0 || hour == ($0 + 1) % 24 } ?? false
-                                Capsule().fill(.white.opacity(isPeak ? 1 : 0.3))
+                                Capsule().fill(.fore.opacity(isPeak ? 1 : 0.3))
                                     .frame(height: 6 + 110 * habits.hours[hour] / max(habits.hours.max() ?? 1, 1))
                             }
                         }
@@ -186,7 +189,7 @@ private struct HabitsView: View {
             }
             .padding(24)
         }
-        .background(.black)
+        .background(.back)
         .sheet(isPresented: $showsSurvey) {
             SurveyView {
                 showsSurvey = false
@@ -226,7 +229,7 @@ private struct TrashView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(.black)
+        .background(.group)
         .overlay {
             if notes.isEmpty { ContentUnavailableView("Thùng rác trống", systemImage: "trash", description: Text("Ghi chú đã xoá ở đây 30 ngày rồi mất hẳn.")) }
         }

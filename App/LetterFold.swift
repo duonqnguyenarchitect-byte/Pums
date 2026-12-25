@@ -57,8 +57,8 @@ struct LetterFold: View, Animatable {
                 Image(uiImage: page).resizable()
                     .frame(width: width, height: height)
                     .offset(y: strip * CGFloat(1 - index))
-                    // Trang nền đen: chỉ giữ phần sáng (chữ), để thấy được tờ giấy trên nền đen.
-                    .blendMode(paper == .den ? .screen : .normal)
+                    // Trang cùng màu với nền: chỉ giữ phần chữ, để thấy được tờ giấy trên nền.
+                    .blendMode(paper != .den ? .normal : Theme.isLight ? .multiply : .screen)
             }
         }
         .frame(width: width, height: strip)
@@ -73,11 +73,11 @@ struct LetterFold: View, Animatable {
             .overlay { shape(index).stroke(paper.ink.opacity(0.14), lineWidth: 1) }
     }
 
-    /// Bo các góc ngoài của tờ giấy. Phần giữa bo dần khi hai phần kia đã rời chỗ.
+    /// Bo các góc ngoài của tờ giấy. Góc ở nếp gấp bo dần khi phần đó gấp lại, để các lớp trùng mép nhau.
     private func shape(_ index: Int) -> UnevenRoundedRectangle {
         let outer = 22 * phase(0)
-        let top = index == 0 ? outer : index == 1 ? outer * phase(2) : 0
-        let bottom = index == 2 ? outer : index == 1 ? outer * phase(1) : 0
+        let top = index == 0 ? outer : outer * phase(index == 1 ? 2 : 1)
+        let bottom = index == 2 ? outer : outer * phase(index == 1 ? 1 : 2)
         return UnevenRoundedRectangle(topLeadingRadius: top, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: top)
     }
 }

@@ -77,36 +77,47 @@ struct Arch: Shape {
     }
 }
 
-/// Lần mở đầu tiên: dấu Vòm tự vẽ bằng một nét rồi nhường chỗ cho tờ giấy.
+/// Mỗi lần mở app: dấu Vòm tự vẽ bằng một nét rồi nhường chỗ. Chạm để bỏ qua.
 struct ArchIntro: View {
+    /// App đã hiện hẳn và không bị màn khoá che. Vẽ sớm hơn thì phần đầu nét vẽ trôi qua khi chưa ai thấy.
+    var isReady: Bool
     var done: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var drawn = 0.0
+    @State private var hasStarted = false
 
     var body: some View {
         let stroke = StrokeStyle(lineWidth: 27, lineCap: .round, lineJoin: .round)
         ZStack {
-            // Trùng khít với ảnh LaunchArch ở màn khởi động, nên nét trắng như chạy tiếp trên dấu mờ.
-            Arch().stroke(Color(white: 0.28), style: stroke)
-            Arch().trim(from: 0, to: drawn).stroke(.white, style: stroke)
-                // Đầu nét tròn vẫn hiện một chấm khi độ dài bằng 0.
-                .opacity(drawn > 0 ? 1 : 0)
-        }
-            .frame(width: 85, height: 72)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .ignoresSafeArea()
-            .accessibilityHidden(true)
-            .task {
-                if reduceMotion {
-                    drawn = 1
-                    try? await Task.sleep(for: .seconds(1.15))
-                } else {
-                    try? await Task.sleep(for: .seconds(0.35))
-                    withAnimation(.smooth(duration: 1.5)) { drawn = 1 }
-                    // Vẽ xong thì đứng yên một nhịp cho mắt kịp nhìn.
-                    try? await Task.sleep(for: .seconds(2.2))
-                }
-                done()
+            // Luôn đen và trùng khít với màn khởi động của iOS, nên nét trắng như chạy tiếp trên dấu mờ.
+            Color.black
+            ZStack {
+                Arch().stroke(Color(white: 0.28), style: stroke)
+                Arch().trim(from: 0, to: drawn).stroke(.white, style: stroke)
+                    // Đầu nét tròn vẫn hiện một chấm khi độ dài bằng 0.
+                    .opacity(drawn > 0 ? 1 : 0)
             }
+            .frame(width: 85, height: 72)
+        }
+        .ignoresSafeArea()
+        .contentShape(.rect)
+        .onTapGesture(perform: done)
+        .accessibilityHidden(true)
+        .onChange(of: isReady, initial: true) { if isReady, !hasStarted { hasStarted = true; draw() } }
+    }
+
+    private func draw() {
+        Task {
+            if reduceMotion {
+                drawn = 1
+                try? await Task.sleep(for: .seconds(1.2))
+            } else {
+                try? await Task.sleep(for: .seconds(0.5))
+                withAnimation(.smooth(duration: 1.8)) { drawn = 1 }
+                // Vẽ xong thì đứng yên một nhịp cho mắt kịp nhìn.
+                try? await Task.sleep(for: .seconds(2.4))
+            }
+            done()
+        }
     }
 }

@@ -33,6 +33,7 @@ jobs:
         include:
           - { nhom: gap, bai: test3FoldNote test3FoldWithButtons, phim: true }
           - { nhom: lac-khoa, bai: test3ShakeToLock, phim: true }
+          - { nhom: giao-dien-trang, bai: test11LightTheme }
           - { nhom: chao, bai: test1Welcome }
           - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
           - { nhom: ke-hoach-cai-dat, bai: test6Plan test6Adviser test7Settings test7Redeem }

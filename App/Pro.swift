@@ -130,13 +130,13 @@ struct ProView: View {
                 .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Spacer(minLength: 0)
             if pro.isActive {
-                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
             } else {
                 offers
             }
         }
         .padding(24)
-        .background(.black)
+        .background(.back)
         .presentationDragIndicator(.visible)
         .task { if pro.products.isEmpty { await pro.load() } }
         .redeemCode(isPresented: $showsCode)
@@ -157,9 +157,9 @@ struct ProView: View {
                             Spacer()
                             Text(product.displayPrice).font(.headline).monospacedDigit()
                         }
-                        .foregroundStyle(isOn ? .black : .white)
+                        .foregroundStyle(isOn ? .back : .fore)
                         .padding(18)
-                        .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Paper.den.color), in: .rect(cornerRadius: 18))
+                        .background(isOn ? AnyShapeStyle(.fore) : AnyShapeStyle(.card), in: .rect(cornerRadius: 18))
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)

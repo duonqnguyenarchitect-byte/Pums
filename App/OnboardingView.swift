@@ -8,14 +8,12 @@ import UserNotifications
 struct OnboardingView: View {
     var done: () -> Void
     @Environment(Account.self) private var account
-    @State private var step = -1
+    @State private var step = 0
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
-            if step < 0 {
-                ArchIntro { withAnimation(.smooth(duration: 0.8)) { step = 0 } }.transition(.blurReplace)
-            } else if step == 0 {
+            Color.back.ignoresSafeArea()
+            if step == 0 {
                 WelcomeStep { withAnimation(Motion.page) { step = 1 } }.transition(.blurReplace)
             } else if step == 1 {
                 SurveyView { withAnimation(Motion.page) { step = 2 } }.transition(.blurReplace)
@@ -28,7 +26,6 @@ struct OnboardingView: View {
                 .transition(.blurReplace)
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -52,7 +49,7 @@ private struct WelcomeStep: View {
                 VStack(spacing: 14) {
                     PleatedSheet(progress: fold * 0.94, size: size, paper: Paper.trang.color) { sheet }
                         .clipShape(.rect(cornerRadius: 28))
-                        .shadow(color: .white.opacity(0.12), radius: 40)
+                        .shadow(color: .fore.opacity(0.12), radius: 40)
                     Text("Bếp hướng đông, phòng làm việc yên tĩnh.")
                         .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
                         .opacity(max(0, fold * 2 - 1)).scaleEffect(0.9 + 0.1 * fold)
@@ -81,12 +78,12 @@ private struct WelcomeStep: View {
                     SignInWithAppleButton(.continue) { $0.requestedScopes = [.fullName] } onCompletion: { result in
                         if account.finish(result) { next() } else { withAnimation { failed = true } }
                     }
-                    .signInWithAppleButtonStyle(.white)
+                    .signInWithAppleButtonStyle(Theme.isLight ? .black : .white)
                     .frame(maxWidth: 380).frame(height: 54).clipShape(.capsule)
                     if failed { Text("Chưa đăng nhập được. Bạn vẫn có thể bắt đầu và đăng nhập sau.").font(.footnote).foregroundStyle(.secondary) }
                     Button("Để sau", action: next).buttonStyle(.plain).foregroundStyle(.secondary).frame(minHeight: 44)
                 } else {
-                    Button("Bắt đầu", action: next).buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+                    Button("Bắt đầu", action: next).buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
                 }
             }
             .padding(.horizontal, 28).padding(.bottom, 12)
@@ -157,7 +154,7 @@ private struct PermissionStep: View {
             Spacer()
             VStack(spacing: 6) {
                 Button { Task { await ask() } } label: { Text("Tiếp tục").frame(maxWidth: .infinity) }
-                    .buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge).disabled(isAsking)
+                    .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge).disabled(isAsking)
                 Button("Bỏ qua", action: done).buttonStyle(.plain).foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 44).disabled(isAsking)
             }
         }

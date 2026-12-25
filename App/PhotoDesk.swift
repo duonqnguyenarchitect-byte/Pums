@@ -259,6 +259,9 @@ struct PhotoDesk: View {
             .toolbar { toolbar }
         }
         .interactiveDismissDisabled(!history.isEmpty)
+        // Bàn ảnh luôn đen, để nhìn màu ảnh cho đúng.
+        .tint(.white)
+        .preferredColorScheme(.dark)
         #if DEBUG
         // Bảng chọn ảnh của hệ thống hay treo trên iPhone ảo, nên bài thử đưa ảnh vào thẳng.
         .task {

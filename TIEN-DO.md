@@ -21,6 +21,8 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 - Dấu ấn: tờ giấy biết gấp (Toàn bài, Ý chính, Một câu) ở trang viết, thư viện và widget.
 - Lắc máy khi đang mở ghi chú: giấy gấp ba, đóng dấu Vòm rồi khoá (`App/LetterFold.swift`, tắt được trong Cài đặt). Khi đang mở ghi chú, lắc không còn là hoàn tác của iOS.
 - AI tư vấn (`App/Adviser.swift`): Pums hỏi trước, mỗi lượt là lời khuyên ngắn và đúng một câu hỏi, cuối cùng chốt thành ghi chú. iPhone ảo không có Apple Intelligence nên chất lượng lời khuyên phải thử trên máy thật.
+- Giao diện đen (mặc định), trắng hoặc theo máy: `Theme` trong `Shared/Theme.swift`. Dùng `.back`, `.fore`, `.card`, `.group` thay cho màu đen, trắng viết thẳng. Intro, màn khoá app và bàn ảnh luôn đen.
+- Intro chạy mỗi lần mở app từ đầu, khoảng 3 giây, chạm để bỏ qua. Mở từ widget, lời nhắc thì vào thẳng.
 - 7 ngôn ngữ, tiếng Việt là gốc: sửa `Tools/translations.txt` rồi chạy `python3 Tools/strings.py`.
 - Sửa `project.yml` hay thêm tệp thì chạy lại `xcodegen`. Đừng commit phần Xcode tự ghi vào `project.pbxproj` và `*.xcstrings`.
 - Push không có `[skip ci]` sẽ huỷ lượt thử đang chạy và bắt đầu lượt mới.

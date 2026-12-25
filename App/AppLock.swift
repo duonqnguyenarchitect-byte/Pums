@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// Khoá cả app bằng Face ID. Dùng một cửa sổ riêng nằm trên cùng, nên che được cả những bảng đang mở.
-@MainActor
+@MainActor @Observable
 final class AppLock {
     static let shared = AppLock()
     static let key = "appLock"
 
     private var window: UIWindow?
+    var isCovering: Bool { window != nil }
     private var hasAsked = false
 
     /// Che ngay khi rời app, để ảnh thu nhỏ trong trình chuyển app cũng không lộ nội dung.

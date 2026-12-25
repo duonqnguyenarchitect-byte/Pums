@@ -135,7 +135,7 @@ struct NoteWidgetFace: View {
         .containerBackground(for: .widget) {
             entry.note.map { NoteWidgetView.tinted($0, by: entry.preset).paper.color } ?? Paper.den.color
         }
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, Theme.scheme)
         .widgetURL(entry.note.flatMap { URL(string: "pums://note/\($0.id)") })
     }
 }
@@ -215,7 +215,7 @@ struct TodoFace: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.fore)
         .containerBackground(Paper.den.color, for: .widget)
     }
 }
@@ -275,15 +275,15 @@ struct CaptureFace: View {
                         Link(destination: mode.url) {
                             Image(systemName: mode.symbol).font(.system(size: 24, weight: .medium))
                                 .frame(maxWidth: .infinity, minHeight: 60)
-                                .background(.white.opacity(0.1), in: .rect(cornerRadius: 18))
+                                .background(.fore.opacity(0.1), in: .rect(cornerRadius: 18))
                         }
                         .accessibilityLabel(mode.name)
                     }
                 }
             }
         }
-        .foregroundStyle(.white)
-        .containerBackground(.black, for: .widget)
+        .foregroundStyle(.fore)
+        .containerBackground(.back, for: .widget)
     }
 }
 

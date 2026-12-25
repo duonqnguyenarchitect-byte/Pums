@@ -150,17 +150,17 @@ struct ImportView: View {
             VStack(spacing: 14) {
                 // Giấy khép dần theo tiến độ đọc.
                 FoldGlyph(closed: isWorking ? progress : 0)
-                    .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                    .stroke(.fore, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                     .frame(width: 84, height: 62).padding(.bottom, 14)
                     .animation(.smooth, value: progress)
                 if isWorking {
                     Text("Đang đọc tệp").font(.title3.weight(.medium))
-                    ProgressView(value: progress).tint(.white).frame(width: 180)
+                    ProgressView(value: progress).tint(.fore).frame(width: 180)
                 } else {
                     Text(problem ?? String(localized: "Ảnh, ghi âm, video, PDF, Word, PowerPoint hoặc tệp chữ. Pums lấy chữ ra rồi gấp lại thành ý chính."))
                         .foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.bottom, 8)
                     Button("Chọn tệp", systemImage: "folder") { showsFiles = true }
-                        .buttonStyle(.glassProminent).foregroundStyle(.black)
+                        .buttonStyle(.glassProminent).foregroundStyle(.back)
                     PhotosPicker("Chọn từ Ảnh", selection: $picked, matching: .any(of: [.images, .videos])).buttonStyle(.glass)
                     Picker("Ngôn ngữ trong ghi âm và video", selection: $language) {
                         ForEach(AppLanguage.allCases) { Text(verbatim: $0.name).tag($0) }
@@ -171,7 +171,7 @@ struct ImportView: View {
             .controlSize(.extraLarge)
             .padding(.horizontal, 36)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.black)
+            .background(.back)
             .navigationTitle("Nhập tệp")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } } }

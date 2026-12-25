@@ -37,7 +37,7 @@ struct WidgetStudioView: View {
             }
             .padding(20)
         }
-        .background(.black)
+        .background(.back)
         .navigationTitle("Xưởng widget")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -95,7 +95,7 @@ struct WidgetStudioView: View {
                 }
             }
             .frame(width: 32, height: 32)
-            .overlay { Circle().stroke(.white.opacity(draft.paper == paper ? 1 : 0.25), lineWidth: draft.paper == paper ? 2.5 : 1).padding(-4) }
+            .overlay { Circle().stroke(.fore.opacity(draft.paper == paper ? 1 : 0.25), lineWidth: draft.paper == paper ? 2.5 : 1).padding(-4) }
             .frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
         }
         .buttonStyle(.plain)

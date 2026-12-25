@@ -59,7 +59,7 @@ struct AskView: View {
         return VStack(alignment: .leading, spacing: 16) {
             Text(turn.said)
                 .padding(.horizontal, 16).padding(.vertical, 11)
-                .background(Color(white: 0.17), in: .rect(cornerRadius: 22))
+                .background(Color.card, in: .rect(cornerRadius: 22))
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.leading, 48)
             if !turn.reply.isEmpty {
@@ -75,7 +75,7 @@ struct AskView: View {
                             Button { dismiss(); router.show(note.id) } label: {
                                 Label(note.displayTitle, systemImage: "doc.text").font(.footnote).lineLimit(1).frame(maxWidth: 200)
                                     .padding(.horizontal, 12).frame(minHeight: 44)
-                                    .background(Color(white: 0.12), in: .capsule)
+                                    .background(Color.card, in: .capsule)
                             }
                             .buttonStyle(SheetPress())
                         }
@@ -97,7 +97,7 @@ struct AskView: View {
                     ForEach(options, id: \.self) { option in
                         Button { send(option) } label: {
                             Text(option).multilineTextAlignment(.leading).padding(.horizontal, 18).padding(.vertical, 12).frame(minHeight: 44)
-                                .overlay { RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.35), lineWidth: 1) }
+                                .overlay { RoundedRectangle(cornerRadius: 22).stroke(.fore.opacity(0.35), lineWidth: 1) }
                                 .contentShape(.rect(cornerRadius: 22))
                         }
                         .buttonStyle(SheetPress())
@@ -113,8 +113,8 @@ struct AskView: View {
         HStack {
             TextField("Trả lời hoặc hỏi thêm", text: $draft).focused($focused).submitLabel(.send).onSubmit { send(draft) }
             Button("Gửi", systemImage: "arrow.up") { send(draft) }
-                .labelStyle(.iconOnly).font(.headline).foregroundStyle(.black)
-                .frame(width: 44, height: 44).background(.white, in: .circle)
+                .labelStyle(.iconOnly).font(.headline).foregroundStyle(.back)
+                .frame(width: 44, height: 44).background(.fore, in: .circle)
                 .opacity(canSend ? 1 : 0.3).disabled(!canSend)
         }
         .padding(.leading, 18).padding(4)

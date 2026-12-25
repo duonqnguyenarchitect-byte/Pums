@@ -18,7 +18,7 @@ struct SurveyView: View {
                 Spacer()
                 HStack(spacing: 7) {
                     ForEach(0..<3, id: \.self) { index in
-                        Capsule().fill(.white.opacity(index <= question ? 1 : 0.25)).frame(width: index == question ? 26 : 8, height: 8)
+                        Capsule().fill(.fore.opacity(index <= question ? 1 : 0.25)).frame(width: index == question ? 26 : 8, height: 8)
                     }
                 }
                 .accessibilityElement().accessibilityLabel("Câu \(question + 1) trên 3")
@@ -45,7 +45,7 @@ struct SurveyView: View {
                 Button { if question < 2 { move(1) } else { finish() } } label: {
                     Text(question < 2 ? "Tiếp tục" : "Xong").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+                .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
                 Button("Bỏ qua", action: done).buttonStyle(.plain).foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 44)
                 Text("Câu trả lời chỉ nằm trên máy này. Đổi lại được trong Cài đặt, mục Thói quen.")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: .infinity)
@@ -54,7 +54,7 @@ struct SurveyView: View {
         .frame(maxWidth: 460)
         .padding(.horizontal, 28).padding(.vertical, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+        .background(.back)
         .sensoryFeedback(.selection, trigger: profile)
         .onAppear { slot = profile.slot }
     }
@@ -113,9 +113,9 @@ struct SurveyView: View {
                 Spacer(minLength: 0)
             }
             .font(.title3.weight(.medium))
-            .foregroundStyle(isOn ? .black : .white)
+            .foregroundStyle(isOn ? .back : .fore)
             .padding(.horizontal, 22).frame(minHeight: 56)
-            .background(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(Paper.den.color), in: .capsule)
+            .background(isOn ? AnyShapeStyle(.fore) : AnyShapeStyle(.card), in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(SheetPress())

@@ -81,7 +81,7 @@ struct EditorView: View {
             }
         }
         .tint(ink)
-        .sheet(item: $sheet) { panel($0).presentationBackground(.black) }
+        .sheet(item: $sheet) { panel($0).presentationBackground(.back) }
         .onAppear(perform: start)
         .onDisappear(perform: close)
         .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false; justLocked = false } }
@@ -108,7 +108,7 @@ struct EditorView: View {
 
             if let data = note.drawing, level == .open {
                 Button { sheet = .draw } label: {
-                    DrawingPreview(data: data, dark: note.paper == .den).frame(maxHeight: 220).frame(maxWidth: .infinity)
+                    DrawingPreview(data: data, dark: note.paper.scheme == .dark).frame(maxHeight: 220).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SheetPress()).padding(.horizontal, 24).padding(.bottom, 8)
             }

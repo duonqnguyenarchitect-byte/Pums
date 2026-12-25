@@ -1,10 +1,61 @@
+import Observation
 import SwiftUI
 
+/// Giao diện đen hoặc trắng. Đen là mặc định.
+@Observable
+final class Theme: @unchecked Sendable {
+    enum Choice: String, CaseIterable, Identifiable {
+        case dark, light, system
+        var id: String { rawValue }
+
+        var name: String {
+            switch self {
+            case .dark: String(localized: "Đen")
+            case .light: String(localized: "Trắng")
+            case .system: String(localized: "Theo máy")
+            }
+        }
+
+        var scheme: ColorScheme? {
+            switch self {
+            case .dark: .dark
+            case .light: .light
+            case .system: nil
+            }
+        }
+    }
+
+    static let shared = Theme()
+    private static let key = "theme"
+    private static let isWidget = Bundle.main.bundlePath.hasSuffix(".appex")
+
+    var choice = Choice(rawValue: UserDefaults.standard.string(forKey: Theme.key) ?? "") ?? .dark {
+        didSet { UserDefaults.standard.set(choice.rawValue, forKey: Self.key) }
+    }
+    /// Giao diện của máy, chỉ dùng khi chọn "Theo máy".
+    var system = ColorScheme.dark
+
+    /// Widget chạy ở tiến trình khác nên đọc lựa chọn mà app đã ghi lại.
+    static var isLight: Bool { isWidget ? SharedStore.shared.isLight : (shared.choice.scheme ?? shared.system) == .light }
+    static var scheme: ColorScheme { isLight ? .light : .dark }
+}
+
+extension ShapeStyle where Self == Color {
+    /// Nền: đen, hoặc trắng ở giao diện trắng.
+    static var back: Color { Theme.isLight ? .white : .black }
+    /// Chữ và icon: ngược với nền.
+    static var fore: Color { Theme.isLight ? .black : .white }
+    /// Ô nổi trên nền.
+    static var card: Color { Paper.den.color }
+    /// Nền của danh sách, để các nhóm màu trắng vẫn nổi lên ở giao diện trắng.
+    static var group: Color { Theme.isLight ? Color(red: 0.95, green: 0.95, blue: 0.97) : .black }
+}
+
 extension Paper {
-    /// Màu của tờ giấy khi nằm trên nền đen.
+    /// Màu của tờ giấy khi nằm trên nền. Giấy mặc định đổi theo giao diện.
     var color: Color {
         switch self {
-        case .den: Color(red: 0.11, green: 0.11, blue: 0.115)
+        case .den: Theme.isLight ? Color(red: 0.945, green: 0.945, blue: 0.955) : Color(red: 0.11, green: 0.11, blue: 0.115)
         case .trang: Color(red: 0.96, green: 0.96, blue: 0.965)
         case .cam: Color(red: 1.0, green: 0.55, blue: 0.33)
         case .vang: Color(red: 1.0, green: 0.83, blue: 0.33)
@@ -13,11 +64,11 @@ extension Paper {
         }
     }
 
-    /// Màu khi giấy mở ra kín màn hình. Giấy đen hoà hẳn vào nền.
-    var page: Color { self == .den ? .black : color }
-    var ink: Color { self == .den ? .white : .black }
-    var scheme: ColorScheme { self == .den ? .dark : .light }
-    /// Đen và trắng miễn phí; giấy màu thuộc Pro.
+    /// Màu khi giấy mở ra kín màn hình. Giấy mặc định hoà hẳn vào nền.
+    var page: Color { self == .den ? .back : color }
+    var ink: Color { self == .den ? .fore : .black }
+    var scheme: ColorScheme { self == .den ? Theme.scheme : .light }
+    /// Giấy mặc định và giấy trắng miễn phí; giấy màu thuộc Pro.
     var isPro: Bool { self != .den && self != .trang }
 }
 

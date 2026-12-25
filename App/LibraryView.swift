@@ -45,7 +45,7 @@ struct LibraryView: View {
                 }
                 .padding(.bottom, 40)
             }
-            .background(.black)
+            .background(.back)
             .modifier(PinchToFold { scale in
                 if scale < 0.82 { set(level.folded) }
                 if scale > 1.2 { set(level.unfolded) }
@@ -70,7 +70,7 @@ struct LibraryView: View {
                 case .pro: ProView()
                 }
             }
-            .presentationBackground(.black)
+            .presentationBackground(.back)
         }
         .onChange(of: router.sheet) { profile = SharedStore.shared.profile() }
         #if DEBUG
@@ -112,9 +112,9 @@ struct LibraryView: View {
                 ForEach(tags, id: \.self) { name in
                     Button("#" + name) { withAnimation(.smooth) { tag = tag == name ? nil : name } }
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(tag == name ? .black : .white)
+                        .foregroundStyle(tag == name ? .back : .fore)
                         .padding(.horizontal, 14).frame(minHeight: 36)
-                        .background(tag == name ? AnyShapeStyle(.white) : AnyShapeStyle(Paper.den.color), in: .capsule)
+                        .background(tag == name ? AnyShapeStyle(.fore) : AnyShapeStyle(.card), in: .capsule)
                         .contentShape(.capsule)
                         .accessibilityAddTraits(tag == name ? .isSelected : [])
                 }
@@ -128,14 +128,14 @@ struct LibraryView: View {
     private var empty: some View {
         VStack(spacing: 14) {
             FoldGlyph(closed: 0)
-                .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                .stroke(.fore, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 .frame(width: 72, height: 56)
                 .padding(.bottom, 14)
             Text("Chưa có ghi chú nào").font(.title2.bold())
             Text("Viết điều đầu tiên bạn đang nghĩ. Khi bài dài ra, chụm hai ngón để gấp lại.")
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
             Button("Viết ghi chú") { router.create() }
-                .buttonStyle(.glassProminent).foregroundStyle(.black).controlSize(.large).padding(.top, 8)
+                .buttonStyle(.glassProminent).foregroundStyle(.back).controlSize(.large).padding(.top, 8)
             ForEach(profile.topics.prefix(3)) { topic in
                 Button(topic.templateTitle) { router.create(topic) }.buttonStyle(.glass).controlSize(.large)
             }
@@ -151,7 +151,7 @@ struct LibraryView: View {
         ToolbarItemGroup(placement: .topBarTrailing) {
             Button { set(level.next) } label: {
                 FoldGlyph(level: level)
-                    .stroke(.white, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+                    .stroke(.fore, style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
                     .frame(width: 20, height: 14)
             }
             .accessibilityLabel("Gấp tất cả, đang ở mức \(level.name)")
@@ -199,7 +199,7 @@ struct NoteCard: View {
             } else {
                 VStack(alignment: .leading, spacing: 10) {
                     if level == .open, let data = note.drawing {
-                        DrawingPreview(data: data, dark: note.paper == .den).frame(maxHeight: 140)
+                        DrawingPreview(data: data, dark: note.paper.scheme == .dark).frame(maxHeight: 140)
                     }
                     if level == .open, let data = note.photos.first {
                         PhotoThumb(data: data).frame(maxHeight: 160)

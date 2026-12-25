@@ -73,7 +73,7 @@ struct PenTray: View {
             }
             HStack(spacing: 14) {
                 ColorDots(color: $choice.color)
-                Slider(value: $choice.weight).tint(.white).accessibilityLabel("Độ dày nét")
+                Slider(value: $choice.weight).tint(Color.primary).accessibilityLabel("Độ dày nét")
             }
             .opacity(choice.isErasing ? 0.3 : 1).disabled(choice.isErasing)
         }
@@ -86,9 +86,9 @@ struct PenTray: View {
         Button { withAnimation(.spring(duration: 0.35, bounce: 0.45), action) } label: {
             Image(systemName: symbol)
                 .font(.system(size: 22))
-                .foregroundStyle(isOn ? .white : .white.opacity(0.55))
+                .foregroundStyle(isOn ? Color.primary : Color.primary.opacity(0.55))
                 .offset(y: isOn ? -5 : 0)
-                .overlay(alignment: .bottom) { if isOn { Capsule().fill(.white).frame(width: 16, height: 3).offset(y: 9) } }
+                .overlay(alignment: .bottom) { if isOn { Capsule().fill(Color.primary).frame(width: 16, height: 3).offset(y: 9) } }
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(.rect)
         }
@@ -100,15 +100,15 @@ struct PenTray: View {
 
 struct ColorDots: View {
     @Binding var color: Color
-    private let names = [Paper.trang.name, Paper.den.name, String(localized: "Đỏ"), Paper.vang.name, Paper.luc.name, Paper.lam.name]
+    private let names = [Paper.trang.name, String(localized: "Đen"), String(localized: "Đỏ"), Paper.vang.name, Paper.luc.name, Paper.lam.name]
 
     var body: some View {
         HStack(spacing: 2) {
             ForEach(Array(PenChoice.colors.enumerated()), id: \.offset) { index, item in
                 Button { color = item } label: {
                     Circle().fill(item).frame(width: 22, height: 22)
-                        .overlay { Circle().stroke(.white.opacity(0.4), lineWidth: 1) }
-                        .overlay { if color == item { Circle().stroke(.white, lineWidth: 2).padding(-4) } }
+                        .overlay { Circle().stroke(Color.primary.opacity(0.4), lineWidth: 1) }
+                        .overlay { if color == item { Circle().stroke(Color.primary, lineWidth: 2).padding(-4) } }
                         .frame(width: 32, height: 44).contentShape(.rect)
                 }
                 .buttonStyle(.plain)
@@ -167,16 +167,16 @@ struct DrawView: View {
     @State private var history: [PKDrawing] = []
     @State private var drawing = PKDrawing()
     @State private var revision = 0
-    @State private var choice = PenChoice()
+    @State private var choice = PenChoice(color: .fore)
 
     var body: some View {
         NavigationStack {
-            PenCanvas(initial: drawing, choice: choice, style: .dark) { new in
+            PenCanvas(initial: drawing, choice: choice, style: Theme.isLight ? .light : .dark) { new in
                 history.append(drawing)
                 drawing = new
             }
             .id(revision)
-            .background(.black)
+            .background(.back)
             .safeAreaInset(edge: .bottom) { PenTray(choice: $choice).padding(.horizontal, 12).padding(.bottom, 8) }
             .navigationTitle("Vẽ")
             .navigationBarTitleDisplayMode(.inline)

@@ -7,7 +7,7 @@ enum Paper: String, Codable, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .den: String(localized: "Đen")
+        case .den: String(localized: "Theo giao diện")
         case .trang: String(localized: "Trắng")
         case .cam: String(localized: "Cam")
         case .vang: String(localized: "Vàng")
@@ -126,6 +126,12 @@ struct SharedStore {
     var isPro: Bool {
         get { read("pro.json") ?? false }
         nonmutating set { save(newValue, "pro.json") }
+    }
+
+    /// Giao diện app đang dùng, để widget cùng màu.
+    var isLight: Bool {
+        get { read("light.json") ?? false }
+        nonmutating set { save(newValue, "light.json") }
     }
 
     // MARK: Thói quen

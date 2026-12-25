@@ -2,32 +2,23 @@ import AppIntents
 import SwiftData
 import SwiftUI
 import UserNotifications
+import WidgetKit
 
 @main
 struct PumsApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @Environment(\.scenePhase) private var phase
-    @AppStorage("welcomed") private var welcomed = false
     @State private var router = Router.shared
     @State private var pro = Pro.shared
     @State private var account = Account.shared
 
     var body: some Scene {
         WindowGroup {
-            ZStack {
-                if welcomed {
-                    LibraryView().transition(.opacity)
-                } else {
-                    OnboardingView { withAnimation(.smooth(duration: 0.6)) { welcomed = true } }
-                        .transition(.opacity)
-                }
-            }
+            RootView()
             .environment(router)
             .environment(pro)
             .environment(account)
             .modelContainer(Library.container)
-            .preferredColorScheme(.dark)
-            .tint(.white)
             .onOpenURL { router.open($0) }
             .onAppear { AppLock.shared.cover() }
             .task {
@@ -49,6 +40,51 @@ struct PumsApp: App {
             default: break
             }
         }
+    }
+}
+
+/// Intro, rồi màn chào hoặc thư viện. Giao diện đen hay trắng cũng quyết định ở đây.
+private struct RootView: View {
+    @Environment(Router.self) private var router
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.colorScheme) private var scheme
+    @AppStorage("welcomed") private var welcomed = false
+    @State private var showsIntro = true
+
+    var body: some View {
+        ZStack {
+            Color.back.ignoresSafeArea()
+            Group {
+                if welcomed {
+                    LibraryView().transition(.opacity)
+                } else if !showsIntro {
+                    OnboardingView { withAnimation(.smooth(duration: 0.6)) { welcomed = true } }.transition(.opacity)
+                }
+            }
+            .accessibilityHidden(showsIntro)
+            if showsIntro {
+                ArchIntro(isReady: phase == .active && !AppLock.shared.isCovering) {
+                    withAnimation(.smooth(duration: 0.7)) { showsIntro = false }
+                }
+                .transition(.opacity)
+                .zIndex(1)
+            }
+        }
+        .tint(.fore)
+        .preferredColorScheme(Theme.shared.choice.scheme)
+        // Mở từ widget, lời nhắc hay phím tắt thì vào thẳng việc cần làm.
+        .onChange(of: router.path.isEmpty && router.sheet == nil) { _, isIdle in if !isIdle { showsIntro = false } }
+        .onChange(of: scheme, initial: true) { followSystem() }
+        .onChange(of: Theme.shared.choice) { followSystem() }
+        .onChange(of: Theme.isLight, initial: true) { _, isLight in
+            guard SharedStore.shared.isLight != isLight else { return }
+            SharedStore.shared.isLight = isLight
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    private func followSystem() {
+        if Theme.shared.choice == .system { Theme.shared.system = scheme }
     }
 }
 

@@ -6,11 +6,12 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
         if adviser { app.launchArguments += ["-testAdviser", "YES"] }
+        if let theme { app.launchArguments += ["-theme", theme] }
         if let photo { app.launchArguments += ["-testPhoto", photo.path] }
         if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
@@ -30,7 +31,7 @@ final class TourTests: XCTestCase {
     @discardableResult
     private func find(_ query: XCUIElementQuery, _ text: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let element = query.matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 30), "Không thấy: \(text)", file: file, line: line)
+        XCTAssertTrue(element.waitForExistence(timeout: 90), "Không thấy: \(text)", file: file, line: line)
         return element
     }
 
@@ -118,6 +119,26 @@ final class TourTests: XCTestCase {
         unlock.tap()
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
         shot("09d-mo-lai", after: 3)
+    }
+
+    /// Giao diện trắng ở các màn chính. App mở lại vẫn phải có intro.
+    func test11LightTheme() {
+        launch(theme: "light")
+        shot("30-intro", after: 0.5)
+        openSample()
+        shot("32-trang-viet-trang")
+        app.navigationBars.buttons.firstMatch.tap()
+        find(app.buttons, "Ghi chú mới")
+        shot("31-thu-vien-trang")
+        find(app.buttons, "Tư vấn").tap()
+        find(app.staticTexts, "Bạn muốn gỡ việc nào trước?")
+        shot("33-tu-van-trang")
+        app.navigationBars.buttons.firstMatch.tap()
+        find(app.buttons, "Cài đặt").tap()
+        find(app.buttons, "Xưởng widget")
+        shot("34-cai-dat-trang")
+        find(app.buttons, "Pums Pro").tap()
+        shot("35-pro-trang", after: 3)
     }
 
     func test4WriteNote() {

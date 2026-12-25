@@ -144,7 +144,7 @@ struct SpeakView: View {
 
             // Tờ giấy phập phồng theo giọng nói.
             FoldGlyph(closed: 1 - dictation.level)
-                .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                .stroke(.fore, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 .frame(width: 120, height: 84)
                 .accessibilityHidden(true)
 
@@ -158,7 +158,7 @@ struct SpeakView: View {
                     Task { await dictation.start(language) }
                 }
             }
-            .buttonStyle(.glassProminent).foregroundStyle(.black).controlSize(.extraLarge)
+            .buttonStyle(.glassProminent).foregroundStyle(.back).controlSize(.extraLarge)
         }
         .padding(24)
         .presentationDetents([.medium, .large])

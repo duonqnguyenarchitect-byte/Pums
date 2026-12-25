@@ -5,7 +5,7 @@ extension View {
     /// Bản thử nội bộ nhận mã tặng của Pums. Bản App Store mở bảng nhập mã của Apple.
     @ViewBuilder func redeemCode(isPresented: Binding<Bool>) -> some View {
         if AppInfo.usesGiftCodes {
-            sheet(isPresented: isPresented) { RedeemView().presentationDetents([.medium, .large]).presentationBackground(.black) }
+            sheet(isPresented: isPresented) { RedeemView().presentationDetents([.medium, .large]).presentationBackground(.back) }
         } else {
             offerCodeRedemption(isPresented: isPresented) { _ in Task { await Pro.shared.refresh() } }
         }
@@ -30,14 +30,14 @@ private struct RedeemView: View {
             }
             // Tờ giấy đang gấp mở ra khi mã đúng.
             FoldGlyph(closed: isDone ? 0 : 1)
-                .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                .stroke(.fore, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 .frame(width: 72, height: 53)
                 .animation(reduceMotion ? nil : Motion.fold, value: isDone)
                 .accessibilityHidden(true)
             if isDone {
                 Text("Bạn đang dùng Pro").font(.title2.bold())
                 if let text = pro.giftText { Text(text).font(.title3).foregroundStyle(.secondary) }
-                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
             } else {
                 TextField("Nhập mã", text: $code, prompt: Text(verbatim: "XXXX-XXXX-XXXX-XXXX"))
                     .font(.system(.title3, design: .monospaced, weight: .medium))
@@ -58,7 +58,7 @@ private struct RedeemView: View {
                     }
                 Text(problem ?? String(localized: "Mã gồm 16 chữ và số.")).font(.footnote).foregroundStyle(.secondary)
                 Button("Dùng mã", action: redeem)
-                    .buttonStyle(.glassProminent).tint(.white).foregroundStyle(.black).controlSize(.extraLarge)
+                    .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
                     .disabled(GiftCode.clean(code).count < GiftCode.length)
             }
             Spacer(minLength: 0)
