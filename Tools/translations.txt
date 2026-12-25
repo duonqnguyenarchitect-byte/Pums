@@ -312,3 +312,11 @@ Nút dấu cộng sẽ mở thẳng cách này. Chạm giữ để chọn cách 
 Hôm nay còn việc gì?|What’s left today?|오늘 남은 일은?|今日の残りのタスクは？|今天还有什么事？|¿Qué queda para hoy?|วันนี้เหลืองานอะไรบ้าง
 Mở Pums để xem và xếp lại việc trong ngày.|Open Pums to review and plan your day.|Pums를 열어 오늘 할 일을 확인하고 정리하세요.|Pumsを開いて今日のタスクを確認しましょう。|打开 Pums 查看并安排今天的事项。|Abre Pums para revisar y organizar tu día.|เปิด Pums เพื่อดูและจัดงานของวันนี้
 Trả lời lại khảo sát|Retake survey|설문 다시 하기|アンケートに答え直す|重新填写问卷|Repetir encuesta|ทำแบบสอบถามอีกครั้ง
+Nút dấu cộng|Plus button|더하기 버튼|プラスボタン|加号按钮|Botón más|ปุ่มบวก
+Giấy mới|New note paper|새 메모 종이|新規メモの紙|新笔记纸张|Papel de notas nuevas|กระดาษโน้ตใหม่
+Nhắc xem lại việc|Task reminder|할 일 확인 알림|タスクの確認通知|事项提醒|Recordar tareas|เตือนให้ดูงาน
+Giờ nhắc|Reminder time|알림 시간|通知時刻|提醒时间|Hora del aviso|เวลาเตือน
+Khoá app|Lock app|앱 잠금|アプリをロック|锁定 App|Bloquear app|ล็อกแอป
+Mở Pums|Open Pums|Pums 열기|Pumsを開く|打开 Pums|Abrir Pums|เปิด Pums
+Xuất ghi chú|Export notes|메모 내보내기|メモを書き出す|导出笔记|Exportar notas|ส่งออกโน้ต
+Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.|Widgets still show notes when the app is locked. Individually locked notes stay out of widgets and exports.|앱이 잠겨 있어도 위젯에는 메모가 보여요. 따로 잠근 메모는 위젯과 내보내기 파일에 포함되지 않아요.|アプリをロックしてもウィジェットにはメモが表示されます。個別にロックしたメモは、ウィジェットにも書き出しにも含まれません。|App 锁定时，小组件仍会显示笔记。单独锁定的笔记不会出现在小组件和导出文件中。|Los widgets siguen mostrando notas con la app bloqueada. Las notas bloqueadas una a una no salen en widgets ni al exportar.|วิดเจ็ตยังแสดงโน้ตเมื่อแอปล็อกอยู่ โน้ตที่ล็อกแยกจะไม่อยู่ในวิดเจ็ตและไฟล์ส่งออก

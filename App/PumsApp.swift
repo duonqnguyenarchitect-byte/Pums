@@ -29,7 +29,9 @@ struct PumsApp: App {
             .preferredColorScheme(.dark)
             .tint(.white)
             .onOpenURL { router.open($0) }
+            .onAppear { AppLock.shared.cover() }
             .task {
+                if phase == .active { AppLock.shared.ask() }
                 Library.emptyOldTrash()
                 await account.refresh()
                 await pro.start()
@@ -38,9 +40,11 @@ struct PumsApp: App {
         .onChange(of: phase) { _, phase in
             switch phase {
             case .active:
+                AppLock.shared.ask()
                 Library.sync()
                 if let route = SharedStore.shared.takeRoute(), let url = URL(string: route) { router.open(url) }
             case .background:
+                AppLock.shared.cover()
                 Library.sync()
             default: break
             }
@@ -101,7 +105,9 @@ final class Router {
     func create(_ topic: Profile.Topic) { create(title: topic.templateTitle, body: topic.templateBody) }
 
     func create(_ mode: CaptureMode = .write, title: String = "", body: String = "") {
-        let note = Note(title: title, body: body)
+        let chosen = Paper(rawValue: UserDefaults.standard.string(forKey: "paper") ?? "") ?? .den
+        // Hết hạn Pro thì ghi chú mới về giấy đen; ghi chú cũ giữ nguyên màu.
+        let note = Note(title: title, body: body, paper: chosen.isPro && !Pro.shared.isActive ? .den : chosen)
         Library.context.insert(note)
         capture = (note.id, mode)
         sheet = nil

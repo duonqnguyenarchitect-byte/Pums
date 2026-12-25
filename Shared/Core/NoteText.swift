@@ -89,7 +89,7 @@ enum NoteText {
 
     /// Chọn các câu tiêu biểu có sẵn trong bài. Dùng khi máy không có Apple Intelligence.
     static func extract(_ body: String, limit: Int) -> [String] {
-        let sentences = lines(body).filter { $0.kind != .heading }.flatMap { split($0.text) }
+        let sentences = lines(body).filter { $0.kind != .heading }.compactMap { readable($0.text) }.flatMap(split)
         guard sentences.count > limit else { return sentences }
 
         var frequency: [String: Int] = [:]
@@ -101,6 +101,16 @@ enum NoteText {
             return (index, weight * (index == 0 ? 1.5 : 1))
         }
         return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0).sorted().map { sentences[$0] }
+    }
+
+    /// Bỏ thẻ ở cuối dòng và dấu ngoặc liên kết. Dòng chỉ có thẻ, hay nhãn kèm liên kết như "Liên quan: [[A]]", không phải là ý nên trả về nil.
+    static func readable(_ line: String) -> String? {
+        let text = line.replacingOccurrences(of: #"(\s*(?<![\p{L}\p{N}#])#[\p{L}\p{N}_-]+)+\s*$"#, with: "", options: .regularExpression)
+        let rest = text.replacingOccurrences(of: #"\[\[[^\[\]\n]+\]\][\s,;.]*"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces)
+        if rest.isEmpty || (rest != text.trimmingCharacters(in: .whitespaces) && rest.hasSuffix(":")) { return nil }
+        return text.replacingOccurrences(of: #"\[\[([^\[\]\n]+)\]\]"#, with: "$1", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces)
     }
 
     // MARK: Tìm

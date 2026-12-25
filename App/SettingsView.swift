@@ -2,6 +2,7 @@ import AuthenticationServices
 import StoreKit
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(Account.self) private var account
@@ -9,6 +10,11 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var showsSubscription = false
+    @State private var profile = SharedStore.shared.profile()
+    @AppStorage("paper") private var paper = Paper.den.rawValue
+    @AppStorage(AppLock.key) private var isLocked = false
+    @State private var showsPro = false
+    @State private var remindersDenied = false
 
     var body: some View {
         NavigationStack {
@@ -26,9 +32,32 @@ struct SettingsView: View {
                     Text(account.cloudText)
                 }
                 Section {
+                    Picker(selection: $profile.capture) {
+                        ForEach(CaptureMode.allCases) { Text($0.name).tag($0.rawValue) }
+                    } label: { Label("Nút dấu cộng", systemImage: "plus") }
+                    Picker(selection: Binding(get: { paper }, set: choose)) {
+                        ForEach(Paper.allCases) { item in
+                            Text(item.isPro && !pro.isActive ? "\(item.name) (Pro)" : item.name).tag(item.rawValue)
+                        }
+                    } label: { Label("Giấy mới", systemImage: "swatchpalette") }
+                    Toggle(isOn: $profile.reminds) { Label("Nhắc xem lại việc", systemImage: "bell") }
+                    if profile.reminds {
+                        DatePicker("Giờ nhắc", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                } footer: {
+                    if remindersDenied { Text("Cho phép thông báo trong Cài đặt để nhận lời nhắc.") }
+                }
+                Section {
                     NavigationLink { WidgetStudioView() } label: { Label("Xưởng widget", systemImage: "square.on.square.dashed") }
                     NavigationLink { HabitsView() } label: { Label("Thói quen", systemImage: "chart.bar") }
                     NavigationLink { TrashView() } label: { Label("Đã xoá", systemImage: "trash") }
+                }
+                Section {
+                    Toggle(isOn: Binding(get: { isLocked }, set: lock)) { Label("Khoá app", systemImage: "faceid") }
+                        .disabled(!Lock.isAvailable)
+                    ShareLink(item: NotesExport(), preview: SharePreview("Pums.md")) { Label("Xuất ghi chú", systemImage: "square.and.arrow.up") }
+                } footer: {
+                    Text("Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.")
                 }
                 Section {
                     NavigationLink { ProView().toolbar(.hidden, for: .navigationBar) } label: {
@@ -50,13 +79,56 @@ struct SettingsView: View {
                 }
             }
             .foregroundStyle(.white)
+            .animation(.smooth, value: profile.reminds)
             .scrollContentBackground(.hidden)
             .background(.black)
+            .onChange(of: profile) { old, new in
+                SharedStore.shared.write(new)
+                guard old.reminds != new.reminds || old.reminderTime != new.reminderTime else { return }
+                Task {
+                    await DailyReminder.update()
+                    remindersDenied = new.reminds && !(await DailyReminder.isAllowed())
+                }
+            }
+            // Khảo sát ở mục Thói quen cũng sửa các lựa chọn này.
+            .onAppear { profile = SharedStore.shared.profile() }
+            .sheet(isPresented: $showsPro) { ProView().presentationBackground(.black) }
             .navigationTitle("Cài đặt")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } } }
             .manageSubscriptionsSheet(isPresented: $showsSubscription)
             .task { await account.refresh() }
+        }
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding {
+            Calendar.current.startOfDay(for: .now).addingTimeInterval(Double(profile.reminderTime) * 60)
+        } set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            profile.reminderTime = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
+        }
+    }
+
+    private func choose(_ raw: String) {
+        guard let item = Paper(rawValue: raw), !item.isPro || pro.isActive else { showsPro = true; return }
+        paper = raw
+    }
+
+    /// Bật hay tắt đều phải xác thực, để người khác cầm máy không tự đổi được.
+    private func lock(_ on: Bool) {
+        Task { if await Lock.unlock(String(localized: "Mở Pums")) { isLocked = on } }
+    }
+}
+
+/// Mọi ghi chú trong một tệp Markdown, để người dùng luôn mang dữ liệu đi được.
+struct NotesExport: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(exportedContentType: UTType(filenameExtension: "md") ?? .plainText) { _ in
+            let text = await Library.markdown()
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("Pums.md")
+            try text.write(to: url, atomically: true, encoding: .utf8)
+            return SentTransferredFile(url)
         }
     }
 }

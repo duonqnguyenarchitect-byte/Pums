@@ -38,6 +38,15 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(NoteText.extract("", limit: 3), [])
     }
 
+    func testKeyPointsSkipTagsAndRelatedLinks() {
+        XCTAssertEqual(NoteText.extract("○ Mua gạo nếp #tet\nXem [[Công thức]] nhé\nLiên quan: [[Ý tưởng]], [[Tết]]\n#đọc #dự-án", limit: 9),
+                       ["Mua gạo nếp", "Xem Công thức nhé"])
+        XCTAssertEqual(NoteText.readable("Gặp #linh lúc 9 giờ"), "Gặp #linh lúc 9 giờ")
+        XCTAssertEqual(NoteText.readable("Cần mua:"), "Cần mua:")
+        XCTAssertNil(NoteText.readable("[[Ý tưởng]]"))
+        XCTAssertNil(NoteText.readable("  "))
+    }
+
     func testScoreIgnoresDiacritics() {
         XCTAssertGreaterThan(NoteText.score(query: "dau xanh", title: "", body: body), 0.9)
         XCTAssertEqual(NoteText.score(query: "máy bay", title: "Chợ", body: "rau"), 0)
@@ -137,7 +146,7 @@ final class CoreTests: XCTestCase {
         let answers = Profile(topics: [.work, .idea], slot: 2, reminds: true, capture: "speak")
         store.write(answers)
         XCTAssertEqual(store.profile(), answers)
-        XCTAssertEqual(answers.reminderHour, 20)
+        XCTAssertEqual(answers.reminderTime, 20 * 60)
     }
 
     func testPlannerPlacesEveryTaskAndKeepsDueTimes() {

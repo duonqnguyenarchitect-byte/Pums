@@ -138,6 +138,10 @@ struct SurveyView: View {
 enum DailyReminder {
     static let id = "daily"
 
+    static func isAllowed() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized
+    }
+
     static func update() async {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [id])
@@ -147,7 +151,7 @@ enum DailyReminder {
         content.title = String(localized: "Hôm nay còn việc gì?")
         content.body = String(localized: "Mở Pums để xem và xếp lại việc trong ngày.")
         content.sound = .default
-        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: profile.reminderHour), repeats: true)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: profile.reminderTime / 60, minute: profile.reminderTime % 60), repeats: true)
         try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 }

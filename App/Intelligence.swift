@@ -98,7 +98,7 @@ enum Intelligence {
                 "You summarise personal notes. Write in the same language as the note. Use only what the note says.")
             let result = try await session.respond(to: "Title: \(note.title)\n\n\(text)", generating: FoldResult.self).content
             guard note.fingerprint == source, !result.gist.isEmpty else { return }
-            note.points = result.points
+            note.points = result.points.compactMap(NoteText.readable)
             note.gist = result.gist
             note.foldedFrom = source
             note.foldedByAI = true
