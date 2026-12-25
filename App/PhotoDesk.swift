@@ -77,7 +77,7 @@ struct MarkLabel: View {
             .foregroundStyle(mark.color)
             .multilineTextAlignment(.center)
             .padding(.horizontal, size * 0.4).padding(.vertical, size * 0.18)
-            .background { if mark.hasPlate { RoundedRectangle(cornerRadius: size * 0.3).fill(mark.plate) } }
+            .background { if mark.hasPlate { RoundedRectangle(cornerRadius: size * 0.5).fill(mark.plate) } }
             .fixedSize()
     }
 }
@@ -284,6 +284,8 @@ struct PhotoDesk: View {
         }
     }
 
+    static let radius: CGFloat = 24
+
     // MARK: Chọn ảnh
 
     private var chooser: some View {
@@ -321,7 +323,7 @@ struct PhotoDesk: View {
                     layers(page, size)
                 }
                 .frame(width: size.width, height: size.height)
-                .clipShape(.rect(cornerRadius: mode == .crop ? 0 : 10))
+                .clipShape(.rect(cornerRadius: Self.radius))
                 .overlay { if mode == .crop { CropFrame(corners: $corners) } }
                 .position(x: area.size.width / 2, y: area.size.height / 2)
                 .animation(.spring(duration: 0.45, bounce: 0.15), value: page.aspect)
@@ -539,7 +541,7 @@ private struct ReadingLine: View {
         GeometryReader { area in
             LinearGradient(colors: [.clear, .white.opacity(0.5)], startPoint: .top, endPoint: .bottom)
                 .frame(height: 70)
-                .overlay(alignment: .bottom) { Rectangle().fill(.white).frame(height: 2) }
+                .overlay(alignment: .bottom) { Capsule().fill(.white).frame(height: 3) }
                 .offset(y: sweep ? area.size.height - 70 : -70)
         }
         .allowsHitTesting(false)
@@ -560,7 +562,7 @@ private struct SelectionLayer: View {
                 Color.clear
                 ForEach(lines) { line in
                     let isOn = selected.contains(line.id)
-                    RoundedRectangle(cornerRadius: 4)
+                    RoundedRectangle(cornerRadius: 10)
                         .fill(isOn ? Paper.vang.color.opacity(0.45) : .white.opacity(0.14))
                         .stroke(isOn ? Paper.vang.color : .white.opacity(0.5), lineWidth: 1)
                         .frame(width: line.box.width * area.size.width + 6, height: line.box.height * area.size.height + 4)
@@ -594,18 +596,18 @@ private struct CropFrame: View {
         GeometryReader { area in
             if corners.count == 4 {
                 let points = corners.map { CGPoint(x: $0.x * area.size.width, y: $0.y * area.size.height) }
+                let radii = [CGFloat](repeating: Self.radius, count: 4)
                 Path { path in
                     path.addRect(CGRect(origin: .zero, size: area.size))
-                    path.addLines(points)
-                    path.closeSubpath()
+                    path.addPath(Path(rounding: points, radii: radii))
                 }
                 .fill(.black.opacity(0.55), style: FillStyle(eoFill: true))
+                .clipShape(.rect(cornerRadius: PhotoDesk.radius))
                 .allowsHitTesting(false)
-                Path { path in path.addLines(points); path.closeSubpath() }
-                    .stroke(.white, lineWidth: 2).allowsHitTesting(false)
+                Path(rounding: points, radii: radii).stroke(.white, lineWidth: 2).allowsHitTesting(false)
                 ForEach(0..<4, id: \.self) { i in
-                    Circle().fill(.white).frame(width: 20, height: 20)
-                        .frame(width: 52, height: 52).contentShape(.circle)
+                    bend(points, i).stroke(.white, style: StrokeStyle(lineWidth: 7, lineCap: .round, lineJoin: .round)).allowsHitTesting(false)
+                    Color.clear.frame(width: 56, height: 56).contentShape(.circle)
                         .position(points[i])
                         .gesture(DragGesture(coordinateSpace: .named("crop")).onChanged { value in
                             corners[i] = CGPoint(x: min(max(value.location.x / area.size.width, 0), 1),
@@ -616,6 +618,23 @@ private struct CropFrame: View {
             }
         }
         .coordinateSpace(.named("crop"))
+    }
+
+    private static let radius: CGFloat = 24
+
+    /// Nét đậm ôm theo góc bo, để biết chỗ nắm kéo.
+    private func bend(_ points: [CGPoint], _ i: Int) -> Path {
+        let corner = points[i], from = points[(i + 3) % 4], to = points[(i + 1) % 4]
+        let radius = Path.fit(Self.radius, at: corner, from: from, to: to)
+        func toward(_ end: CGPoint) -> CGPoint {
+            let length = max(hypot(end.x - corner.x, end.y - corner.y), 1), reach = min(34, length / 2)
+            return CGPoint(x: corner.x + (end.x - corner.x) * reach / length, y: corner.y + (end.y - corner.y) * reach / length)
+        }
+        return Path { path in
+            path.move(to: toward(from))
+            path.addArc(tangent1End: corner, tangent2End: to, radius: radius)
+            path.addLine(to: toward(to))
+        }
     }
 }
 
@@ -630,7 +649,7 @@ private struct MarkHandle: View {
 
     var body: some View {
         MarkLabel(mark: mark, width: canvas.width)
-            .overlay { if isActive { RoundedRectangle(cornerRadius: 8).stroke(.white, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])).padding(-4) } }
+            .overlay { if isActive { RoundedRectangle(cornerRadius: 16).stroke(.white, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [5, 5])).padding(-6) } }
             .scaleEffect(zoom)
             .position(x: mark.center.x * canvas.width, y: mark.center.y * canvas.height)
             .offset(drag)
@@ -688,7 +707,7 @@ struct PhotoThumb: View {
     var body: some View {
         ZStack {
             if let image {
-                Image(uiImage: image).resizable().scaledToFit().clipShape(.rect(cornerRadius: 10))
+                Image(uiImage: image).resizable().scaledToFit().clipShape(.rect(cornerRadius: 18))
             } else {
                 Color.clear.frame(width: 90)
             }

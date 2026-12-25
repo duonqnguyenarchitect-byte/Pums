@@ -73,7 +73,9 @@ targets:
   PumsUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources:
+      - path: UITests
+        excludes: ['*.png']
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(PUMS_BUNDLE_ID).uitests

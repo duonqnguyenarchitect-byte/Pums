@@ -6,6 +6,12 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  core:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
   build:
     # Hai loại máy để không phải chờ khi một loại hết chỗ.
     strategy:
@@ -16,13 +22,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Khởi động iPhone ảo
+      - name: Chọn iPhone ảo
         run: |
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
           echo "SIM=$ID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$ID"
-      - name: Test lõi
-        run: swift test
       - name: Build app và widget
         run: |
           set -o pipefail
@@ -31,7 +34,8 @@ jobs:
       - name: Bấm thử từng màn hình
         run: |
           set -o pipefail
-          xcrun simctl bootstatus "$SIM"
+          xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM"
+          xcrun simctl addmedia "$SIM" UITests/anh-mau.png
           xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
             -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
       - name: Lấy ảnh

@@ -80,7 +80,7 @@ struct WidgetStudioView: View {
             Toggle("Tiêu đề", isOn: $draft.showsTitle)
             Toggle("Ngày sửa", isOn: $draft.showsDate)
             Toggle("Nút gấp", isOn: $draft.showsFoldButton)
-            TextField("Tên kiểu", text: $draft.name).padding(14).background(Paper.den.color, in: .rect(cornerRadius: 14))
+            TextField("Tên kiểu", text: $draft.name).padding(14).background(Paper.den.color, in: .capsule)
         }
         .tint(.gray)
     }

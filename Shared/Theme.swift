@@ -31,20 +31,47 @@ struct SheetShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        let r = max(min(radius, rect.height / 2, rect.width / 2), 0.01)
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX + r, y: rect.minY))
+        var corners = [CGPoint(x: rect.minX, y: rect.minY)]
+        var radii = [radius]
         if ear > 1 {
-            path.addLine(to: CGPoint(x: rect.maxX - ear, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + ear))
+            corners += [CGPoint(x: rect.maxX - ear, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY + ear)]
+            radii += [min(ear * 0.6, radius), min(ear * 0.6, radius)]
         } else {
-            path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.maxY), radius: r)
+            corners.append(CGPoint(x: rect.maxX, y: rect.minY))
+            radii.append(radius)
         }
-        path.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.maxY), radius: r)
-        path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.maxY), tangent2End: CGPoint(x: rect.minX, y: rect.minY), radius: r)
-        path.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.minY), radius: r)
-        path.closeSubpath()
-        return path
+        corners += [CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)]
+        radii += [radius, radius]
+        return Path(rounding: corners, radii: radii)
+    }
+}
+
+extension Path {
+    /// Đa giác khép kín với mọi góc bo tròn. Cạnh ngắn thì tự giảm độ bo để các góc không đè nhau.
+    init(rounding points: [CGPoint], radii: [CGFloat]) {
+        self.init()
+        let count = points.count
+        guard count > 2 else { return }
+        func middle(_ a: CGPoint, _ b: CGPoint) -> CGPoint { CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2) }
+        move(to: middle(points[count - 1], points[0]))
+        for index in 0..<count {
+            let radius = Path.fit(radii[index], at: points[index], from: points[(index + count - 1) % count], to: points[(index + 1) % count])
+            if radius > 0.1 {
+                addArc(tangent1End: points[index], tangent2End: points[(index + 1) % count], radius: radius)
+            } else {
+                addLine(to: points[index])
+            }
+        }
+        closeSubpath()
+    }
+
+    /// Độ bo lớn nhất không vượt quá nửa cạnh kề.
+    static func fit(_ radius: CGFloat, at corner: CGPoint, from: CGPoint, to: CGPoint) -> CGFloat {
+        let a = CGVector(dx: from.x - corner.x, dy: from.y - corner.y), b = CGVector(dx: to.x - corner.x, dy: to.y - corner.y)
+        let lengthA = hypot(a.dx, a.dy), lengthB = hypot(b.dx, b.dy)
+        guard lengthA > 0.1, lengthB > 0.1 else { return 0 }
+        let cosine = min(max((a.dx * b.dx + a.dy * b.dy) / (lengthA * lengthB), -1), 1)
+        return min(radius, min(lengthA, lengthB) / 2 * tan(acos(cosine) / 2))
     }
 }
 
@@ -57,7 +84,7 @@ struct EarShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        let soft = min(ear * 0.3, 6)
+        let soft = min(ear * 0.45, 12)
         var path = Path()
         path.move(to: CGPoint(x: rect.maxX - ear, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + ear))
@@ -78,7 +105,7 @@ struct SheetBackground: View {
         let ear: CGFloat = pinned ? 26 : 0
         SheetShape(ear: ear, radius: radius)
             .fill(paper.color)
-            .overlay { EarShape(ear: ear).fill(paper.ink.opacity(0.22)) }
+            .overlay { EarShape(ear: ear).fill(paper.ink.opacity(0.22)).clipShape(SheetShape(ear: ear, radius: radius)) }
     }
 }
 

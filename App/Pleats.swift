@@ -42,6 +42,8 @@ struct PleatedSheet<Content: View>: View, Animatable {
             }
         }
         .frame(width: size.width)
+        // Giấy phẳng thì liền với trang; càng gấp, góc càng tròn.
+        .clipShape(.rect(cornerRadius: 28 * sin(angle)))
         .accessibilityHidden(true)
     }
 }

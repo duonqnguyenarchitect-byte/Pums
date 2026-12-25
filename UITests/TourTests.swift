@@ -117,7 +117,30 @@ final class TourTests: XCTestCase {
         shot("17-pro", after: 4)
     }
 
-    func test8Languages() {
+    func test8Photo() {
+        launch()
+        openSample()
+        find(app.buttons, "Thêm").tap()
+        find(app.buttons, "Chụp hoặc thêm ảnh").tap()
+        find(app.buttons, "Chọn từ Ảnh").tap()
+        let photo = app.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'")).firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout: 60))
+        shot("21-chon-anh")
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let done = app.buttons.matching(NSPredicate(format: "label IN {'Add', 'Thêm', 'Done', 'Xong'}"))
+        if done.firstMatch.waitForExistence(timeout: 10) { done.allElementsBoundByIndex.last { $0.isHittable }?.tap() }
+        find(app.buttons, "Cắt")
+        shot("22-ban-anh", after: 6)
+        find(app.buttons, "Cắt").tap()
+        shot("23-khung-cat", after: 2)
+        find(app.buttons, "Bút").tap()
+        shot("24-but-tren-anh", after: 2)
+        find(app.buttons, "Thêm chữ").tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
+        shot("25-them-chu", after: 2)
+    }
+
+    func test9Languages() {
         for language in ["en", "ko", "ja", "zh-Hans", "es", "th"] {
             launch(samples: false, language: language)
             XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 30))

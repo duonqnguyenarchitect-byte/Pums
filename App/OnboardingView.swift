@@ -42,7 +42,7 @@ private struct WelcomeStep: View {
                 let size = CGSize(width: min(area.size.width - 56, 360), height: min(area.size.height - 40, 360))
                 VStack(spacing: 14) {
                     PleatedSheet(progress: fold * 0.94, size: size, paper: Paper.trang.color) { sheet }
-                        .clipShape(.rect(cornerRadius: 6))
+                        .clipShape(.rect(cornerRadius: 28))
                         .shadow(color: .white.opacity(0.12), radius: 40)
                     Text("Bếp hướng đông, phòng làm việc yên tĩnh.")
                         .font(.title3.weight(.semibold)).multilineTextAlignment(.center)
