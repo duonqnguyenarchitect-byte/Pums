@@ -21,6 +21,7 @@ struct EditorView: View {
     @State private var isOpen = false
     @State private var original = ""
     @FocusState private var titleFocused: Bool
+    @Namespace private var space
 
     enum Panel: Identifiable {
         case speak, scan, draw, file, link, reminder, rewrite(Rewrite), photo(Int)
@@ -245,6 +246,7 @@ struct EditorView: View {
                     tool("Ẩn bàn phím", "keyboard.chevron.compact.down") { controller.resign() }
                 }
                 .glassEffect(.regular.interactive(), in: .capsule)
+                .glassEffectID("bar", in: space)
             } else {
                 HStack(spacing: 10) {
                     HStack(spacing: 0) {
@@ -255,7 +257,7 @@ struct EditorView: View {
                                             style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
                                     .frame(width: 22, height: 15)
                                     .frame(width: 60, height: 48)
-                                    .background { if item == level { Capsule().fill(ink.opacity(0.14)).padding(4) } }
+                                    .background { if item == level { Capsule().fill(ink.opacity(0.14)).padding(4).matchedGeometryEffect(id: "level", in: space) } }
                                     .contentShape(.rect)
                             }
                             .accessibilityLabel(item.name)
@@ -263,8 +265,10 @@ struct EditorView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .animation(Motion.quick, value: level)
                     .disabled(!isSettled)
                     .glassEffect(.regular.interactive(), in: .capsule)
+                    .glassEffectID("bar", in: space)
 
                     Menu {
                         ForEach(Rewrite.forNotes) { kind in
@@ -277,6 +281,7 @@ struct EditorView: View {
                     .accessibilityLabel("Nhờ AI sửa")
                     .disabled(note.body.isEmpty)
                     .glassEffect(.regular.interactive(), in: .circle)
+                    .glassEffectID("ai", in: space)
                 }
             }
         }

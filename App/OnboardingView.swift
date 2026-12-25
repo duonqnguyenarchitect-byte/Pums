@@ -4,19 +4,28 @@ import Speech
 import SwiftUI
 import UserNotifications
 
-/// Lần mở đầu tiên: thử gấp, đăng nhập, rồi cho phép quyền truy cập.
+/// Lần mở đầu tiên: thử gấp, đăng nhập, ba câu khảo sát, rồi cho phép quyền truy cập.
 struct OnboardingView: View {
     var done: () -> Void
     @Environment(Account.self) private var account
-    @State private var step = 0
+    @State private var step = -1
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            if step == 0 {
-                WelcomeStep { withAnimation(.smooth(duration: 0.5)) { step = 1 } }.transition(.blurReplace)
+            if step < 0 {
+                ArchIntro { withAnimation(Motion.page) { step = 0 } }.transition(.blurReplace)
+            } else if step == 0 {
+                WelcomeStep { withAnimation(Motion.page) { step = 1 } }.transition(.blurReplace)
+            } else if step == 1 {
+                SurveyView { withAnimation(Motion.page) { step = 2 } }.transition(.blurReplace)
             } else {
-                PermissionStep(done: done).transition(.blurReplace)
+                PermissionStep {
+                    done()
+                    // Chỉ hỏi lại quyền thông báo khi người dùng đã bật lời nhắc trong khảo sát.
+                    Task { await DailyReminder.update() }
+                }
+                .transition(.blurReplace)
             }
         }
         .preferredColorScheme(.dark)
@@ -125,7 +134,7 @@ private struct PermissionStep: View {
             Spacer()
             Text("Cho phép trước, dùng cho nhanh").font(.largeTitle.bold())
             VStack(alignment: .leading, spacing: 24) {
-                ForEach(Permission.allCases) { item in
+                ForEach(Array(Permission.allCases.enumerated()), id: \.element) { index, item in
                     HStack(alignment: .top, spacing: 18) {
                         Image(systemName: item.symbol).font(.title2).frame(width: 34)
                         VStack(alignment: .leading, spacing: 3) {
@@ -140,6 +149,7 @@ private struct PermissionStep: View {
                                 .transition(.scale.combined(with: .opacity))
                         }
                     }
+                    .arrive(index)
                 }
             }
             Text("Giọng nói và ảnh được xử lý trên máy khi máy hỗ trợ. Bạn đổi lại được trong Cài đặt.")

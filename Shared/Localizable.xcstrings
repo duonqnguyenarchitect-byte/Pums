@@ -5547,49 +5547,49 @@
         }
       }
     },
-    "Pums chỉ đếm giờ dùng, thẻ và số lần mở, để xếp kế hoạch và kết quả hỏi. Số liệu nằm trên máy này, không đồng bộ, không gửi đi.": {
+    "Pums chỉ giữ câu trả lời khảo sát và đếm giờ dùng, thẻ, số lần mở, để xếp kế hoạch và kết quả hỏi. Tất cả nằm trên máy này, không đồng bộ, không gửi đi.": {
       "extractionState": "manual",
       "localizations": {
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums chỉ đếm giờ dùng, thẻ và số lần mở, để xếp kế hoạch và kết quả hỏi. Số liệu nằm trên máy này, không đồng bộ, không gửi đi."
+            "value": "Pums chỉ giữ câu trả lời khảo sát và đếm giờ dùng, thẻ, số lần mở, để xếp kế hoạch và kết quả hỏi. Tất cả nằm trên máy này, không đồng bộ, không gửi đi."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums only counts hours of use, tags and opens, to arrange plans and answers. The counts stay on this device and are never synced or sent."
+            "value": "Pums only keeps your survey answers and counts hours of use, tags and opens, to arrange plans and answers. It all stays on this device and is never synced or sent."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums는 계획과 답변을 정리하기 위해 사용 시간, 태그, 연 횟수만 세요. 이 수치는 기기에만 있고 동기화되거나 전송되지 않아요."
+            "value": "Pums는 계획과 답변을 정리하기 위해 설문 답변을 보관하고 사용 시간, 태그, 연 횟수만 세요. 모두 이 기기에만 있고 동기화되거나 전송되지 않아요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pumsは予定と回答の調整のため、利用時間、タグ、開いた回数だけを数えます。データはこのデバイスに留まり、同期も送信もされません。"
+            "value": "Pumsは予定と回答の調整のため、アンケートの回答を保存し、利用時間、タグ、開いた回数だけを数えます。すべてこのデバイスに留まり、同期も送信もされません。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums 只统计使用时段、标签和打开次数，用于安排计划和回答。数据仅保存在此设备上，不同步也不发送。"
+            "value": "Pums 只保存问卷答案，并统计使用时段、标签和打开次数，用于安排计划和回答。全部仅保存在此设备上，不同步也不发送。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums solo cuenta horas de uso, etiquetas y aperturas para ordenar planes y respuestas. Los datos se quedan en este dispositivo; no se sincronizan ni se envían."
+            "value": "Pums solo guarda tus respuestas y cuenta horas de uso, etiquetas y aperturas para ordenar planes y respuestas. Todo se queda en este dispositivo; no se sincroniza ni se envía."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums นับเฉพาะช่วงเวลาใช้งาน แท็ก และจำนวนครั้งที่เปิด เพื่อจัดแผนและคำตอบ ข้อมูลอยู่ในเครื่องนี้ ไม่ซิงค์และไม่ถูกส่งออก"
+            "value": "Pums เก็บเพียงคำตอบแบบสอบถามและนับช่วงเวลาใช้งาน แท็ก และจำนวนครั้งที่เปิด เพื่อจัดแผนและคำตอบ ทั้งหมดอยู่ในเครื่องนี้ ไม่ซิงค์และไม่ถูกส่งออก"
           }
         }
       }
@@ -13486,6 +13486,1228 @@
           "stringUnit": {
             "state": "translated",
             "value": "พูดอีกครั้ง"
+          }
+        }
+      }
+    },
+    "Công việc": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công việc"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업무"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仕事"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trabajo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "งาน"
+          }
+        }
+      }
+    },
+    "Học tập": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học tập"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공부"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勉強"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学习"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estudios"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การเรียน"
+          }
+        }
+      }
+    },
+    "Nhật ký": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhật ký"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日記"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日记"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกประจำวัน"
+          }
+        }
+      }
+    },
+    "Biên bản họp": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biên bản họp"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meeting notes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "회의록"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "議事録"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会议记录"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notas de reunión"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกการประชุม"
+          }
+        }
+      }
+    },
+    "Bài học": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bài học"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수업 노트"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授業ノート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课堂笔记"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lección"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บทเรียน"
+          }
+        }
+      }
+    },
+    "Việc hôm nay": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Việc hôm nay"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today’s tasks"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 할 일"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日のタスク"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日事项"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tareas de hoy"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "งานวันนี้"
+          }
+        }
+      }
+    },
+    "Ý tưởng mới": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ý tưởng mới"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New idea"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 아이디어"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいアイデア"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新点子"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idea nueva"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไอเดียใหม่"
+          }
+        }
+      }
+    },
+    "Nhật ký hôm nay": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhật ký hôm nay"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today’s journal"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘의 일기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の日記"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日日记"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario de hoy"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกวันนี้"
+          }
+        }
+      }
+    },
+    "# Đã bàn\n• \n# Đã chốt\n• \n# Cần làm\n○ ": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Đã bàn\n• \n# Đã chốt\n• \n# Cần làm\n○ "
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Discussed\n• \n# Decided\n• \n# To do\n○ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 논의한 내용\n• \n# 결정한 내용\n• \n# 할 일\n○ "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 話し合ったこと\n• \n# 決まったこと\n• \n# やること\n○ "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 讨论内容\n• \n# 决定事项\n• \n# 待办\n○ "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Tratado\n• \n# Decidido\n• \n# Por hacer\n○ "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# ที่คุยกัน\n• \n# ที่ตกลงแล้ว\n• \n# ต้องทำ\n○ "
+          }
+        }
+      }
+    },
+    "# Ý chính\n• \n# Chưa hiểu\n• \n# Ôn lại\n○ ": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Ý chính\n• \n# Chưa hiểu\n• \n# Ôn lại\n○ "
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Key points\n• \n# Not clear yet\n• \n# Review\n○ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 핵심\n• \n# 아직 모르는 것\n• \n# 복습\n○ "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 要点\n• \n# わからないこと\n• \n# 復習\n○ "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 要点\n• \n# 还不明白\n• \n# 复习\n○ "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Puntos clave\n• \n# Aún no entiendo\n• \n# Repasar\n○ "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# ประเด็นหลัก\n• \n# ยังไม่เข้าใจ\n• \n# ทบทวน\n○ "
+          }
+        }
+      }
+    },
+    "# Ý tưởng là gì\n• \n# Vì sao đáng làm\n• \n# Bước đầu tiên\n○ ": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Ý tưởng là gì\n• \n# Vì sao đáng làm\n• \n# Bước đầu tiên\n○ "
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# What’s the idea\n• \n# Why it’s worth doing\n• \n# First step\n○ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 어떤 아이디어인가\n• \n# 왜 해볼 만한가\n• \n# 첫 단계\n○ "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# どんなアイデアか\n• \n# なぜやる価値があるか\n• \n# 最初の一歩\n○ "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 点子是什么\n• \n# 为什么值得做\n• \n# 第一步\n○ "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Cuál es la idea\n• \n# Por qué vale la pena\n• \n# Primer paso\n○ "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# ไอเดียคืออะไร\n• \n# ทำไมน่าทำ\n• \n# ก้าวแรก\n○ "
+          }
+        }
+      }
+    },
+    "# Hôm nay có gì\n• \n# Biết ơn điều gì\n• \n# Ngày mai\n○ ": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Hôm nay có gì\n• \n# Biết ơn điều gì\n• \n# Ngày mai\n○ "
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# What happened today\n• \n# Grateful for\n• \n# Tomorrow\n○ "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 오늘 있었던 일\n• \n# 고마운 일\n• \n# 내일\n○ "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 今日のできごと\n• \n# 感謝したこと\n• \n# 明日\n○ "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# 今天发生了什么\n• \n# 感恩的事\n• \n# 明天\n○ "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# Qué pasó hoy\n• \n# Agradezco\n• \n# Mañana\n○ "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# วันนี้มีอะไรบ้าง\n• \n# ขอบคุณอะไร\n• \n# พรุ่งนี้\n○ "
+          }
+        }
+      }
+    },
+    "Câu trước": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câu trước"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous question"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 질문"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前の質問"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一题"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta anterior"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำถามก่อนหน้า"
+          }
+        }
+      }
+    },
+    "Câu %lld trên 3": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câu %lld trên 3"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question %lld of 3"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "질문 3개 중 %lld번째"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全3問中%lld問目"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 题，共 3 题"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta %lld de 3"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำถามที่ %lld จาก 3"
+          }
+        }
+      }
+    },
+    "Câu trả lời chỉ nằm trên máy này. Đổi lại được trong Cài đặt, mục Thói quen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câu trả lời chỉ nằm trên máy này. Đổi lại được trong Cài đặt, mục Thói quen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your answers stay on this device. Change them in Settings, under Habits."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "답변은 이 기기에만 저장돼요. 설정의 습관에서 바꿀 수 있어요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回答はこのデバイスにのみ保存されます。設定の「習慣」で変更できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "答案仅保存在此设备上，可在“设置”的“习惯”中更改。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus respuestas se quedan en este dispositivo. Cámbialas en Ajustes, en Hábitos."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำตอบอยู่ในเครื่องนี้เท่านั้น เปลี่ยนได้ในการตั้งค่า หัวข้อนิสัย"
+          }
+        }
+      }
+    },
+    "Bạn hay ghi gì?": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn hay ghi gì?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you write most?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주로 무엇을 적나요?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よく書くのは？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你常记些什么？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué sueles anotar?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณจดอะไรบ่อย"
+          }
+        }
+      }
+    },
+    "Chọn bao nhiêu cũng được. Pums chuẩn bị sẵn trang mẫu cho bạn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn bao nhiêu cũng được. Pums chuẩn bị sẵn trang mẫu cho bạn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick as many as you like. Pums will have templates ready for you."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원하는 만큼 고르세요. Pums가 서식을 준비해 둘게요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いくつでも選べます。Pumsがテンプレートを用意します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可多选，Pums 会为你准备好模板。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige las que quieras. Pums te preparará plantillas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกกี่ข้อก็ได้ Pums จะเตรียมแม่แบบไว้ให้"
+          }
+        }
+      }
+    },
+    "Bạn thường ghi lúc nào?": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn thường ghi lúc nào?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When do you usually write?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주로 언제 적나요?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書くのはいつが多い？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你通常什么时候记？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuándo sueles escribir?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปกติคุณจดตอนไหน"
+          }
+        }
+      }
+    },
+    "Kế hoạch sẽ xếp việc quan trọng vào buổi này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kế hoạch sẽ xếp việc quan trọng vào buổi này."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans will put important tasks here."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계획에서 중요한 일을 이 시간대에 배치해요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予定では大事なタスクをこの時間帯に入れます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计划会把重要事项安排在这个时段。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los planes pondrán aquí lo importante."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผนจะจัดงานสำคัญไว้ในช่วงนี้"
+          }
+        }
+      }
+    },
+    "Không cố định": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không cố định"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It varies"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그때그때 달라요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "決まっていない"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不固定"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varía"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่แน่นอน"
+          }
+        }
+      }
+    },
+    "Nhắc tôi xem lại việc mỗi ngày": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhắc tôi xem lại việc mỗi ngày"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me to review tasks daily"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일 할 일 확인 알림"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日タスクの確認を知らせる"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天提醒我查看事项"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordarme revisar mis tareas cada día"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตือนให้ดูงานทุกวัน"
+          }
+        }
+      }
+    },
+    "Bạn thích ghi bằng cách nào?": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn thích ghi bằng cách nào?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you like to take notes?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떻게 적는 걸 좋아하나요?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どの方法で書きたい？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你喜欢怎么记？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo prefieres anotar?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชอบจดด้วยวิธีไหน"
+          }
+        }
+      }
+    },
+    "Nút dấu cộng sẽ mở thẳng cách này. Chạm giữ để chọn cách khác.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nút dấu cộng sẽ mở thẳng cách này. Chạm giữ để chọn cách khác."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plus button will open this directly. Touch and hold it for other ways."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더하기 버튼이 바로 이 방법을 열어요. 길게 누르면 다른 방법을 고를 수 있어요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラスボタンでこの方法が直接開きます。長押しで他の方法も選べます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加号按钮会直接打开这种方式，按住可选择其他方式。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El botón más abrirá esta opción. Mantenlo pulsado para ver otras."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปุ่มบวกจะเปิดวิธีนี้ทันที แตะค้างเพื่อเลือกวิธีอื่น"
+          }
+        }
+      }
+    },
+    "Hôm nay còn việc gì?": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hôm nay còn việc gì?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s left today?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 남은 일은?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の残りのタスクは？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天还有什么事？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué queda para hoy?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันนี้เหลืองานอะไรบ้าง"
+          }
+        }
+      }
+    },
+    "Mở Pums để xem và xếp lại việc trong ngày.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Pums để xem và xếp lại việc trong ngày."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Pums to review and plan your day."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums를 열어 오늘 할 일을 확인하고 정리하세요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pumsを開いて今日のタスクを確認しましょう。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Pums 查看并安排今天的事项。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Pums para revisar y organizar tu día."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด Pums เพื่อดูและจัดงานของวันนี้"
+          }
+        }
+      }
+    },
+    "Trả lời lại khảo sát": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trả lời lại khảo sát"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retake survey"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설문 다시 하기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アンケートに答え直す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新填写问卷"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir encuesta"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทำแบบสอบถามอีกครั้ง"
           }
         }
       }

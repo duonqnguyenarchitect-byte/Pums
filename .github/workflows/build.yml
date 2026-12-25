@@ -36,6 +36,8 @@ jobs:
           set -o pipefail
           xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM"
           xcrun simctl addmedia "$SIM" UITests/anh-mau.png
+          xcrun simctl io "$SIM" recordVideo --codec h264 --force quay.mp4 & QUAY=$!
+          trap 'kill -INT $QUAY; wait $QUAY || true' EXIT
           xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build \
             -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
       - name: Lấy ảnh
@@ -49,3 +51,4 @@ jobs:
             build.log
             test.log
             shots
+            quay.mp4

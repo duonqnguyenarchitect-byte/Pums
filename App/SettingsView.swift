@@ -59,6 +59,7 @@ struct SettingsView: View {
 /// Cho thấy đúng những gì app đã học, để người dùng tắt hoặc xoá.
 private struct HabitsView: View {
     @State private var habits = SharedStore.shared.habits()
+    @State private var showsSurvey = false
 
     var body: some View {
         ScrollView {
@@ -90,13 +91,26 @@ private struct HabitsView: View {
                         }
                     }
                 }
-                Text("Pums chỉ đếm giờ dùng, thẻ và số lần mở, để xếp kế hoạch và kết quả hỏi. Số liệu nằm trên máy này, không đồng bộ, không gửi đi.")
+                Text("Pums chỉ giữ câu trả lời khảo sát và đếm giờ dùng, thẻ, số lần mở, để xếp kế hoạch và kết quả hỏi. Tất cả nằm trên máy này, không đồng bộ, không gửi đi.")
                     .font(.footnote).foregroundStyle(.secondary)
-                Button("Xoá những gì đã học", role: .destructive) { withAnimation(.smooth) { update { $0 = Habits(isOn: $0.isOn) } } }.frame(minHeight: 44)
+                Button("Trả lời lại khảo sát") { showsSurvey = true }.buttonStyle(.glass).controlSize(.large)
+                Button("Xoá những gì đã học", role: .destructive) {
+                    SharedStore.shared.write(Profile())
+                    withAnimation(.smooth) { update { $0 = Habits(isOn: $0.isOn) } }
+                    Task { await DailyReminder.update() }
+                }
+                .frame(minHeight: 44)
             }
             .padding(24)
         }
         .background(.black)
+        .sheet(isPresented: $showsSurvey) {
+            SurveyView {
+                showsSurvey = false
+                habits = SharedStore.shared.habits()
+                Task { await DailyReminder.update() }
+            }
+        }
         .navigationTitle("Thói quen")
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -117,7 +117,7 @@ Học thói quen của tôi|Learn my habits|내 습관 학습|習慣を学習|�
 Bạn hay ghi nhất từ %lld đến %lld giờ|You write most between %lld:00 and %lld:00|%lld시에서 %lld시 사이에 가장 많이 써요|%lld時から%lld時によく書いています|你最常在 %lld 点到 %lld 点记录|Escribes más entre las %lld y las %lld h|คุณจดบ่อยที่สุดช่วง %lld ถึง %lld นาฬิกา
 Dùng thêm vài ngày để thấy giờ bạn hay ghi|Use the app a few more days to see when you write most|며칠 더 사용하면 자주 쓰는 시간이 보여요|あと数日使うと、よく書く時間がわかります|再用几天，就能看到你常记录的时段|Usa la app unos días más para ver cuándo escribes más|ใช้อีกสองสามวันเพื่อดูช่วงเวลาที่จดบ่อย
 Chủ đề hay mở|Topics you open often|자주 여는 주제|よく開くトピック|常打开的主题|Temas que abres a menudo|หัวข้อที่เปิดบ่อย
-Pums chỉ đếm giờ dùng, thẻ và số lần mở, để xếp kế hoạch và kết quả hỏi. Số liệu nằm trên máy này, không đồng bộ, không gửi đi.|Pums only counts hours of use, tags and opens, to arrange plans and answers. The counts stay on this device and are never synced or sent.|Pums는 계획과 답변을 정리하기 위해 사용 시간, 태그, 연 횟수만 세요. 이 수치는 기기에만 있고 동기화되거나 전송되지 않아요.|Pumsは予定と回答の調整のため、利用時間、タグ、開いた回数だけを数えます。データはこのデバイスに留まり、同期も送信もされません。|Pums 只统计使用时段、标签和打开次数，用于安排计划和回答。数据仅保存在此设备上，不同步也不发送。|Pums solo cuenta horas de uso, etiquetas y aperturas para ordenar planes y respuestas. Los datos se quedan en este dispositivo; no se sincronizan ni se envían.|Pums นับเฉพาะช่วงเวลาใช้งาน แท็ก และจำนวนครั้งที่เปิด เพื่อจัดแผนและคำตอบ ข้อมูลอยู่ในเครื่องนี้ ไม่ซิงค์และไม่ถูกส่งออก
+Pums chỉ giữ câu trả lời khảo sát và đếm giờ dùng, thẻ, số lần mở, để xếp kế hoạch và kết quả hỏi. Tất cả nằm trên máy này, không đồng bộ, không gửi đi.|Pums only keeps your survey answers and counts hours of use, tags and opens, to arrange plans and answers. It all stays on this device and is never synced or sent.|Pums는 계획과 답변을 정리하기 위해 설문 답변을 보관하고 사용 시간, 태그, 연 횟수만 세요. 모두 이 기기에만 있고 동기화되거나 전송되지 않아요.|Pumsは予定と回答の調整のため、アンケートの回答を保存し、利用時間、タグ、開いた回数だけを数えます。すべてこのデバイスに留まり、同期も送信もされません。|Pums 只保存问卷答案，并统计使用时段、标签和打开次数，用于安排计划和回答。全部仅保存在此设备上，不同步也不发送。|Pums solo guarda tus respuestas y cuenta horas de uso, etiquetas y aperturas para ordenar planes y respuestas. Todo se queda en este dispositivo; no se sincroniza ni se envía.|Pums เก็บเพียงคำตอบแบบสอบถามและนับช่วงเวลาใช้งาน แท็ก และจำนวนครั้งที่เปิด เพื่อจัดแผนและคำตอบ ทั้งหมดอยู่ในเครื่องนี้ ไม่ซิงค์และไม่ถูกส่งออก
 Xoá những gì đã học|Clear what was learned|학습한 내용 지우기|学習内容を消去|清除已学习的内容|Borrar lo aprendido|ล้างสิ่งที่เรียนรู้
 Ghi chú đã khoá|Locked note|잠긴 메모|ロックされたメモ|已锁定的笔记|Nota bloqueada|โน้ตที่ล็อกไว้
 Khôi phục|Restore|복원|復元|恢复|Restaurar|กู้คืน
@@ -286,3 +286,29 @@ Không mở được micrô. Có thể app khác đang dùng.|Couldn’t open th
 Ngôn ngữ nói|Spoken language|말하는 언어|話す言語|口述语言|Idioma hablado|ภาษาที่พูด
 Bạn cứ nói|Go ahead, speak|말씀하세요|どうぞ話してください|请讲|Habla cuando quieras|พูดได้เลย
 Nói lại|Speak again|다시 말하기|もう一度話す|重新口述|Hablar de nuevo|พูดอีกครั้ง
+Công việc|Work|업무|仕事|工作|Trabajo|งาน
+Học tập|Study|공부|勉強|学习|Estudios|การเรียน
+Nhật ký|Journal|일기|日記|日记|Diario|บันทึกประจำวัน
+Biên bản họp|Meeting notes|회의록|議事録|会议记录|Notas de reunión|บันทึกการประชุม
+Bài học|Lesson|수업 노트|授業ノート|课堂笔记|Lección|บทเรียน
+Việc hôm nay|Today’s tasks|오늘 할 일|今日のタスク|今日事项|Tareas de hoy|งานวันนี้
+Ý tưởng mới|New idea|새 아이디어|新しいアイデア|新点子|Idea nueva|ไอเดียใหม่
+Nhật ký hôm nay|Today’s journal|오늘의 일기|今日の日記|今日日记|Diario de hoy|บันทึกวันนี้
+# Đã bàn\n• \n# Đã chốt\n• \n# Cần làm\n○ |# Discussed\n• \n# Decided\n• \n# To do\n○ |# 논의한 내용\n• \n# 결정한 내용\n• \n# 할 일\n○ |# 話し合ったこと\n• \n# 決まったこと\n• \n# やること\n○ |# 讨论内容\n• \n# 决定事项\n• \n# 待办\n○ |# Tratado\n• \n# Decidido\n• \n# Por hacer\n○ |# ที่คุยกัน\n• \n# ที่ตกลงแล้ว\n• \n# ต้องทำ\n○ 
+# Ý chính\n• \n# Chưa hiểu\n• \n# Ôn lại\n○ |# Key points\n• \n# Not clear yet\n• \n# Review\n○ |# 핵심\n• \n# 아직 모르는 것\n• \n# 복습\n○ |# 要点\n• \n# わからないこと\n• \n# 復習\n○ |# 要点\n• \n# 还不明白\n• \n# 复习\n○ |# Puntos clave\n• \n# Aún no entiendo\n• \n# Repasar\n○ |# ประเด็นหลัก\n• \n# ยังไม่เข้าใจ\n• \n# ทบทวน\n○ 
+# Ý tưởng là gì\n• \n# Vì sao đáng làm\n• \n# Bước đầu tiên\n○ |# What’s the idea\n• \n# Why it’s worth doing\n• \n# First step\n○ |# 어떤 아이디어인가\n• \n# 왜 해볼 만한가\n• \n# 첫 단계\n○ |# どんなアイデアか\n• \n# なぜやる価値があるか\n• \n# 最初の一歩\n○ |# 点子是什么\n• \n# 为什么值得做\n• \n# 第一步\n○ |# Cuál es la idea\n• \n# Por qué vale la pena\n• \n# Primer paso\n○ |# ไอเดียคืออะไร\n• \n# ทำไมน่าทำ\n• \n# ก้าวแรก\n○ 
+# Hôm nay có gì\n• \n# Biết ơn điều gì\n• \n# Ngày mai\n○ |# What happened today\n• \n# Grateful for\n• \n# Tomorrow\n○ |# 오늘 있었던 일\n• \n# 고마운 일\n• \n# 내일\n○ |# 今日のできごと\n• \n# 感謝したこと\n• \n# 明日\n○ |# 今天发生了什么\n• \n# 感恩的事\n• \n# 明天\n○ |# Qué pasó hoy\n• \n# Agradezco\n• \n# Mañana\n○ |# วันนี้มีอะไรบ้าง\n• \n# ขอบคุณอะไร\n• \n# พรุ่งนี้\n○ 
+Câu trước|Previous question|이전 질문|前の質問|上一题|Pregunta anterior|คำถามก่อนหน้า
+Câu %lld trên 3|Question %lld of 3|질문 3개 중 %lld번째|全3問中%lld問目|第 %lld 题，共 3 题|Pregunta %lld de 3|คำถามที่ %lld จาก 3
+Câu trả lời chỉ nằm trên máy này. Đổi lại được trong Cài đặt, mục Thói quen.|Your answers stay on this device. Change them in Settings, under Habits.|답변은 이 기기에만 저장돼요. 설정의 습관에서 바꿀 수 있어요.|回答はこのデバイスにのみ保存されます。設定の「習慣」で変更できます。|答案仅保存在此设备上，可在“设置”的“习惯”中更改。|Tus respuestas se quedan en este dispositivo. Cámbialas en Ajustes, en Hábitos.|คำตอบอยู่ในเครื่องนี้เท่านั้น เปลี่ยนได้ในการตั้งค่า หัวข้อนิสัย
+Bạn hay ghi gì?|What do you write most?|주로 무엇을 적나요?|よく書くのは？|你常记些什么？|¿Qué sueles anotar?|คุณจดอะไรบ่อย
+Chọn bao nhiêu cũng được. Pums chuẩn bị sẵn trang mẫu cho bạn.|Pick as many as you like. Pums will have templates ready for you.|원하는 만큼 고르세요. Pums가 서식을 준비해 둘게요.|いくつでも選べます。Pumsがテンプレートを用意します。|可多选，Pums 会为你准备好模板。|Elige las que quieras. Pums te preparará plantillas.|เลือกกี่ข้อก็ได้ Pums จะเตรียมแม่แบบไว้ให้
+Bạn thường ghi lúc nào?|When do you usually write?|주로 언제 적나요?|書くのはいつが多い？|你通常什么时候记？|¿Cuándo sueles escribir?|ปกติคุณจดตอนไหน
+Kế hoạch sẽ xếp việc quan trọng vào buổi này.|Plans will put important tasks here.|계획에서 중요한 일을 이 시간대에 배치해요.|予定では大事なタスクをこの時間帯に入れます。|计划会把重要事项安排在这个时段。|Los planes pondrán aquí lo importante.|แผนจะจัดงานสำคัญไว้ในช่วงนี้
+Không cố định|It varies|그때그때 달라요|決まっていない|不固定|Varía|ไม่แน่นอน
+Nhắc tôi xem lại việc mỗi ngày|Remind me to review tasks daily|매일 할 일 확인 알림|毎日タスクの確認を知らせる|每天提醒我查看事项|Recordarme revisar mis tareas cada día|เตือนให้ดูงานทุกวัน
+Bạn thích ghi bằng cách nào?|How do you like to take notes?|어떻게 적는 걸 좋아하나요?|どの方法で書きたい？|你喜欢怎么记？|¿Cómo prefieres anotar?|ชอบจดด้วยวิธีไหน
+Nút dấu cộng sẽ mở thẳng cách này. Chạm giữ để chọn cách khác.|The plus button will open this directly. Touch and hold it for other ways.|더하기 버튼이 바로 이 방법을 열어요. 길게 누르면 다른 방법을 고를 수 있어요.|プラスボタンでこの方法が直接開きます。長押しで他の方法も選べます。|加号按钮会直接打开这种方式，按住可选择其他方式。|El botón más abrirá esta opción. Mantenlo pulsado para ver otras.|ปุ่มบวกจะเปิดวิธีนี้ทันที แตะค้างเพื่อเลือกวิธีอื่น
+Hôm nay còn việc gì?|What’s left today?|오늘 남은 일은?|今日の残りのタスクは？|今天还有什么事？|¿Qué queda para hoy?|วันนี้เหลืองานอะไรบ้าง
+Mở Pums để xem và xếp lại việc trong ngày.|Open Pums to review and plan your day.|Pums를 열어 오늘 할 일을 확인하고 정리하세요.|Pumsを開いて今日のタスクを確認しましょう。|打开 Pums 查看并安排今天的事项。|Abre Pums para revisar y organizar tu día.|เปิด Pums เพื่อดูและจัดงานของวันนี้
+Trả lời lại khảo sát|Retake survey|설문 다시 하기|アンケートに答え直す|重新填写问卷|Repetir encuesta|ทำแบบสอบถามอีกครั้ง

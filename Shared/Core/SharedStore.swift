@@ -130,6 +130,8 @@ struct SharedStore {
 
     // MARK: Thói quen
 
+    func profile() -> Profile { read("profile.json") ?? Profile() }
+    func write(_ profile: Profile) { save(profile, "profile.json") }
     func habits() -> Habits { read("habits.json") ?? Habits() }
     func learn(_ change: (inout Habits) -> Void) {
         var habits = habits()

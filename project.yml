@@ -39,6 +39,7 @@ targets:
         PumsAppGroup: group.$(PUMS_BUNDLE_ID)
         PumsCloudContainer: iCloud.$(PUMS_BUNDLE_ID)
         PumsCloud: $(PUMS_CLOUD)
+        CADisableMinimumFrameDurationOnPhone: true
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIBackgroundModes: [remote-notification]

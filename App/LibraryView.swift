@@ -9,8 +9,8 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var tag: String?
     @State private var limit = 60
-    @GestureState private var pinch = 1.0
     @Namespace private var space
+    @State private var profile = SharedStore.shared.profile()
 
     private var level: FoldLevel { FoldLevel(rawValue: levelRaw) ?? .open }
 
@@ -47,7 +47,10 @@ struct LibraryView: View {
                 .padding(.bottom, 40)
             }
             .background(.black)
-            .simultaneousGesture(fold)
+            .modifier(PinchToFold { scale in
+                if scale < 0.82 { set(level.folded) }
+                if scale > 1.2 { set(level.unfolded) }
+            })
             .sensoryFeedback(.impact(weight: .medium), trigger: levelRaw)
             .navigationTitle(AppInfo.name)
             .searchable(text: $search, prompt: "Tìm ghi chú")
@@ -66,6 +69,7 @@ struct LibraryView: View {
             case .pro: ProView()
             }
         }
+        .onChange(of: router.sheet) { profile = SharedStore.shared.profile() }
         #if DEBUG
         .task { if notes.isEmpty, ProcessInfo.processInfo.arguments.contains("-samples") { Library.addSamples() } }
         #endif
@@ -76,13 +80,14 @@ struct LibraryView: View {
     private var sheets: some View {
         VStack(spacing: 16) {
             Masonry(minimum: level == .open ? 160 : 320, spacing: level == .gist ? 6 : 10) {
-                ForEach(shown.prefix(limit)) { note in
+                ForEach(Array(shown.prefix(limit).enumerated()), id: \.element.id) { index, note in
                     Button { router.path.append(note.id) } label: { NoteCard(note: note, level: level) }
                         .buttonStyle(SheetPress())
                         .matchedTransitionSource(id: note.id, in: space)
                         .contextMenu { NoteActions(note: note) }
                         // Chụm tay tới đâu, giấy ép xuống tới đó.
-                        .scaleEffect(y: reduceMotion ? 1 : min(max(1 - (1 - pinch) * 0.35, 0.8), 1.06), anchor: .top)
+                        .modifier(Squash())
+                        .arrive(index)
                         .transition(.scale(scale: 0.9).combined(with: .opacity))
                 }
             }
@@ -91,21 +96,12 @@ struct LibraryView: View {
             }
         }
         .padding(.horizontal, 14)
-        .animation(.spring(duration: 0.5, bounce: 0.22), value: levelRaw)
+        .animation(Motion.fold, value: levelRaw)
         .animation(.smooth, value: shown.map(\.id))
     }
 
-    private var fold: some Gesture {
-        MagnifyGesture()
-            .updating($pinch) { value, state, _ in state = value.magnification }
-            .onEnded { value in
-                if value.magnification < 0.82 { set(level.folded) }
-                if value.magnification > 1.2 { set(level.unfolded) }
-            }
-    }
-
     private func set(_ new: FoldLevel) {
-        withAnimation(reduceMotion ? .smooth(duration: 0.2) : .spring(duration: 0.5, bounce: 0.22)) { levelRaw = new.rawValue }
+        withAnimation(reduceMotion ? .smooth(duration: 0.2) : Motion.fold) { levelRaw = new.rawValue }
     }
 
     private var tagRow: some View {
@@ -138,6 +134,9 @@ struct LibraryView: View {
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
             Button("Viết ghi chú") { router.create() }
                 .buttonStyle(.glassProminent).foregroundStyle(.black).controlSize(.large).padding(.top, 8)
+            ForEach(profile.topics.prefix(3)) { topic in
+                Button(topic.templateTitle) { router.create(topic) }.buttonStyle(.glass).controlSize(.large)
+            }
             Button("Xem vài ghi chú mẫu") { withAnimation(.smooth) { Library.addSamples() } }
                 .buttonStyle(.plain).foregroundStyle(.secondary).frame(minHeight: 44)
         }
@@ -167,10 +166,13 @@ struct LibraryView: View {
                 ForEach(CaptureMode.allCases.reversed()) { mode in
                     Button(mode.name, systemImage: mode.symbol) { router.create(mode) }
                 }
+                if !profile.topics.isEmpty {
+                    Section { ForEach(profile.topics) { topic in Button(topic.templateTitle, systemImage: "doc.text") { router.create(topic) } } }
+                }
             } label: {
                 Label("Ghi chú mới", systemImage: "plus")
             } primaryAction: {
-                router.create()
+                router.create(CaptureMode(rawValue: profile.capture) ?? .write)
             }
         }
     }
@@ -281,13 +283,23 @@ struct Masonry: Layout {
     var minimum: CGFloat
     var spacing: CGFloat
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    /// Đo mỗi thẻ một lần cho mỗi bề rộng; hệ thống tự xoá khi thẻ thay đổi.
+    struct Cache { var width: CGFloat = -1; var frames: [CGRect] = [] }
+    func makeCache(subviews: Subviews) -> Cache { Cache() }
+    func updateCache(_ cache: inout Cache, subviews: Subviews) { cache = Cache() }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize {
         let width = proposal.width ?? 360
-        return CGSize(width: width, height: frames(width, subviews).map(\.maxY).max() ?? 0)
+        return CGSize(width: width, height: measured(width, subviews, &cache).map(\.maxY).max() ?? 0)
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        for (view, frame) in zip(subviews, frames(bounds.width, subviews)) {
+    private func measured(_ width: CGFloat, _ subviews: Subviews, _ cache: inout Cache) -> [CGRect] {
+        if cache.width != width || cache.frames.count != subviews.count { cache = Cache(width: width, frames: frames(width, subviews)) }
+        return cache.frames
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) {
+        for (view, frame) in zip(subviews, measured(bounds.width, subviews, &cache)) {
             view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
         }
     }

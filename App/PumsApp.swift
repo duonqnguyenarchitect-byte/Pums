@@ -57,7 +57,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let id = response.notification.request.identifier
-        await MainActor.run { if let id = UUID(uuidString: id) { Router.shared.show(id) } }
+        await MainActor.run {
+            if let id = UUID(uuidString: id) { Router.shared.show(id) } else if id == DailyReminder.id { Router.shared.path = []; Router.shared.sheet = .ask }
+        }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
@@ -96,8 +98,10 @@ final class Router {
         if path.last != id { path = [id] }
     }
 
-    func create(_ mode: CaptureMode = .write, title: String = "") {
-        let note = Note(title: title)
+    func create(_ topic: Profile.Topic) { create(title: topic.templateTitle, body: topic.templateBody) }
+
+    func create(_ mode: CaptureMode = .write, title: String = "", body: String = "") {
+        let note = Note(title: title, body: body)
         Library.context.insert(note)
         capture = (note.id, mode)
         sheet = nil

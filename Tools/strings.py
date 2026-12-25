@@ -8,7 +8,7 @@ HOLE = re.compile(r'%(?:@|lld)')
 
 def rows(name):
     for line in (here / name).read_text().splitlines():
-        if line and not line.startswith('# '): yield line.replace('\\n', '\n').split('|')
+        if line and not line.startswith('# vi'): yield line.replace('\\n', '\n').split('|')
 
 def catalog(path, items):
     strings = {}
@@ -34,7 +34,7 @@ for f in [*root.glob('App/*.swift'), *root.glob('Widgets/*.swift'), *root.glob('
         for m in literal.finditer(line):
             text = m[1].replace('\\n', '\n')
             if 'applicationName' in text: continue
-            ints = lambda h: '%lld' if re.search(r'count|peak|i \+', h[0]) else '%@'
+            ints = lambda h: '%lld' if re.search(r'count|peak|i \+|question', h[0]) else '%@'
             key = hole.sub(ints, text)
             if key in main: used.add(key)
             elif re.search(r'[^\x00-\x7f]', key) and key not in ignore and 'Keep names' not in key and 'List the tasks' not in key:

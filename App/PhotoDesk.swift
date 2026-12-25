@@ -236,6 +236,7 @@ struct PhotoDesk: View {
     @State private var showsCamera = false
     @State private var picked: [PhotosPickerItem] = []
     @State private var taken: TakenText?
+    @Namespace private var space
 
     struct TakenText: Identifiable { let id = UUID(); var text: String }
 
@@ -422,7 +423,7 @@ struct PhotoDesk: View {
                         Image(systemName: item.symbol).font(.system(size: 20))
                             .foregroundStyle(mode == item ? .black : .white)
                             .frame(width: 58, height: 46)
-                            .background { if mode == item { Capsule().fill(.white) } }
+                            .background { if mode == item { Capsule().fill(.white).matchedGeometryEffect(id: "mode", in: space) } }
                             .contentShape(.capsule)
                     }
                     .accessibilityLabel(item.name)

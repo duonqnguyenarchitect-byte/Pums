@@ -119,6 +119,27 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(habits.boost(note: often, tags: ["đọc"]), 1)
     }
 
+    func testSurveyAnswersShapeThePlanUntilRealHabitsTakeOver() {
+        var habits = Habits()
+        habits.expect(slot: 0)
+        XCTAssertEqual(habits.peak.map(Planner.slot(hour:)), 0)
+        for _ in 0..<12 { habits.worked(at: Calendar.current.date(bySettingHour: 21, minute: 0, second: 0, of: .now)!) }
+        XCTAssertEqual(habits.peak.map(Planner.slot(hour:)), 2)
+        habits.expect(slot: nil)
+        XCTAssertNil(habits.peak)
+    }
+
+    func testProfileIsKept() {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = SharedStore(root: root)
+        XCTAssertEqual(store.profile(), Profile())
+        let answers = Profile(topics: [.work, .idea], slot: 2, reminds: true, capture: "speak")
+        store.write(answers)
+        XCTAssertEqual(store.profile(), answers)
+        XCTAssertEqual(answers.reminderHour, 20)
+    }
+
     func testPlannerPlacesEveryTaskAndKeepsDueTimes() {
         let line = NoteLine(index: 0, kind: .todo(done: false), text: "a")
         var tasks = (1...7).map { PlanTask(id: $0, note: UUID(), noteTitle: "", line: line) }

@@ -127,6 +127,8 @@ enum Intelligence {
         }.joined(separator: "\n")
         var habit = habits.peak.map { "Most active from \($0):00 to \(($0 + 2) % 24):00." } ?? "No habits known yet."
         if !habits.favouriteTags.isEmpty { habit += " Often works on: \(habits.favouriteTags.joined(separator: ", "))." }
+        let topics = SharedStore.shared.profile().topics
+        if !topics.isEmpty { habit += " Mostly writes about: \(topics.map(\.rawValue).joined(separator: ", "))." }
         let session = LanguageModelSession(model: model, instructions:
             "You arrange a person's existing tasks into time slots. Put demanding work when they are most active, group related tasks, keep the load balanced and respect due times. Never invent tasks. Write the note in \(AppLanguage.current.english).")
         return try await session.respond(to: """
