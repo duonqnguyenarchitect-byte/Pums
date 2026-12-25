@@ -1,0 +1,73 @@
+# Ký, đóng gói và tải Pums lên TestFlight trên máy Mac của GitHub, cùng cách với Viums. Chỉ chạy tay.
+# Cần 4 secrets: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY_B64 (khoá vai trò Admin).
+# App Pums phải có sẵn trên App Store Connect.
+name: testflight
+on:
+  workflow_dispatch:
+    inputs:
+      may:
+        description: "Loại máy Mac (đổi loại khác khi phải chờ lâu)"
+        type: choice
+        default: xcode-27
+        options: [xcode-27, macos-26, macos-26-intel]
+  workflow_call:
+    inputs:
+      may: { type: string, default: xcode-27 }
+concurrency:
+  group: pums-testflight
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  tai-len:
+    runs-on: ${{ inputs.may }}
+    timeout-minutes: 45
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      PUMS_BUNDLE_ID: com.duonqnguyen.pums
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: duonqnguyenarchitect-byte/Pums
+          ref: main
+      - name: Kiểm tra đủ secrets và ghi khoá ra tệp tạm
+        env:
+          ASC_PRIVATE_KEY_B64: ${{ secrets.ASC_PRIVATE_KEY_B64 }}
+        run: |
+          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY_B64; do
+            [ -n "${!v}" ] || { echo "::error::Thiếu secret $v"; exit 1; }
+          done
+          mkdir -p "$RUNNER_TEMP/asc"
+          (umask 077; echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > "$RUNNER_TEMP/asc/AuthKey.p8")
+          echo "BAN=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_ENV"
+      - name: Đóng gói và ký
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Pums.xcarchive" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" PUMS_BUNDLE_ID="$PUMS_BUNDLE_ID" CURRENT_PROJECT_VERSION="$BAN" 2>&1 \
+            | grep -E 'error|warning:|ARCHIVE' | sort -u
+      - name: Tải lên
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/tuy-chon.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$APPLE_TEAM_ID</string>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Pums.xcarchive" -exportPath "$RUNNER_TEMP/xuat" \
+            -exportOptionsPlist "$RUNNER_TEMP/tuy-chon.plist" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tail -40
+      - name: Xoá khoá
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
