@@ -137,7 +137,7 @@ final class CoreTests: XCTestCase {
         let answers = Profile(topics: [.work, .idea], slot: 2, reminds: true, capture: "speak")
         store.write(answers)
         XCTAssertEqual(store.profile(), answers)
-        XCTAssertEqual(answers.reminderHour, 20)
+        XCTAssertEqual(answers.reminderTime, 20 * 60)
     }
 
     func testPlannerPlacesEveryTaskAndKeepsDueTimes() {

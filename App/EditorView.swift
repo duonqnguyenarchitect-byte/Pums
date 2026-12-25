@@ -373,11 +373,12 @@ struct EditorView: View {
 // MARK: - Khoá
 
 enum Lock {
+    static var isAvailable: Bool { LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) }
+
     @MainActor
-    static func unlock() async -> Bool {
-        let context = LAContext()
-        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) else { return false }
-        return (try? await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Mở ghi chú đã khoá"))) ?? false
+    static func unlock(_ reason: String = String(localized: "Mở ghi chú đã khoá")) async -> Bool {
+        guard isAvailable else { return false }
+        return (try? await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)) ?? false
     }
 }
 

@@ -109,6 +109,14 @@ enum Library {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Mọi ghi chú không khoá, mới nhất trước.
+    static func markdown() -> String {
+        let notes = (try? context.fetch(FetchDescriptor<Note>(
+            predicate: #Predicate { $0.trashedAt == nil && !$0.locked },
+            sortBy: [SortDescriptor(\.updated, order: .reverse)]))) ?? []
+        return notes.map { NoteText.markdown(title: $0.title, body: $0.body) }.joined(separator: "\n\n---\n\n")
+    }
+
     /// Xoá hẳn những gì đã nằm trong thùng rác quá 30 ngày.
     static func emptyOldTrash() {
         let limit = Date.now.addingTimeInterval(-30 * 86_400)

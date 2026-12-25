@@ -45,8 +45,14 @@ struct Profile: Codable, Equatable {
     /// CaptureMode của nút ghi chú mới.
     var capture = "write"
 
-    /// Giờ nhắc xem lại việc trong ngày.
-    var reminderHour: Int { [8, 13, 20][min(max(slot ?? 0, 0), 2)] }
+    /// Phút trong ngày do người dùng tự chọn. nil: theo buổi hay ghi.
+    var remindAt: Int?
+
+    /// Phút trong ngày để nhắc xem lại việc.
+    var reminderTime: Int {
+        get { remindAt ?? [8, 13, 20][min(max(slot ?? 0, 0), 2)] * 60 }
+        set { remindAt = newValue }
+    }
 }
 
 extension Habits {
