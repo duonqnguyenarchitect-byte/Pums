@@ -65,7 +65,7 @@ struct NoteTextView: UIViewRepresentable {
         view.alwaysBounceVertical = true
         view.keyboardDismissMode = .interactive
         view.adjustsFontForContentSizeCategory = true
-        view.accessibilityLabel = "Nội dung ghi chú"
+        view.accessibilityLabel = String(localized: "Nội dung ghi chú")
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped))
         tap.delegate = context.coordinator
         view.addGestureRecognizer(tap)

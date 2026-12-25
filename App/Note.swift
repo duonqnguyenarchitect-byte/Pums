@@ -118,10 +118,10 @@ enum Library {
 
     static func addSamples() {
         let samples = [
-            Note(title: "Căn hộ chị Linh", body: "Chị Linh muốn bếp mở về phía đông để có nắng sớm. Phòng làm việc cần yên tĩnh, tách khỏi phòng khách bằng tủ sách. Chị thích gỗ óc chó và đá xám, không thích màu vàng.\n# Cần làm\n○ Gửi hai phương án mặt bằng\n○ Hỏi giá đá\n✓ Đo lại cửa sổ\n#dự-án"),
-            Note(title: "Cuối tuần", body: "○ Mua cà phê\n○ Gọi cho mẹ\n○ Thay lốp xe\n✓ Đặt bàn tối thứ bảy", paper: .trang),
-            Note(title: "Ý tưởng", body: "Một cuốn sổ mỗi trang chỉ có một câu. Người đọc tự gấp trang để giấu câu đó đi. Cuối sách, chỉ những câu còn mở mới là của bạn.\n#ý-tưởng"),
-            Note(title: "Sách nên đọc", body: "• Ca ngợi bóng tối\n• Tư duy về kiến trúc\n• Cuộc đời của những toà nhà\nLiên quan: [[Ý tưởng]]\n#đọc"),
+            Note(title: String(localized: "Căn hộ chị Linh"), body: String(localized: "Chị Linh muốn bếp mở về phía đông để có nắng sớm. Phòng làm việc cần yên tĩnh, tách khỏi phòng khách bằng tủ sách. Chị thích gỗ óc chó và đá xám, không thích màu vàng.\n# Cần làm\n○ Gửi hai phương án mặt bằng\n○ Hỏi giá đá\n✓ Đo lại cửa sổ\n#dự-án")),
+            Note(title: String(localized: "Cuối tuần"), body: String(localized: "○ Mua cà phê\n○ Gọi cho mẹ\n○ Thay lốp xe\n✓ Đặt bàn tối thứ bảy"), paper: .trang),
+            Note(title: String(localized: "Ý tưởng"), body: String(localized: "Một cuốn sổ mỗi trang chỉ có một câu. Người đọc tự gấp trang để giấu câu đó đi. Cuối sách, chỉ những câu còn mở mới là của bạn.\n#ý-tưởng")),
+            Note(title: String(localized: "Sách nên đọc"), body: String(localized: "• Ca ngợi bóng tối\n• Tư duy về kiến trúc\n• Cuộc đời của những toà nhà\nLiên quan: [[Ý tưởng]]\n#đọc")),
         ]
         samples[1].pinned = true
         for (offset, note) in samples.enumerated() {

@@ -285,7 +285,7 @@ struct EditorView: View {
         .animation(.snappy, value: controller.isEditing)
     }
 
-    private func tool(_ name: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+    private func tool(_ name: LocalizedStringKey, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 18)).frame(width: 46, height: 48).contentShape(.rect)
         }
