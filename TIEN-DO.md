@@ -28,10 +28,9 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 1. Thử trên iPhone thật, chưa ai xác nhận: chụm tay để gấp giấy trong ghi chú (máy ảo: Toàn bài → Ý chính đạt; Ý chính → Một câu vừa sửa, chờ lượt thử), chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu, widget.
 2. Bài thử `test3FoldNote` (chụm) và `test3FoldWithButtons` (nút) trên GitHub Actions: đọc kết quả ở lượt mới nhất. `anh-ngon-ngu` từng hỏng do máy ảo không khởi động được, chưa có kết quả thật.
 3. Phần Cài đặt (khoá app, giờ nhắc, giấy mới, nút dấu cộng, xuất ghi chú) đã gộp vào `main`, chưa có trong bản TestFlight 202612251812.
-4. Giá Pro đang chờ chốt.
 
 ## Trước khi lên App Store
 
 - Bật iCloud: đưa lược đồ CloudKit lên Production.
-- Chốt giá, tạo `pums.pro.yearly` và `pums.pro.lifetime`. Giá thử hiện tại: 9,99 USD một năm, 29,99 USD trọn đời.
+- Tạo hai gói trên App Store Connect theo giá đã chốt 25/12/2026: `pums.pro.yearly` 4,99 USD (Việt Nam 99.000đ), `pums.pro.lifetime` 9,99 USD (Việt Nam 199.000đ). Giá Việt Nam đặt riêng, thấp hơn mức quy đổi.
 - Liên kết điều khoản và quyền riêng tư, nhờ người bản ngữ đọc bản dịch, tra nhãn hiệu.
