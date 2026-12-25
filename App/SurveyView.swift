@@ -8,7 +8,6 @@ struct SurveyView: View {
     @State private var question = 0
     /// Buổi: nil là chưa trả lời, -1 là không cố định.
     @State private var slot: Int?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -40,7 +39,7 @@ struct SurveyView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .id(question)
-            .transition(reduceMotion ? .opacity : .blurReplace)
+            .transition(.blurReplace)
 
             VStack(spacing: 6) {
                 Button { if question < 2 { move(1) } else { finish() } } label: {
