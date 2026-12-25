@@ -328,3 +328,6 @@ Mã này đã dùng trên máy này.|This code was already used on this device.|
 Bạn đã có Pro trọn đời.|You already have lifetime Pro.|이미 평생 Pro를 사용 중입니다.|すでに永久版Proをお持ちです。|你已拥有永久 Pro。|Ya tienes Pro de por vida.|คุณมี Pro ตลอดชีพอยู่แล้ว
 Trọn đời|Lifetime|평생|永久|永久|De por vida|ตลอดชีพ
 Đến %@|Until %@|%@까지|%@まで|有效期至 %@|Hasta el %@|ถึง %@
+Lắc để khoá ghi chú|Shake to lock a note|흔들어서 메모 잠그기|シェイクでメモをロック|摇一摇锁定笔记|Agitar para bloquear la nota|เขย่าเพื่อล็อกโน้ต
+Đặt mật mã cho iPhone trước|Set a passcode first|먼저 기기 암호를 설정하세요|先にパスコードを設定してください|请先设置锁屏密码|Configura primero un código|ตั้งรหัสผ่านเครื่องก่อน
+Pums dùng Face ID hoặc mật mã của máy để mở lại ghi chú đã khoá.|Pums uses Face ID or your device passcode to open locked notes.|Pums는 Face ID 또는 기기 암호로 잠긴 메모를 엽니다.|PumsはFace IDまたはデバイスのパスコードでロックされたメモを開きます。|Pums 使用面容 ID 或设备密码打开已锁定的笔记。|Pums usa Face ID o el código del dispositivo para abrir notas bloqueadas.|Pums ใช้ Face ID หรือรหัสผ่านเครื่องเพื่อเปิดโน้ตที่ล็อก

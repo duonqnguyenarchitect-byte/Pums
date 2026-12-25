@@ -15463,6 +15463,147 @@
           }
         }
       }
+    },
+    "Lắc để khoá ghi chú": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lắc để khoá ghi chú"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shake to lock a note"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "흔들어서 메모 잠그기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シェイクでメモをロック"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摇一摇锁定笔记"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agitar para bloquear la nota"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เขย่าเพื่อล็อกโน้ต"
+          }
+        }
+      }
+    },
+    "Đặt mật mã cho iPhone trước": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt mật mã cho iPhone trước"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a passcode first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 기기 암호를 설정하세요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先にパスコードを設定してください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先设置锁屏密码"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configura primero un código"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตั้งรหัสผ่านเครื่องก่อน"
+          }
+        }
+      }
+    },
+    "Pums dùng Face ID hoặc mật mã của máy để mở lại ghi chú đã khoá.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums dùng Face ID hoặc mật mã của máy để mở lại ghi chú đã khoá."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums uses Face ID or your device passcode to open locked notes."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums는 Face ID 또는 기기 암호로 잠긴 메모를 엽니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PumsはFace IDまたはデバイスのパスコードでロックされたメモを開きます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums 使用面容 ID 或设备密码打开已锁定的笔记。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums usa Face ID o el código del dispositivo para abrir notas bloqueadas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pums ใช้ Face ID หรือรหัสผ่านเครื่องเพื่อเปิดโน้ตที่ล็อก"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

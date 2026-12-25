@@ -22,6 +22,12 @@ struct EditorView: View {
     @State private var original = ""
     @FocusState private var titleFocused: Bool
     @Namespace private var space
+    @AppStorage(Lock.shakeKey) private var shakeLocks = true
+    @State private var folder = LetterFolder()
+    @State private var area = CGRect.zero
+    /// Vừa khoá xong thì chờ người dùng bấm, không hỏi Face ID ngay rồi tự mở lại.
+    @State private var justLocked = false
+    @State private var needsPasscode = false
 
     enum Panel: Identifiable {
         case speak, scan, draw, file, link, reminder, rewrite(Rewrite), photo(Int)
@@ -34,17 +40,32 @@ struct EditorView: View {
     var body: some View {
         Group {
             if note.locked && !isOpen {
-                LockedView(note: note) { withAnimation(.smooth) { isOpen = true } }
+                LockedView(note: note, size: area.size, asks: !justLocked, opened: opened)
             } else {
                 content
             }
         }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
+        .overlay {
+            if folder.isShowing {
+                ZStack {
+                    note.paper.page.ignoresSafeArea()
+                    LetterFold(progress: folder.progress, size: area.size, paper: note.paper, page: folder.page)
+                }
+                .transition(.opacity)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .shaken)) { _ in if shakeLocks { lockByShaking() } }
+        .alert("Đặt mật mã cho iPhone trước", isPresented: $needsPasscode) {} message: {
+            Text("Pums dùng Face ID hoặc mật mã của máy để mở lại ghi chú đã khoá.")
+        }
+        .onChange(of: note.locked) { _, isLocked in if isLocked { justLocked = true } }
         .background(note.paper.page.ignoresSafeArea())
         .environment(\.colorScheme, note.paper.scheme)
         .toolbarColorScheme(note.paper.scheme, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !note.locked || isOpen {
+            if !note.locked || isOpen, !folder.isShowing {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     ShareLink(item: NoteText.markdown(title: note.title, body: note.body)) {
                         Label("Chia sẻ", systemImage: "square.and.arrow.up")
@@ -63,7 +84,7 @@ struct EditorView: View {
         .sheet(item: $sheet) { panel($0).presentationBackground(.black) }
         .onAppear(perform: start)
         .onDisappear(perform: close)
-        .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false } }
+        .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false; justLocked = false } }
         .onChange(of: note.body) { note.updated = .now }
         .onChange(of: note.title) { note.updated = .now }
     }
@@ -316,6 +337,41 @@ struct EditorView: View {
         }
     }
 
+    // MARK: Lắc để khoá
+
+    private func lockByShaking() {
+        guard !folder.isShowing, sheet == nil, router.sheet == nil, router.path.last == note.id, !note.isBlank, !note.locked || isOpen else { return }
+        guard Lock.isAvailable else { needsPasscode = true; return }
+        Task {
+            if titleFocused || controller.isEditing {
+                titleFocused = false
+                controller.resign()
+                // Chờ bàn phím hạ xuống để gấp trọn cả trang.
+                try? await Task.sleep(for: .seconds(0.35))
+            }
+            guard !folder.isShowing else { return }
+            if !reduceMotion {
+                let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+                await folder.fold(window?.picture(of: area))
+            }
+            justLocked = true
+            isOpen = false
+            Lock.close(note)
+            folder.hide()
+            UIAccessibility.post(notification: .announcement, argument: String(localized: "Ghi chú đã khoá"))
+        }
+    }
+
+    private func opened() {
+        justLocked = false
+        if reduceMotion {
+            withAnimation(.smooth) { isOpen = true }
+        } else {
+            Task { await folder.unfold() }
+            isOpen = true
+        }
+    }
+
     // MARK: Việc nhỏ
 
     /// Chữ từ tệp vào bài, rồi trang tự gấp thành ý chính.
@@ -329,6 +385,8 @@ struct EditorView: View {
     }
 
     private func start() {
+        // Lắc máy vốn là hoàn tác của iOS; ở đây lắc để khoá, hoàn tác vẫn còn cử chỉ vuốt ba ngón.
+        UIApplication.shared.applicationSupportsShakeToEdit = !shakeLocks
         let tags = note.locked ? [] : NoteText.tags(in: note.body)
         SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
         original = note.fingerprint
@@ -343,6 +401,7 @@ struct EditorView: View {
     }
 
     private func close() {
+        UIApplication.shared.applicationSupportsShakeToEdit = true
         if note.fingerprint != original { SharedStore.shared.learn { $0.worked() } }
         // Khi mở một liên kết, trang này vẫn nằm trong đường dẫn.
         guard !router.path.contains(note.id), note.trashedAt == nil else { return }
@@ -374,29 +433,56 @@ struct EditorView: View {
 // MARK: - Khoá
 
 enum Lock {
-    static var isAvailable: Bool { LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) }
+    static let shakeKey = "shakeLocks"
+
+    #if DEBUG
+    /// Máy ảo không có mật mã, nên bài thử tự động bỏ qua bước xác thực. Không có trong bản phát hành.
+    private static var isTest: Bool { UserDefaults.standard.bool(forKey: "testUnlocks") }
+    #else
+    private static let isTest = false
+    #endif
+
+    static var isAvailable: Bool { isTest || LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) }
+
+    @MainActor
+    static func close(_ note: Note) {
+        note.locked = true
+        // Lời nhắc đặt từ trước còn mang nội dung, nên đặt lại để không lộ ra màn hình khoá.
+        if let date = note.reminder, date > .now { Task { await Reminder.set(note, at: date) } }
+        Library.sync()
+    }
 
     @MainActor
     static func unlock(_ reason: String = String(localized: "Mở ghi chú đã khoá")) async -> Bool {
         guard isAvailable else { return false }
+        if isTest { return true }
         return (try? await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)) ?? false
     }
 }
 
 private struct LockedView: View {
     var note: Note
+    var size: CGSize
+    var asks: Bool
     var opened: () -> Void
 
     var body: some View {
+        ZStack {
+            // Đúng chỗ và đúng cỡ lá thư vừa gấp xong, nên hai màn liền nhau.
+            LetterFold(progress: 4, size: size, paper: note.paper)
+            caption.offset(y: size.height * LetterFold.lifted / 6 + 92)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .task { if asks { await unlock() } }
+    }
+
+    private var caption: some View {
         VStack(spacing: 18) {
-            Image(systemName: "lock.fill").font(.system(size: 44))
             Text(note.title.isEmpty ? String(localized: "Ghi chú đã khoá") : note.title).font(.title2.bold()).multilineTextAlignment(.center)
             Button("Mở khoá") { Task { await unlock() } }.buttonStyle(.glass).controlSize(.large)
         }
         .foregroundStyle(note.paper.ink)
-        .padding(40)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task { await unlock() }
+        .padding(.horizontal, 40)
     }
 
     private func unlock() async { if await Lock.unlock() { opened() } }

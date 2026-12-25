@@ -259,11 +259,17 @@ struct NoteActions: View {
         Button(note.locked ? "Bỏ khoá" : "Khoá", systemImage: note.locked ? "lock.open" : "lock") {
             Task {
                 // Bỏ khoá phải xác thực, nếu không ai cầm máy cũng mở được.
-                if note.locked { guard await Lock.unlock() else { return } }
-                withAnimation(.smooth) { note.locked.toggle() }
-                Library.sync()
+                if note.locked {
+                    guard await Lock.unlock() else { return }
+                    withAnimation(.smooth) { note.locked = false }
+                    Library.sync()
+                } else {
+                    withAnimation(.smooth) { Lock.close(note) }
+                }
             }
         }
+        // Máy chưa đặt mật mã thì khoá xong không mở lại được.
+        .disabled(!note.locked && !Lock.isAvailable)
         Divider()
         Button("Xoá", systemImage: "trash", role: .destructive) {
             if router.path.last == note.id { router.path.removeLast() }

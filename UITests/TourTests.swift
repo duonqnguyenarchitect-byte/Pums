@@ -6,9 +6,10 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
         if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
         // Phải đứng cuối, nếu không hệ thống coi tham số sau là giá trị của nó.
@@ -100,6 +101,21 @@ final class TourTests: XCTestCase {
             expectLevel(name)
             shot("09b-nut-\(name)", after: 2)
         }
+    }
+
+    /// Lắc máy: giấy gấp ba, đóng dấu, ghi chú khoá. Bấm mở khoá thì giấy mở ra lại.
+    func test3ShakeToLock() {
+        launch(unlocks: true)
+        openSample()
+        // Đúng tín hiệu mà mục Device > Shake của máy ảo gửi đi.
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                                             CFNotificationName("com.apple.UIKit.SimulatorShake" as CFString), nil, nil, true)
+        let unlock = find(app.buttons, "Mở khoá")
+        XCTAssertFalse(app.textViews.firstMatch.exists, "Nội dung vẫn còn sau khi khoá")
+        shot("09c-da-khoa", after: 2)
+        unlock.tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
+        shot("09d-mo-lai", after: 3)
     }
 
     func test4WriteNote() {

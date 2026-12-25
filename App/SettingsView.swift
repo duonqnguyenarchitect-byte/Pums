@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var profile = SharedStore.shared.profile()
     @AppStorage("paper") private var paper = Paper.den.rawValue
     @AppStorage(AppLock.key) private var isLocked = false
+    @AppStorage(Lock.shakeKey) private var shakeLocks = true
     @State private var showsPro = false
     @State private var showsCode = false
     @State private var remindersDenied = false
@@ -56,6 +57,7 @@ struct SettingsView: View {
                 Section {
                     Toggle(isOn: Binding(get: { isLocked }, set: lock)) { Label("Khoá app", systemImage: "faceid") }
                         .disabled(!Lock.isAvailable)
+                    Toggle(isOn: $shakeLocks) { Label("Lắc để khoá ghi chú", systemImage: "iphone.radiowaves.left.and.right") }
                     ShareLink(item: NotesExport(), preview: SharePreview("Pums.md")) { Label("Xuất ghi chú", systemImage: "square.and.arrow.up") }
                 } footer: {
                     Text("Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.")
