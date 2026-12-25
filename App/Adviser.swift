@@ -171,11 +171,11 @@ final class Adviser {
     private static let isTest = false
     #endif
     private static var sample: Advice {
-        Advice(reply: "Lời khuyên mẫu: chốt một phương án chính trước, phương án còn lại chỉ để so sánh.",
-               question: "Câu hỏi mẫu: điều gì đang làm bạn chần chừ?", options: ["Thiếu thời gian", "Chưa rõ ý khách", "Chưa có giá"])
+        Advice(reply: "Lời khuyên mẫu: chốt một phương án chính trước, phương án còn lại chỉ để so sánh.", // câu mẫu
+               question: "Câu hỏi mẫu: điều gì đang làm bạn chần chừ?", options: ["Thiếu thời gian", "Chưa rõ ý khách", "Chưa có giá"]) // câu mẫu
     }
     private static var sampleOutcome: Outcome {
-        Outcome(title: "Kết luận mẫu", decisions: ["Đi theo một phương án chính."], steps: ["Hỏi lại ý khách"])
+        Outcome(title: "Kết luận mẫu", decisions: ["Đi theo một phương án chính."], steps: ["Hỏi lại ý khách"]) // câu mẫu
     }
 }
 

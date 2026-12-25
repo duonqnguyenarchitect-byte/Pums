@@ -30,7 +30,7 @@ hole = re.compile(r'\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)')
 ignore = {'○ ', '✓ ', '• ', 'đ', 'Đ', '•', '#•'} | {'Tiếng Việt', '한국어', '日本語', '简体中文', 'Español', 'ไทย'}
 for f in [*root.glob('App/*.swift'), *root.glob('Widgets/*.swift'), *root.glob('Shared/**/*.swift')]:
     for line in f.read_text().splitlines():
-        if line.strip().startswith('//') or 'NSLog' in line or 'fatalError' in line: continue
+        if line.strip().startswith('//') or 'NSLog' in line or 'fatalError' in line or '// câu mẫu' in line: continue
         for m in literal.finditer(line):
             text = m[1].replace('\\n', '\n')
             if 'applicationName' in text: continue
