@@ -12,3 +12,6 @@ DEVELOPMENT_TEAM =
 // YES: iCloud + Đăng nhập với Apple (cần Apple Developer Program trả phí để chạy trên máy thật).
 // NO:  lưu trên máy, chạy được với Apple ID miễn phí.
 PUMS_CLOUD = NO
+
+// Mã app và Team ID thật nằm trong Local.xcconfig. File đó không đưa lên GitHub và ghi đè các dòng ở trên.
+#include? "Local.xcconfig"

@@ -12,6 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift test
+  phat-hanh:
+    # Bản phát hành cho iPhone thật, chưa ký, để chắc chắn đóng gói được cho TestFlight.
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' -archivePath Pums.xcarchive \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E 'error:|warning:|ARCHIVE' | sort -u
+          ls Pums.xcarchive/Products/Applications/Pums.app Pums.xcarchive/Products/Applications/Pums.app/PlugIns
+          test -f Pums.xcarchive/Products/Applications/Pums.app/PrivacyInfo.xcprivacy
   build:
     # Chia bài thử cho bốn máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
     name: build (${{ matrix.nhom }})
