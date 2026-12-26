@@ -83,6 +83,32 @@ final class CoreTests: XCTestCase {
         XCTAssertGreaterThan(NoteText.score(query: "회의", title: "회의 메모", body: ""), 0.9)
     }
 
+    func testRareWordsOutweighCommonOnes() {
+        let notes = [("Họp", "Chị Mai hỏi gì, dặn gì thì ghi lại"), ("Căn hộ chị Linh", "Bếp mở về phía đông"), ("Chợ", "Chị bán rau dặn gì đó"), ("Phim", "Tối nay")]
+        let scores = NoteText.scores(query: "Hôm trước chị Linh dặn gì?", in: notes)
+        XCTAssertEqual(scores.firstIndex(of: scores.max()!), 1)
+        XCTAssertEqual(scores[3], 0)
+        XCTAssertGreaterThan(NoteText.scores(query: "bếp", in: [("", "Bếp")])[0], 0)
+        XCTAssertEqual(NoteText.scores(query: "?", in: notes), [0, 0, 0, 0])
+    }
+
+    func testExcerptFindsTheAnswerDeepInALongNote() {
+        let filler = (1...80).map { "Dòng số \($0) nói chuyện khác" }
+        let long = (filler + ["Giá đá xám là 3 triệu một mét"] + filler).joined(separator: "\n")
+        let excerpt = NoteText.excerpt(long, for: "giá đá", limit: 400)
+        XCTAssertTrue(excerpt.contains("3 triệu"))
+        XCTAssertLessThanOrEqual(excerpt.count, 400)
+        XCTAssertEqual(NoteText.excerpt("Ngắn", for: "giá", limit: 400), "Ngắn")
+        XCTAssertEqual(NoteText.excerpt(long, for: "xyz", limit: 50), String(long.prefix(50)))
+        XCTAssertLessThanOrEqual(NoteText.excerpt(String(repeating: "đá ", count: 500), for: "đá", limit: 400).count, 400)
+    }
+
+    func testOverlapTellsRealQuotesFromInventedOnes() {
+        XCTAssertEqual(NoteText.overlap(of: "Hỏi giá đá", with: "# Cần làm\n○ Hỏi giá đá"), 1)
+        XCTAssertLessThan(NoteText.overlap(of: "Thủ đô nước Pháp là Paris", with: "○ Hỏi giá đá"), 0.7)
+        XCTAssertEqual(NoteText.overlap(of: "", with: "abc"), 0)
+    }
+
     func testFoldLevelsStopAtEnds() {
         XCTAssertEqual(FoldLevel.gist.folded, .gist)
         XCTAssertEqual(FoldLevel.open.unfolded, .open)

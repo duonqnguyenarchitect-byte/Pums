@@ -274,6 +274,30 @@ final class TourTests: XCTestCase {
         shot("14d-tu-van-chot", after: 2)
     }
 
+    /// Hỏi thẳng, đáp thẳng: có câu trả lời thì kèm ghi chú nguồn, không có thì nói là không có. Lời của AI ở đây là câu mẫu.
+    func test6Ask() {
+        launch(adviser: true)
+        tapBar("Tư vấn")
+        find(app.segmentedControls.buttons, "Hỏi").tap()
+        find(app.staticTexts, "Bạn muốn tìm lại điều gì?")
+        shot("14e-hoi-mo-loi")
+        func ask(_ question: String) {
+            let field = app.textFields.firstMatch
+            field.tap()
+            field.typeText(question + "\n")
+        }
+        ask("xyzxyz")
+        find(app.staticTexts, "Mình không thấy điều này")
+        shot("14f-hoi-khong-co")
+        ask("Chi Linh dan gi ve bep?")
+        find(app.staticTexts, "Câu trả lời mẫu")
+        XCTAssertFalse(app.staticTexts["Bạn muốn đi tiếp theo hướng nào?"].exists, "Không được hỏi ngược lại")
+        shot("14g-hoi-dap-thang")
+        // Thư viện nằm sau tấm này cũng có tờ cùng tên, nên tìm theo mã của nút nguồn.
+        find(app.buttons.matching(identifier: "nguon"), "Căn hộ chị Linh").tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
+    }
+
     func test7Settings() {
         launch()
         tapBar("Cài đặt")

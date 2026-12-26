@@ -27,7 +27,7 @@ catalog(root / 'App/AppShortcuts.xcstrings', [(r[0], r) for r in rows('phrases.t
 used = set()
 literal = re.compile(r'"((?:[^"\\\n]|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\\.)*)"')
 hole = re.compile(r'\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)')
-ignore = {'○ ', '✓ ', '• ', 'đ', 'Đ', '•', '#•'} | {'Tiếng Việt', '한국어', '日本語', '简体中文', 'Español', 'ไทย'}
+ignore = {'○', '✓', '…', '\n…\n', '○ ', '✓ ', '• ', 'đ', 'Đ', '•', '#•'} | {'Tiếng Việt', '한국어', '日本語', '简体中文', 'Español', 'ไทย'}
 for f in [*root.glob('App/*.swift'), *root.glob('Widgets/*.swift'), *root.glob('Shared/**/*.swift')]:
     for line in f.read_text().splitlines():
         if line.strip().startswith('//') or 'NSLog' in line or 'fatalError' in line or '// câu mẫu' in line: continue

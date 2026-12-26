@@ -1,16 +1,20 @@
 import SwiftData
 import SwiftUI
 
-/// Trò chuyện với AI như với một người tư vấn: Pums hỏi trước, khuyên ngắn, rồi hỏi tiếp cho tới khi chốt được việc.
+/// Trò chuyện với AI về ghi chú. Hỏi: đáp thẳng kèm ghi chú nguồn. Tư vấn: Pums hỏi trước, khuyên ngắn, rồi hỏi tiếp cho tới khi chốt được việc.
 struct AskView: View {
     /// Ghi chú đang được bàn tới. nil: cả thư viện.
     var focus: UUID?
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
     @Query(filter: #Predicate<Note> { $0.trashedAt == nil && !$0.locked }, sort: \Note.updated, order: .reverse) private var notes: [Note]
-    @State private var adviser = Adviser()
+    @State private var asker = Adviser(.ask)
+    @State private var counsel = Adviser(.advise)
+    @State private var mode = Adviser.Mode.advise
     @State private var draft = ""
     @FocusState private var focused: Bool
+
+    private var adviser: Adviser { mode == .ask ? asker : counsel }
 
     var body: some View {
         NavigationStack {
@@ -18,7 +22,7 @@ struct AskView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         prompt(adviser.opening, adviser.openingOptions, isLive: adviser.turns.isEmpty)
-                        if adviser.turns.isEmpty, focus == nil {
+                        if mode == .advise, adviser.turns.isEmpty, focus == nil {
                             VStack(alignment: .leading, spacing: 4) {
                                 NavigationLink("Lập kế hoạch hôm nay") { PlanView(span: .today) }.frame(minHeight: 44)
                                 NavigationLink("Lập kế hoạch tuần này") { PlanView(span: .week) }.frame(minHeight: 44)
@@ -38,19 +42,26 @@ struct AskView: View {
                 .onChange(of: adviser.isThinking) { withAnimation(.smooth) { reader.scrollTo("end", anchor: .bottom) } }
             }
             .safeAreaInset(edge: .bottom) { bar }
-            .navigationTitle("Tư vấn")
+            .navigationTitle(mode == .ask ? "Hỏi" : "Tư vấn")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } }
-                if !adviser.turns.isEmpty {
+                ToolbarItem(placement: .principal) {
+                    Picker("Cách trò chuyện", selection: $mode.animation(.smooth)) {
+                        Text("Hỏi").tag(Adviser.Mode.ask)
+                        Text("Tư vấn").tag(Adviser.Mode.advise)
+                    }
+                    .pickerStyle(.segmented).fixedSize()
+                }
+                if mode == .advise, !adviser.turns.isEmpty {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Chốt thành ghi chú", systemImage: "square.and.arrow.down", action: save).disabled(!adviser.canSave)
                     }
                 }
             }
         }
-        .onAppear { adviser.open(notes, focus: focus) }
-        .onDisappear { adviser.stop() }
+        .onAppear { for one in [asker, counsel] { one.open(notes, focus: focus) } }
+        .onDisappear { asker.stop(); counsel.stop() }
         .sensoryFeedback(.impact(weight: .light), trigger: adviser.isThinking) { was, _ in was }
     }
 
@@ -77,7 +88,7 @@ struct AskView: View {
                                     .padding(.horizontal, 12).frame(minHeight: 44)
                                     .background(Color.card, in: .capsule)
                             }
-                            .buttonStyle(SheetPress())
+                            .buttonStyle(SheetPress()).accessibilityIdentifier("nguon")
                         }
                     }
                 }
@@ -111,7 +122,7 @@ struct AskView: View {
 
     private var bar: some View {
         HStack {
-            TextField("Trả lời hoặc hỏi thêm", text: $draft).focused($focused).submitLabel(.send).onSubmit { send(draft) }
+            TextField(mode == .ask ? "Hỏi về ghi chú của bạn" : "Trả lời hoặc hỏi thêm", text: $draft).focused($focused).submitLabel(.send).onSubmit { send(draft) }
             Button("Gửi", systemImage: "arrow.up") { send(draft) }
                 .labelStyle(.iconOnly).font(.headline).foregroundStyle(.back)
                 .frame(width: 44, height: 44).background(.fore, in: .circle)

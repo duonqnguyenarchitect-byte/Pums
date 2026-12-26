@@ -5,7 +5,7 @@ Cập nhật 26/12/2026. [English below](#pums-privacy-policy)
 Pums không có máy chủ riêng, không quảng cáo, không theo dõi và không gắn công cụ phân tích. Người làm Pums không nhận và không đọc được ghi chú của bạn.
 
 - **Ghi chú, ảnh, hình vẽ và tệp đã nhập** nằm trên máy bạn. Ở bản có đồng bộ iCloud, chúng được lưu trong kho iCloud riêng của bạn, do Apple vận hành.
-- **AI** (gấp ghi chú, viết lại, tư vấn, lập kế hoạch) chạy ngay trên máy bằng Apple Intelligence.
+- **AI** (gấp ghi chú, viết lại, hỏi đáp về ghi chú, tư vấn, lập kế hoạch) chạy ngay trên máy bằng Apple Intelligence.
 - **Giọng nói, ghi âm và video** được chuyển thành chữ ngay trên máy khi máy hỗ trợ ngôn ngữ bạn chọn. Nếu máy không hỗ trợ, âm thanh được gửi tới Apple để nhận dạng, theo chính sách của Apple.
 - **Máy ảnh và ảnh** chỉ dùng khi bạn chụp hoặc thêm ảnh vào ghi chú.
 - **Đăng nhập với Apple**, nếu bản app có, chỉ dùng tên và mã người dùng do Apple cấp. Cả hai lưu trên máy bạn.
@@ -27,7 +27,7 @@ Updated 26 December 2026.
 Pums has no servers of its own, no ads, no tracking and no analytics tools. The maker of Pums does not receive your notes and cannot read them.
 
 - **Notes, photos, drawings and imported files** stay on your device. In versions with iCloud sync, they are stored in your own private iCloud database, run by Apple.
-- **AI** (folding notes, rewriting, advice, planning) runs on your device with Apple Intelligence.
+- **AI** (folding notes, rewriting, questions about your notes, advice, planning) runs on your device with Apple Intelligence.
 - **Speech, recordings and videos** are turned into text on your device when it supports the language you choose. If it does not, the audio is sent to Apple for recognition, under Apple's own policy.
 - **Camera and photos** are used only when you scan or add a picture to a note.
 - **Sign in with Apple**, in versions that offer it, uses only your name and the user ID Apple provides. Both are stored on your device.

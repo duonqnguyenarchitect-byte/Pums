@@ -23,6 +23,8 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Dấu ấn: tờ giấy biết gấp (Toàn bài, Ý chính, Một câu) ở trang viết, thư viện và widget.
 - Lắc máy khi đang mở ghi chú: giấy gấp ba, đóng dấu Vòm rồi khoá (`App/LetterFold.swift`, tắt được trong Cài đặt). Khi đang mở ghi chú, lắc không còn là hoàn tác của iOS.
 - AI tư vấn (`App/Adviser.swift`): Pums hỏi trước, mỗi lượt là lời khuyên ngắn và đúng một câu hỏi, cuối cùng chốt thành ghi chú. iPhone ảo không có Apple Intelligence nên chất lượng lời khuyên phải thử trên máy thật.
+- AI hỏi đáp: nút chuyển "Hỏi | Tư vấn" ở đầu màn Tư vấn (`Adviser.Mode`). Hỏi thì đáp thẳng, không hỏi ngược. Mô hình phải chép câu trong ghi chú trước (`Answer.quotes`), app dò lại câu đó có thật trong ghi chú nào rồi mới hiện câu trả lời kèm ghi chú nguồn; không dò được thì nói là không thấy. Không dùng AI trên mạng, không đọc ghi chú đã khoá.
+- Mac mini có Apple Intelligence, nên thử được câu lệnh cho AI bằng một chương trình Swift nhỏ trên máy này trước khi thử trên iPhone. Mô hình trên iPhone vẫn có thể trả lời khác.
 - Giao diện đen (mặc định), trắng hoặc theo máy: `Theme` trong `Shared/Theme.swift`. Dùng `.back`, `.fore`, `.card`, `.group` thay cho màu đen, trắng viết thẳng. Intro, màn khoá app và bàn ảnh luôn đen.
 - Intro chạy mỗi lần mở app từ đầu, khoảng 3 giây, chạm để bỏ qua. Mở từ widget, lời nhắc thì vào thẳng.
 - 7 ngôn ngữ, tiếng Việt là gốc: sửa `Tools/translations.txt` rồi chạy `python3 Tools/strings.py`.
@@ -39,6 +41,12 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
+
+## Chưa có trong bản TestFlight nào
+
+- Hỏi đáp về ghi chú (mục Hỏi trong Tư vấn). Đạt bài thử lõi và `test6Ask` trên iPhone ảo (câu trả lời mẫu). Thử AI thật trên Mac mini bằng ghi chú mẫu: đa số đúng. Còn yếu: hỏi giá chưa có trong ghi chú thì có lúc đưa ra việc "Hỏi giá đá" thay vì nói không có; có lúc chép "20%" thành "20"; hỏi tiếng Anh về ghi chú tiếng Việt thì trả lời tiếng Việt.
+- `test6Ask` cần thêm vào nhóm `ke-hoach` trong `build.yml` (cùng lý do quyền `workflow` ở dưới).
+- Để sau, người dùng chưa chọn: hỏi bằng giọng nói, tạo ghi chú, việc, lời nhắc theo lời nói, giới hạn số câu theo Pro.
 
 ## Đã sửa trong bản 1.1 (2), bản mời bằng link 1.1 (1) chưa có
 

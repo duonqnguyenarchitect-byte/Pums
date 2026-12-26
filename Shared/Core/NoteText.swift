@@ -151,6 +151,54 @@ enum NoteText {
         return hits / Double(wanted.count)
     }
 
+    /// Điểm khớp của từng ghi chú khi so cả thư viện. Chữ có ở khắp nơi như "gì", "chị" gần như không tính, chữ hiếm thì tính nhiều.
+    static func scores(query: String, in notes: [(title: String, body: String)]) -> [Double] {
+        let wanted = Set(words(query))
+        guard !wanted.isEmpty else { return notes.map { _ in 0 } }
+        let hits = notes.map { note -> [String: Double] in
+            let inTitle = matcher(note.title), inBody = matcher(note.body)
+            return wanted.reduce(into: [:]) { result, word in
+                let weight = (inTitle(word) ? 2.0 : 0) + (inBody(word) ? 1 : 0)
+                if weight > 0 { result[word] = weight }
+            }
+        }
+        var spread: [String: Double] = [:]
+        for word in hits.flatMap(\.keys) { spread[word, default: 0] += 1 }
+        return hits.map { $0.reduce(0) { $0 + $1.value * log(Double(notes.count + 1) / (spread[$1.key]! + 0.5)) } }
+    }
+
+    /// Bao nhiêu phần chữ của câu trích có trong bài, từ 0 đến 1.
+    static func overlap(of quote: String, with text: String) -> Double {
+        let wanted = Set(words(quote))
+        guard !wanted.isEmpty else { return 0 }
+        let has = matcher(text)
+        return Double(wanted.filter(has).count) / Double(wanted.count)
+    }
+
+    /// Phần của bài liên quan tới câu hỏi nhất, giữ nguyên thứ tự và nằm trong giới hạn. Bài ngắn thì trả về cả bài.
+    static func excerpt(_ body: String, for query: String, limit: Int) -> String {
+        guard body.count > limit else { return body }
+        let pieces = body.components(separatedBy: "\n").flatMap { $0.count > 200 ? split($0) : [$0] }
+        let points = scores(query: query, in: pieces.map { ("", $0) })
+        var chosen = Set<Int>(), left = limit
+        func take(_ index: Int) {
+            guard pieces.indices.contains(index), !chosen.contains(index), pieces[index].count + 3 <= left else { return }
+            chosen.insert(index)
+            left -= pieces[index].count + 3
+        }
+        // Câu khớp trước, rồi tới câu liền kề để đủ ý.
+        for (index, _) in points.enumerated().filter({ $0.element > 0 }).sorted(by: { ($0.element, $1.offset) > ($1.element, $0.offset) }) {
+            take(index); take(index + 1); take(index - 1)
+        }
+        guard !chosen.isEmpty else { return String(body.prefix(limit)) }
+        var result = "", last = -1
+        for index in chosen.sorted() {
+            result += (index == last + 1 ? (last < 0 ? "" : "\n") : "\n…\n") + pieces[index]
+            last = index
+        }
+        return result.trimmingCharacters(in: .newlines)
+    }
+
     /// Chữ viết liền có thể bị tách khác nhau tuỳ câu, nên với chúng chỉ cần chuỗi xuất hiện trong bài.
     private static func matcher(_ text: String) -> (String) -> Bool {
         let list = Set(words(text)), whole = plain(text)

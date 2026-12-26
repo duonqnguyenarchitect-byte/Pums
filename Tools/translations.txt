@@ -337,6 +337,15 @@ Còn thiếu gì?|What’s missing?|빠진 건 뭐죠?|足りないものは？|
 Có rủi ro nào không?|Are there any risks?|위험한 점이 있나요?|リスクはある？|有什么风险？|¿Hay algún riesgo?|มีความเสี่ยงไหม
 Hôm nay bạn đang nghĩ về chuyện gì?|What’s on your mind today?|오늘은 무슨 생각을 하고 있나요?|今日は何を考えていますか？|今天你在想什么？|¿En qué piensas hoy?|วันนี้คุณกำลังคิดเรื่องอะไร
 Bạn muốn gỡ việc nào trước?|Which task shall we tackle first?|어떤 일부터 풀어볼까요?|どれから片づけますか？|想先解决哪件事？|¿Qué tarea resolvemos primero?|อยากจัดการงานไหนก่อน
+Hỏi|Ask|질문|質問|提问|Preguntar|ถาม
+Cách trò chuyện|Chat mode|대화 방식|会話の方法|对话方式|Modo de chat|รูปแบบการคุย
+Hỏi về ghi chú của bạn|Ask about your notes|메모에 대해 물어보세요|メモについて質問する|就你的笔记提问|Pregunta sobre tus notas|ถามเกี่ยวกับโน้ตของคุณ
+Bạn muốn tìm lại điều gì?|What are you looking for?|무엇을 찾고 있나요?|何を探していますか？|想找回什么？|¿Qué quieres encontrar?|อยากหาเรื่องอะไร
+Bạn muốn tìm gì trong ghi chú này?|What are you looking for in this note?|이 메모에서 무엇을 찾고 있나요?|このメモで何を探していますか？|想在这条笔记里找什么？|¿Qué buscas en esta nota?|อยากหาอะไรในโน้ตนี้
+Tôi đã ghi gì về %@?|What did I note about %@?|%@에 대해 뭐라고 적었지?|%@について何を書いた？|关于%@我记了什么？|¿Qué anoté sobre %@?|ฉันจดอะไรเกี่ยวกับ%@ไว้บ้าง
+Còn việc nào chưa xong?|What’s still unfinished?|아직 안 끝난 일은?|まだ終わっていないことは？|还有什么没做完？|¿Qué queda por hacer?|ยังมีอะไรไม่เสร็จบ้าง
+Ý chính là gì?|What are the key points?|핵심이 뭐지?|要点は何？|要点是什么？|¿Cuáles son los puntos clave?|ประเด็นหลักคืออะไร
+Mình không thấy điều này trong ghi chú của bạn.|I couldn’t find this in your notes.|메모에서 찾지 못했어요.|メモの中に見つかりませんでした。|在你的笔记里没有找到。|No encontré esto en tus notas.|ไม่พบเรื่องนี้ในโน้ตของคุณ
 Bạn muốn đi tiếp theo hướng nào?|Where would you like to go from here?|이제 어느 방향으로 갈까요?|次はどう進めますか？|接下来想往哪个方向走？|¿Hacia dónde quieres seguir?|อยากไปต่อทางไหน
 Đã rõ|What’s clear|정리된 점|はっきりしたこと|已明确|Lo que está claro|สิ่งที่ชัดเจนแล้ว
 Cần làm|To do|할 일|やること|待办|Por hacer|สิ่งที่ต้องทำ
