@@ -1,9 +1,18 @@
 #!/bin/zsh
-# Đóng gói, ký và tải Pums lên TestFlight. Cần Local.xcconfig (mã app, Team ID) và Apple ID đã đăng nhập trong Xcode.
+# Đóng gói, ký và tải Pums lên TestFlight.
+#   testflight.sh        bản thử nội bộ, nhận mã tặng
+#   testflight.sh link   bản mời bằng link, không nhận mã tặng (Apple duyệt bản này, điều 3.1.1)
+# Cần Local.xcconfig (mã app, Team ID) và Apple ID đã đăng nhập trong Xcode.
 cd "${0:A:h}/.." || exit 1
 TEAM=$(sed -n 's/^DEVELOPMENT_TEAM *= *//p' Local.xcconfig 2>/dev/null)
 APP=$(sed -n 's/^PUMS_BUNDLE_ID *= *//p' Local.xcconfig 2>/dev/null)
 if [[ -z "$TEAM" || -z "$APP" ]]; then echo "Thiếu PUMS_BUNDLE_ID hoặc DEVELOPMENT_TEAM trong Local.xcconfig"; exit 1; fi
+
+case "$1" in
+  "") CODES=YES; NOIBO=true ;;
+  link) CODES=NO; NOIBO=false ;;
+  *) echo "Không hiểu \"$1\". Dùng: testflight.sh hoặc testflight.sh link"; exit 1 ;;
+esac
 
 OUT=.testflight/$(date +%Y%m%d%H%M)
 mkdir -p "$OUT"
@@ -13,7 +22,7 @@ fail() { echo "\n❌ $1\n"; grep -hE 'error:|error ' "$2" | sort -u | tail -12; 
 
 echo "1/2  Đóng gói và ký $APP, bản $BUILD. Mất vài phút..."
 xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' \
-  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" PUMS_GIFT_CODES=YES \
+  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" PUMS_GIFT_CODES=$CODES \
   > "$OUT/dong-goi.log" 2>&1 || fail "Chưa đóng gói được." "$OUT/dong-goi.log"
 echo "     Xong."
 
@@ -29,7 +38,7 @@ cat > "$OUT/tuy-chon.plist" <<PLIST
 <key>destination</key><string>upload</string>
 <key>signingStyle</key><string>automatic</string>
 <key>teamID</key><string>$TEAM</string>
-<key>testFlightInternalTestingOnly</key><true/>
+<key>testFlightInternalTestingOnly</key><$NOIBO/>
 </dict></plist>
 PLIST
 echo "2/2  Tải lên Apple..."
