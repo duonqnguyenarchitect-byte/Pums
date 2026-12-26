@@ -4,8 +4,9 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Bản hiện tại
 
-- **TestFlight mới nhất, nội bộ: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Người dùng đang thẩm định; họ ưng thì đóng gói bản nộp App Store bằng `./Tools/testflight.sh link`. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
-- **Bản mời bằng link: 1.1 (1)**, tải lên 26/12/2026 từ mã `e2ac187`, không có mã tặng, thay cho 1.0 (202612260741). Chờ người dùng gửi Beta App Review và bật Public Link.
+- **Bản nộp App Store và bản mời bạn bè: 1.1 (5)**, tải lên 13:31 ngày 26/12/2026 từ mã `f540208`, không nhận mã tặng. Đã vào nhóm nội bộ; đã gửi Beta App Review lúc 13:37, link mời giới hạn 10 người. Đã gắn vào phiên bản 1.1 trên App Store Connect, **chưa gửi duyệt App Store**: chờ người dùng thử và nói ổn.
+- **Bản nội bộ nhận mã tặng: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
+- 1.1 (1), mã `e2ac187`: bỏ, đã thay bằng 1.1 (5).
 - Bản TestFlight đầu tiên: 1.0 (202612251812), tải lên 18:17 ngày 25/12/2026 từ Mac mini, mã ở commit `7f1f7fa`. Chỉ dành cho thử nội bộ (`testFlightInternalTestingOnly`). Chưa gửi duyệt App Store.
 - Mã app `com.duonqnguyen.pums`. iCloud đang **tắt** (`PUMS_CLOUD = NO`).
 
@@ -74,8 +75,8 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Việc đang dở
 
-1. Người dùng tự làm trên App Store Connect: tạo nhóm External Testing, chọn bản 1.1 (1), gửi Beta App Review, rồi bật Public Link để mời bạn bè. Máy bạn bè cần iOS 26.
-2. Icon chưa hiện trên App Store Connect: gói 1.1 (1) có đủ icon 1024 px. Đã hướng dẫn người dùng vào Distribution, đổi Version thành 1.1 và gắn build 1.1 (1). Chưa biết kết quả.
+1. Chờ Apple duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè. Chờ người dùng nói bản này ổn thì gửi duyệt App Store: phiên bản 1.1 cùng nhóm Pums Pro và hai gói.
+2. Trang App Store đã điền đủ chữ Việt và Anh, giá, độ tuổi, liên hệ, ảnh iPhone và iPad. App Privacy còn ở bản nháp, bấm Publish trước khi gửi duyệt.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
 4. Chưa ai xác nhận trên iPhone thật: biểu đồ và widget biểu đồ ngoài màn hình chính, hỏi bằng giọng nói và Đọc sâu, mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
