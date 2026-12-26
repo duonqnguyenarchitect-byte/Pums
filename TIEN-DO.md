@@ -4,7 +4,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Bản hiện tại
 
-- **Bản nộp App Store: 1.1 (6)**, tải lên 21:53 ngày 26/12/2026 từ mã `fc32c87`, không nhận mã tặng, có bố cục cho iPhone Duo và iPad. **Đã gửi Apple duyệt 22:16 ngày 26/12/2026** cùng nhóm Pums Pro và hai gói. Duyệt xong phải bấm phát hành bằng tay.
+- **Bản nộp App Store: 1.1 (6)**, tải lên 21:53 ngày 26/12/2026 từ mã `fc32c87`, không nhận mã tặng, có bố cục cho iPhone Duo và iPad. **Đã gửi Apple duyệt 22:16 ngày 26/12/2026** cùng nhóm Pums Pro và hai gói. Duyệt xong app **tự phát hành** (người dùng yêu cầu), bán ở 147 nơi: chưa có Trung Quốc đại lục và 27 nước EU.
 - **Bản mời bạn bè: 1.1 (5)**, tải lên 13:31 ngày 26/12/2026 từ mã `f540208`, không nhận mã tặng. Đã gửi Beta App Review lúc 13:37, link mời giới hạn 10 người. Giữ nguyên để không mất chỗ chờ; duyệt xong thì thêm 1.1 (6) vào nhóm Friends.
 - **Bản nội bộ nhận mã tặng: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
 - 1.1 (1), mã `e2ac187`: bỏ, đã thay bằng 1.1 (5).
@@ -87,7 +87,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Việc đang dở
 
-1. Chờ Apple duyệt App Store bản 1.1 (6). Được duyệt thì báo người dùng trước rồi mới phát hành; bị từ chối thì đọc lý do và báo. Chờ duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè.
+1. Chờ Apple duyệt App Store bản 1.1 (6). Được duyệt thì app tự lên kệ, báo người dùng kèm link; bị từ chối thì đọc lý do và báo. Chờ duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè.
 2. Trang App Store đã đủ chữ, giá, độ tuổi, liên hệ, App Privacy, ảnh iPhone, iPhone Duo và iPad (Việt và Anh). Ảnh gốc ở `.build/shots/app-store/` trên Mac mini.
    Việc nên sửa trong mã ở bản sau: link quyền riêng tư trong app (`App/Note.swift`) đổi sang https://pums.pages.dev/privacy, từ giờ tới lúc đó kho phải giữ công khai; thêm `PrivacyInfo.xcprivacy` cho widget (UserDefaults, CA92.1); loại hẳn phần mã tặng khỏi bản nộp App Store.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
