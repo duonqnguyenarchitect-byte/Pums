@@ -5,6 +5,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 ## Bản hiện tại
 
 - **Bản nộp App Store và bản mời bạn bè: 1.1 (5)**, tải lên 13:31 ngày 26/12/2026 từ mã `f540208`, không nhận mã tặng. Đã vào nhóm nội bộ; đã gửi Beta App Review lúc 13:37, link mời giới hạn 10 người. Đã gắn vào phiên bản 1.1 trên App Store Connect, **chưa gửi duyệt App Store**: chờ người dùng thử và nói ổn.
+- **Bản mới nhất: 1.1 (6)**, tải lên 21:53 ngày 26/12/2026 từ mã `fc32c87`, không nhận mã tặng, có bố cục cho iPhone Duo và iPad. Chưa gửi Beta App Review, chưa gắn vào phiên bản 1.1 trên App Store Connect: nên thay cho 1.1 (5) trước khi gửi duyệt App Store.
 - **Bản nội bộ nhận mã tặng: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
 - 1.1 (1), mã `e2ac187`: bỏ, đã thay bằng 1.1 (5).
 - Bản TestFlight đầu tiên: 1.0 (202612251812), tải lên 18:17 ngày 25/12/2026 từ Mac mini, mã ở commit `7f1f7fa`. Chỉ dành cho thử nội bộ (`testFlightInternalTestingOnly`). Chưa gửi duyệt App Store.
