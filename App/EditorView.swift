@@ -147,8 +147,8 @@ struct EditorView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .clipped()
             }
-            .frame(maxWidth: 720).frame(maxWidth: .infinity)
         }
+        .frame(maxWidth: 720).frame(maxWidth: .infinity)
         .foregroundStyle(ink)
         .sensoryFeedback(.impact(weight: .medium), trigger: level)
         .safeAreaInset(edge: .bottom) { bar }
@@ -511,7 +511,7 @@ struct EditorView: View {
         if let target = notes.first(where: { NoteText.plain($0.title) == NoteText.plain(title) }) {
             if target.id != note.id { router.path.append(target.id) }
         } else {
-            router.create(title: title)
+            router.create(title: title, linked: true)
         }
     }
 }

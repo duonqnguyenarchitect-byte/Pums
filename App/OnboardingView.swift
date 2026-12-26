@@ -127,31 +127,24 @@ private struct PermissionStep: View {
     @State private var isAsking = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            Spacer()
-            Text("Cho phép trước, dùng cho nhanh").font(.largeTitle.bold())
-            VStack(alignment: .leading, spacing: 24) {
-                ForEach(Array(Permission.allCases.enumerated()), id: \.element) { index, item in
-                    HStack(alignment: .top, spacing: 18) {
-                        Image(systemName: item.symbol).font(.title2).frame(width: 34)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(item.title).font(.headline)
-                            Text(item.reason).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
-                        if let value = granted[item] {
-                            Image(systemName: value ? "checkmark" : "minus").font(.headline)
-                                .foregroundStyle(value ? .primary : .secondary)
-                                .accessibilityLabel(value ? "Đã cho phép" : "Chưa cho phép")
-                                .transition(.scale.combined(with: .opacity))
+        // Máy nhỏ hoặc chữ lớn thì phần giải thích cuộn được, không bị cắt; hai nút luôn nằm dưới cùng.
+        VStack(spacing: 12) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    Text("Cho phép trước, dùng cho nhanh").font(.largeTitle.bold())
+                    VStack(alignment: .leading, spacing: 24) {
+                        ForEach(Array(Permission.allCases.enumerated()), id: \.element) { index, item in
+                            row(item).arrive(index)
                         }
                     }
-                    .arrive(index)
+                    Text("Giọng nói và ảnh được xử lý trên máy khi máy hỗ trợ. Bạn đổi lại được trong Cài đặt.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 24).padding(.bottom, 8)
             }
-            Text("Giọng nói và ảnh được xử lý trên máy khi máy hỗ trợ. Bạn đổi lại được trong Cài đặt.")
-                .font(.footnote).foregroundStyle(.secondary)
-            Spacer()
+            .defaultScrollAnchor(.center, for: .alignment)
+            .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 6) {
                 Button { Task { await ask() } } label: { Text("Tiếp tục").frame(maxWidth: .infinity) }
                     .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge).disabled(isAsking)
@@ -160,6 +153,23 @@ private struct PermissionStep: View {
         }
         .frame(maxWidth: 460)
         .padding(.horizontal, 28).padding(.bottom, 12)
+    }
+
+    private func row(_ item: Permission) -> some View {
+        HStack(alignment: .top, spacing: 18) {
+            Image(systemName: item.symbol).font(.title2).frame(width: 34)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(item.title).font(.headline)
+                Text(item.reason).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            if let value = granted[item] {
+                Image(systemName: value ? "checkmark" : "minus").font(.headline)
+                    .foregroundStyle(value ? .primary : .secondary)
+                    .accessibilityLabel(value ? "Đã cho phép" : "Chưa cho phép")
+                    .transition(.scale.combined(with: .opacity))
+            }
+        }
     }
 
     private func ask() async {

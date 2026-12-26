@@ -32,6 +32,9 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - **Pro có**: giấy màu, kiểu widget tự thiết kế, Đọc sâu, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ. **Miễn phí**: biểu đồ trắng đen đủ bốn loại, mọi phần AI khác, kể cả hỏi bằng giọng nói. Người dùng muốn bản miễn phí dùng được gần hết tính năng.
 - Đọc sâu (`Intelligence.deep` trong `App/Answers.swift`): đọc tối đa 12 ghi chú, mỗi lượt một ghi chú (gộp nhiều ghi chú một lượt thì mô hình bỏ sót), nhặt câu, dò lại trong ghi chú, rồi tổng hợp. Câu nào có số không nằm trong ghi chú thì bỏ, vì mô hình hay tự tính sai.
 - Mac mini có Apple Intelligence, nên thử được câu lệnh cho AI bằng một chương trình Swift nhỏ trên máy này trước khi thử trên iPhone. Mô hình trên iPhone vẫn có thể trả lời khác.
+- iPhone Duo và iPad (`App/LibraryView.swift`): `NavigationSplitView`, thư viện bên trái, trang viết bên phải. Màn hẹp (iPhone, Duo lúc gập) hệ thống tự xếp chồng như cũ, nên gập hay mở giữa chừng không mất trang đang viết. Duo gập nửa chừng thì hai cột chia đúng ở bản lề, vì vậy đừng đặt chiều rộng tối đa cho cột thư viện. Màn dựng đứng (`isTight`, dưới 900 điểm kể cả lề an toàn): chưa mở ghi chú thì thư viện phủ hết màn, mở ghi chú thì thư viện tự cất.
+- Duo dời các nút trên thanh sang dải dọc bên phải. Nút có hình tự vẽ phải xin vào dải đó (`onSideBar`), cần Xcode 27.1 trở lên.
+- Ô nhập mã tặng (`CodeField` trong `App/RedeemView.swift`) tự mở bàn phím tiếng Anh, vì bàn phím Telex đổi "DD" thành "Đ", "AA" thành "Â". Máy không cài bàn phím tiếng Anh thì vẫn bị.
 - Giao diện đen (mặc định), trắng hoặc theo máy: `Theme` trong `Shared/Theme.swift`. Dùng `.back`, `.fore`, `.card`, `.group` thay cho màu đen, trắng viết thẳng. Intro, màn khoá app và bàn ảnh luôn đen.
 - Intro chạy mỗi lần mở app từ đầu, khoảng 3 giây, chạm để bỏ qua. Mở từ widget, lời nhắc thì vào thẳng.
 - 7 ngôn ngữ, tiếng Việt là gốc: sửa `Tools/translations.txt` rồi chạy `python3 Tools/strings.py`.
@@ -46,10 +49,18 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Kiểm tra gần nhất
 
+- Bản có iPhone Duo (26/12/2026, trước khi tải lên 1.1 (6)): 37 bài thử lõi và 26 bài thử màn hình đều đạt trên iPhone 17, iPad mini dựng đứng, iPhone Duo lúc gập và lúc mở (máy ảo iOS 27.3; `test15TwoColumns` chỉ chạy trên màn rộng). `test6Deep` trượt một lần trên iPad khi ba máy chạy cùng lúc, chạy lại thì đạt. Chưa thử trên iPhone Duo thật.
+- Bài thử trên Duo: bàn phím cũng có nút tên "Thêm", nút quay lại nằm ở cạnh bên, màn gập thấp. Dùng `openMore()`, `goBack()` trong `UITests/TourTests.swift` thay vì tìm nút ở thanh trên.
 - Bản gộp AI và biểu đồ (26/12/2026, trước khi tải lên 1.1 (4)): 37 bài thử lõi và cả 25 bài thử màn hình đều đạt trên iPhone 17 ảo, iOS 27.3, mỗi bài một lần cài sạch. `test14ColorCharts` trượt một lần khi máy quá tải (chạm mà ghi chú không mở), chạy lại thì đạt.
 - Mới: `test14Charts`, `test14ColorCharts`, `test14NoChart`, cũng chưa có trong `build.yml`.
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
+
+## Mới trong bản 1.1 (6)
+
+- Bố cục hai cột cho iPhone Duo lúc mở và iPad; trang trống và màn xin quyền gọn lại trên màn thấp.
+- Chữ trong trang viết trên màn rộng thẳng hàng với tiêu đề, rộng tối đa 720 điểm.
+- Sửa ô nhập mã tặng với bàn phím tiếng Việt.
 
 ## Mới trong bản 1.1 (4)
 

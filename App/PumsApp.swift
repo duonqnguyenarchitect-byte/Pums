@@ -169,14 +169,15 @@ final class Router {
 
     func create(_ topic: Profile.Topic) { create(title: topic.templateTitle, body: topic.templateBody) }
 
-    func create(_ mode: CaptureMode = .write, title: String = "", body: String = "") {
+    /// Ghi chú tạo từ liên kết thì chồng lên trang đang mở; còn lại mở thẳng từ thư viện.
+    func create(_ mode: CaptureMode = .write, title: String = "", body: String = "", linked: Bool = false) {
         let chosen = Paper(rawValue: UserDefaults.standard.string(forKey: "paper") ?? "") ?? .den
         // Hết hạn Pro thì ghi chú mới về giấy đen; ghi chú cũ giữ nguyên màu.
         let note = Note(title: title, body: body, paper: chosen.isPro && !Pro.shared.isActive ? .den : chosen)
         Library.context.insert(note)
         capture = (note.id, mode)
         sheet = nil
-        path.append(note.id)
+        path = linked ? path + [note.id] : [note.id]
     }
 
     func takeCapture(for id: UUID) -> CaptureMode? {

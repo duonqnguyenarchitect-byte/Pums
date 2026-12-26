@@ -48,6 +48,19 @@ final class TourTests: XCTestCase {
         find(app.buttons, name, line: line).tap()
     }
 
+    /// iPhone Duo dời nút quay lại từ thanh trên sang cạnh bên.
+    private func goBack() {
+        let back = app.buttons.matching(identifier: "BackButton").firstMatch
+        (back.exists ? back : app.navigationBars.buttons.firstMatch).tap()
+    }
+
+    /// Bàn phím trên iPad và iPhone Duo cũng có nút tên "Thêm", nên lấy nút nằm cao nhất.
+    private func openMore(line: UInt = #line) {
+        find(app.buttons, "Thêm", line: line)
+        let all = app.buttons.matching(NSPredicate(format: "label == %@", "Thêm")).allElementsBoundByIndex
+        all.filter(\.isHittable).min { $0.frame.minY < $1.frame.minY }?.tap()
+    }
+
     /// Intro đang mờ dần thì phần tử đã có nhưng cú chạm chưa tới được.
     private func waitHittable(_ element: XCUIElement, line: UInt = #line) {
         let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == YES"), object: element)
@@ -109,14 +122,21 @@ final class TourTests: XCTestCase {
     }
 
     /// Chụm hai ngón trên chính tờ giấy, như khi dùng thật. Chụm cả màn hình thì có ngón rơi vào thanh trên cùng.
-    func test3FoldNote() {
+    func test3FoldNote() throws {
         launch()
         openSample()
         shot("07-trang-viet")
         app.textViews.firstMatch.pinch(withScale: 0.4, velocity: -1.5)
         expectLevel("Ý chính")
         shot("08-gap-y-chinh", after: 2.5)
-        app.scrollViews.firstMatch.pinch(withScale: 0.4, velocity: -1.5)
+        // Màn hai cột thì ẩn thư viện trước, để cả hai ngón đều nằm trên trang viết.
+        let hide = app.buttons["Ẩn thanh bên"]
+        if hide.exists { hide.tap(); Thread.sleep(forTimeInterval: 1) }
+        let pages = app.scrollViews.allElementsBoundByIndex.filter { $0.frame.height > 200 && $0.frame.width > 200 }
+        let page = try XCTUnwrap(pages.max { $0.frame.maxX < $1.frame.maxX })
+        // Màn ngoài của iPhone Duo thấp: chụm hết trang thì một ngón rơi trúng thanh nút, nên chụm trên một đoạn chữ.
+        let text = app.staticTexts.allElementsBoundByIndex.filter { page.frame.contains($0.frame) }.max { $0.frame.height < $1.frame.height }
+        (page.frame.height < 650 ? text ?? page : page).pinch(withScale: 0.4, velocity: -1.5)
         expectLevel("Một câu")
         shot("09-gap-mot-cau", after: 2.5)
     }
@@ -168,8 +188,7 @@ final class TourTests: XCTestCase {
         shot("30-intro", after: 0.5)
         openSample()
         shot("32-trang-viet-trang")
-        app.navigationBars.buttons.firstMatch.tap()
-        find(app.buttons, "Ghi chú mới")
+        backToLibrary()
         shot("31-thu-vien-trang")
         find(app.buttons, "Tư vấn").tap()
         find(app.staticTexts, "Bạn muốn gỡ việc nào trước?")
@@ -214,8 +233,10 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30))
     }
 
+    /// Màn hai cột thì thư viện đang nằm sẵn bên cạnh, không cần quay lại.
     private func backToLibrary() {
-        app.navigationBars.buttons.firstMatch.tap()
+        let new = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Ghi chú mới")).firstMatch
+        if !new.exists || !new.isHittable { goBack() }
         find(app.buttons, "Ghi chú mới")
     }
 
@@ -254,7 +275,8 @@ final class TourTests: XCTestCase {
         find(app.buttons, "Xuất ảnh biểu đồ").tap()
         find(app.buttons, "Chia sẻ")
         shot("42-anh-bieu-do")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Chia sẻ")).allElementsBoundByIndex.last!.tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Chia sẻ")).allElementsBoundByIndex
+            .max { $0.frame.width < $1.frame.width }!.tap() // Nút nhỏ là nút chia sẻ của trang viết phía sau.
         find(app.cells, "Sao chép")
         shot("43-chia-se-bieu-do")
     }
@@ -313,14 +335,14 @@ final class TourTests: XCTestCase {
         body.tap()
         body.typeText("Pums test one\nSecond line")
         shot("10-dang-viet")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Pums test one")).firstMatch.waitForExistence(timeout: 20))
     }
 
     func test5Draw() {
         launch()
         openSample()
-        find(app.buttons, "Thêm").tap()
+        openMore()
         find(app.buttons, "Vẽ").tap()
         find(app.buttons, "Bút máy").tap()
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.3))
@@ -420,14 +442,26 @@ final class TourTests: XCTestCase {
         launch()
         tapBar("Cài đặt")
         find(app.buttons, "Xưởng widget")
+        // Màn thấp như iPhone Duo thì mục này nằm dưới, phải cuộn mới có.
+        if !app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", "Khoá app")).firstMatch.waitForExistence(timeout: 5) { app.swipeUp() }
         find(app.switches, "Khoá app")
         shot("15-cai-dat")
+        if !app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Xưởng widget")).firstMatch.exists { app.swipeDown() }
         find(app.buttons, "Xưởng widget").tap()
         shot("16-xuong-widget", after: 3)
-        app.navigationBars["Xưởng widget"].buttons.element(boundBy: 0).tap()
+        goBack()
         app.swipeUp()
         find(app.buttons, "Pums Pro").tap()
         shot("17-pro", after: 4)
+    }
+
+    /// Bàn phím che nút thì gửi bằng phím Xong, như người dùng thật.
+    private func submitCode(_ field: XCUIElement) {
+        let button = find(app.buttons, "Dùng mã")
+        // Nút chỉ sáng khi đã đủ 16 ký tự.
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == YES"), object: button)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 15), .completed)
+        if button.isHittable { button.tap() } else { field.typeText("\n") }
     }
 
     /// Mã tặng bật Pro nên các bài chạy sau không còn thấy nút mua và các liên kết ở màn Pro.
@@ -441,12 +475,12 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 20))
         field.tap()
         field.typeText("AAAABBBBCCCCDDDD")
-        find(app.buttons, "Dùng mã").tap()
+        submitCode(field)
         find(app.staticTexts, "Mã chưa đúng")
         shot("18-ma-sai")
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24))
         field.typeText("PUMSTESTPUMSTEST")
-        find(app.buttons, "Dùng mã").tap()
+        submitCode(field)
         find(app.staticTexts, "Bạn đang dùng Pro")
         shot("19-ma-dung", after: 2)
     }
@@ -456,7 +490,7 @@ final class TourTests: XCTestCase {
         try Data(contentsOf: URL(filePath: #filePath).deletingLastPathComponent().appending(path: "anh-mau.png")).write(to: photo)
         launch(photo: photo)
         openSample()
-        find(app.buttons, "Thêm").tap()
+        openMore()
         find(app.buttons, "Chụp hoặc thêm ảnh").tap()
         find(app.buttons, "Cắt")
         shot("22-ban-anh", after: 6)
@@ -487,7 +521,7 @@ final class TourTests: XCTestCase {
             launch(file: file)
             tapBar("Ghi chú mới")
             waitTitleFocus()
-            find(app.buttons, "Thêm").tap()
+            openMore()
             find(app.buttons, "Nhập tệp").tap()
             expectLevel("Ý chính", within: 60)
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "45 ngay")).firstMatch.waitForExistence(timeout: 10), "Không thấy chữ của tệp: \(name)")
@@ -501,9 +535,30 @@ final class TourTests: XCTestCase {
             launch(samples: false, language: language)
             XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 30))
             Thread.sleep(forTimeInterval: 5) // Đợi intro xong.
-            app.navigationBars.buttons.element(boundBy: 1).tap()
+            let bar = app.navigationBars.buttons
+            (bar.count > 1 ? bar : app.toolbars.buttons).element(boundBy: 1).tap()
             shot("20-cai-dat-\(language)", after: 2)
             app.terminate()
         }
+    }
+
+    /// Màn rộng (iPhone Duo lúc mở, iPad): mở ghi chú thì thư viện vẫn nằm bên cạnh, chạm tờ khác là đổi trang.
+    func test15TwoColumns() throws {
+        launch(charts: true)
+        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Sửa bếp")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 60))
+        waitHittable(first)
+        try XCTSkipIf(app.windows.firstMatch.horizontalSizeClass != .regular, "Màn hẹp chỉ có một cột")
+        first.tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30))
+        // Dựng đứng thì ghi chú chiếm cả màn, thư viện mở lại bằng nút bên trái.
+        shot("40-hai-cot")
+        backToLibrary()
+        let second = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Cân nặng")).firstMatch
+        waitHittable(second)
+        second.tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", "68,4"), object: app.textViews.firstMatch)
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 15), .completed)
+        shot("41-doi-trang")
     }
 }

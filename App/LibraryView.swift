@@ -29,9 +29,28 @@ struct LibraryView: View {
         return Dictionary(grouping: all, by: \.self).sorted { ($0.value.count, $1.key) > ($1.value.count, $0.key) }.map(\.key)
     }
 
+    /// Màn hình thấp như iPhone SE: thu gọn trang trống để thanh tìm kiếm không che các nút.
+    @State private var isShort = false
+    @Environment(\.horizontalSizeClass) private var width
+    /// iPad dựng đứng mặc định giấu cột bên, mở app ra chỉ thấy trang trống; nên luôn bắt đầu với thư viện.
+    @State private var columns = NavigationSplitViewVisibility.all
+    /// iPad và iPhone Duo dựng đứng không đủ chỗ cho hai cột: thư viện đè lên trang viết, nên mở ghi chú thì cất nó đi.
+    @State private var isTight = false
+
+    /// Màn hình rộng (iPhone Duo lúc mở, iPad) thì thư viện và trang viết nằm cạnh nhau; màn hẹp thì hệ thống tự xếp chồng.
+    /// Cùng một khung cho cả hai, nên gập hay mở máy giữa chừng không mất trang đang viết.
+    private var column: Binding<NavigationSplitViewColumn> {
+        Binding { router.path.isEmpty ? .sidebar : .detail } set: { if $0 == .sidebar { router.path = [] } }
+    }
+
+    /// Các ghi chú mở tiếp qua liên kết, chồng lên ghi chú chọn từ thư viện.
+    private var linked: Binding<[UUID]> {
+        Binding { Array(router.path.dropFirst()) } set: { router.path = Array(router.path.prefix(1)) + $0 }
+    }
+
     var body: some View {
         @Bindable var router = router
-        NavigationStack(path: $router.path) {
+        NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: column) {
             ScrollView {
                 VStack(spacing: 14) {
                     if !tags.isEmpty { tagRow }
@@ -45,7 +64,9 @@ struct LibraryView: View {
                     }
                 }
                 .padding(.bottom, 40)
+                .frame(maxWidth: .infinity)
             }
+            .onGeometryChange(for: Bool.self) { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom < 700 } action: { isShort = $0 }
             .background(.back)
             .modifier(PinchToFold { scale in
                 if scale < 0.82 { set(level.folded) }
@@ -55,13 +76,20 @@ struct LibraryView: View {
             .navigationTitle(AppInfo.name)
             .searchable(text: $search, prompt: "Tìm ghi chú")
             .toolbar { toolbar }
-            .navigationDestination(for: UUID.self) { id in
-                if let note = notes.first(where: { $0.id == id }) {
-                    // Không dùng chuyển cảnh .zoom: nó giành cử chỉ chụm hai ngón để đóng trang, đè lên thao tác gấp giấy.
-                    EditorView(note: note)
+            // Màn dựng đứng chưa mở ghi chú nào thì thư viện chiếm hết chỗ.
+            .navigationSplitViewColumnWidth(min: 320, ideal: isTight && router.path.isEmpty ? 900 : 380)
+        } detail: {
+            NavigationStack(path: linked) {
+                Group {
+                    if let id = router.path.first { editor(id) } else { nothingOpen }
                 }
+                .navigationDestination(for: UUID.self) { editor($0) }
             }
         }
+        .navigationSplitViewStyle(.balanced)
+        // Cộng lề an toàn, vì iPhone Duo lúc mở dành một dải bên phải cho thanh nút.
+        .onGeometryChange(for: Bool.self) { $0.size.width + $0.safeAreaInsets.leading + $0.safeAreaInsets.trailing < 900 } action: { isTight = $0; arrange() }
+        .onChange(of: router.path.first) { withAnimation(.smooth) { arrange() } }
         .sheet(item: $router.sheet) { sheet in
             Group {
                 switch sheet {
@@ -79,15 +107,45 @@ struct LibraryView: View {
         #endif
     }
 
+    private func arrange() { columns = isTight && !router.path.isEmpty ? .detailOnly : .all }
+
+    @ViewBuilder private func editor(_ id: UUID) -> some View {
+        if let note = notes.first(where: { $0.id == id }) {
+            // Không dùng chuyển cảnh .zoom: nó giành cử chỉ chụm hai ngón để đóng trang, đè lên thao tác gấp giấy.
+            EditorView(note: note).id(id)
+        }
+    }
+
+    /// Nửa bên phải khi chưa mở ghi chú nào. Màn hẹp không bao giờ hiện trang này.
+    private var nothingOpen: some View {
+        VStack(spacing: 18) {
+            FoldGlyph(closed: 0)
+                .stroke(.fore.opacity(0.35), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                .frame(width: 72, height: 56)
+            if !notes.isEmpty, !isTight || columns == .detailOnly { Text("Chọn một ghi chú để đọc").foregroundStyle(.secondary) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.back)
+    }
+
     // MARK: Các tờ giấy
 
     private var sheets: some View {
         VStack(spacing: 16) {
             Masonry(minimum: level == .open ? 160 : 320, spacing: level == .gist ? 6 : 10) {
                 ForEach(Array(shown.prefix(limit).enumerated()), id: \.element.id) { index, note in
-                    Button { router.path.append(note.id) } label: { NoteCard(note: note, level: level) }
+                    Button {
+                        // Chạm lại ghi chú đang mở thì chỉ cất thư viện đi, nếu nó đang đè lên trang viết.
+                        if router.path == [note.id] { withAnimation(.smooth) { arrange() } } else { router.path = [note.id] }
+                    } label: { NoteCard(note: note, level: level) }
                         .buttonStyle(SheetPress())
                         .contextMenu { NoteActions(note: note) }
+                        .overlay {
+                            if width == .regular, router.path.first == note.id {
+                                SheetShape(ear: note.pinned ? 26 : 0).stroke(.fore.opacity(0.7), lineWidth: 2)
+                            }
+                        }
+                        .accessibilityAddTraits(width == .regular && router.path.first == note.id ? .isSelected : [])
                         // Chụm tay tới đâu, giấy ép xuống tới đó.
                         .modifier(Squash())
                         .arrive(index)
@@ -127,23 +185,23 @@ struct LibraryView: View {
     }
 
     private var empty: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: isShort ? 10 : 14) {
             FoldGlyph(closed: 0)
                 .stroke(.fore, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
-                .frame(width: 72, height: 56)
-                .padding(.bottom, 14)
+                .frame(width: isShort ? 54 : 72, height: isShort ? 42 : 56)
+                .padding(.bottom, isShort ? 4 : 14)
             Text("Chưa có ghi chú nào").font(.title2.bold())
             Text("Viết điều đầu tiên bạn đang nghĩ. Khi bài dài ra, chụm hai ngón để gấp lại.")
-                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+                .foregroundStyle(.fore.opacity(0.6)).multilineTextAlignment(.center)
             Button("Viết ghi chú") { router.create() }
-                .buttonStyle(.glassProminent).foregroundStyle(.back).controlSize(.large).padding(.top, 8)
+                .buttonStyle(.glassProminent).foregroundStyle(.back).controlSize(.large).padding(.top, isShort ? 0 : 8)
             ForEach(profile.topics.prefix(3)) { topic in
                 Button(topic.templateTitle) { router.create(topic) }.buttonStyle(.glass).controlSize(.large)
             }
             Button("Xem vài ghi chú mẫu") { withAnimation(.smooth) { Library.addSamples() } }
-                .buttonStyle(.plain).foregroundStyle(.secondary).frame(minHeight: 44)
+                .buttonStyle(.plain).foregroundStyle(.fore.opacity(0.6)).frame(minHeight: 44)
         }
-        .padding(.horizontal, 40).padding(.top, 110)
+        .padding(.horizontal, 40).padding(.top, isShort ? (profile.topics.isEmpty ? 40 : 0) : 110)
     }
 
     // MARK: Thanh công cụ
@@ -158,6 +216,7 @@ struct LibraryView: View {
             .accessibilityLabel("Gấp tất cả, đang ở mức \(level.name)")
             Button("Cài đặt", systemImage: "ellipsis") { router.sheet = .settings }
         }
+        .onSideBar()
         ToolbarItem(placement: .bottomBar) {
             // Chạm để mở như thường, nhấn giữ để vào thẳng một phần.
             Menu {
@@ -192,6 +251,17 @@ struct LibraryView: View {
                 router.create(CaptureMode(rawValue: profile.capture) ?? .write)
             }
         }
+    }
+}
+
+private extension ToolbarContent {
+    /// Trên iPhone Duo, thanh nút nằm dọc bên cạnh. Nút có hình tự vẽ phải xin vào cột đó, nếu không sẽ đứng lẻ ở trên.
+    @ToolbarContentBuilder func onSideBar() -> some ToolbarContent {
+        #if compiler(>=6.4.4)
+        if #available(iOS 27.1, *) { axisBehavior(.verticalPreferred) } else { self }
+        #else
+        self
+        #endif
     }
 }
 
@@ -287,7 +357,7 @@ struct NoteActions: View {
         .disabled(!note.locked && !Lock.isAvailable)
         Divider()
         Button("Xoá", systemImage: "trash", role: .destructive) {
-            if router.path.last == note.id { router.path.removeLast() }
+            router.path.removeAll { $0 == note.id }
             withAnimation(.smooth) { note.trashedAt = .now }
             Reminder.cancel(note)
             Library.sync()

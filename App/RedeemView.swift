@@ -20,9 +20,16 @@ private struct RedeemView: View {
     @State private var problem: String?
     @State private var misses = 0
     @State private var isDone = false
-    @FocusState private var isFocused: Bool
 
     var body: some View {
+        // Cuộn được, vì trên iPhone Duo lúc mở bàn phím che mất nút.
+        ScrollView { content }
+            .scrollBounceBehavior(.basedOnSize)
+            .sensoryFeedback(.success, trigger: isDone)
+            .sensoryFeedback(.error, trigger: misses)
+    }
+
+    private var content: some View {
         VStack(spacing: 20) {
             HStack {
                 Spacer()
@@ -39,15 +46,8 @@ private struct RedeemView: View {
                 if let text = pro.giftText { Text(text).font(.title3).foregroundStyle(.secondary) }
                 Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
             } else {
-                TextField("Nhập mã", text: $code, prompt: Text(verbatim: "XXXX-XXXX-XXXX-XXXX"))
-                    .font(.system(.title3, design: .monospaced, weight: .medium))
-                    .multilineTextAlignment(.center)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
-                    .keyboardType(.asciiCapable)
-                    .focused($isFocused)
-                    .submitLabel(.done)
-                    .onSubmit(redeem)
+                CodeField(text: $code, onSubmit: redeem)
+                    .accessibilityLabel("Nhập mã")
                     .padding(.vertical, 18).padding(.horizontal, 12)
                     .background(Paper.den.color, in: .rect(cornerRadius: 18))
                     .phaseAnimator(reduceMotion ? [0.0] : [0, -8, 7, -4, 0], trigger: misses) { view, x in view.offset(x: x) } animation: { _ in .snappy(duration: 0.09) }
@@ -61,12 +61,8 @@ private struct RedeemView: View {
                     .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
                     .disabled(GiftCode.clean(code).count < GiftCode.length)
             }
-            Spacer(minLength: 0)
         }
         .padding(24)
-        .sensoryFeedback(.success, trigger: isDone)
-        .sensoryFeedback(.error, trigger: misses)
-        .onAppear { isFocused = true }
     }
 
     private func redeem() {
@@ -74,7 +70,6 @@ private struct RedeemView: View {
         Task {
             switch await pro.redeem(code) {
             case .added:
-                isFocused = false
                 withAnimation(Motion.page) { isDone = true }
             case .wrong: miss(String(localized: "Mã chưa đúng. Kiểm tra lại từng ký tự nhé."))
             case .used: miss(String(localized: "Mã này đã dùng trên máy này."))
@@ -86,5 +81,62 @@ private struct RedeemView: View {
     private func miss(_ text: String) {
         problem = text
         misses += 1
+    }
+}
+
+/// Ô nhập mã mở bằng bàn phím tiếng Anh. Bàn phím tiếng Việt kiểu Telex đổi "DD" thành "Đ", "AA" thành "Â", nên gõ đúng mã vẫn ra sai.
+private struct CodeField: UIViewRepresentable {
+    @Binding var text: String
+    var onSubmit: () -> Void
+
+    final class Field: UITextField {
+        override var textInputMode: UITextInputMode? {
+            UITextInputMode.activeInputModes.first { $0.primaryLanguage?.hasPrefix("en") == true } ?? super.textInputMode
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window != nil { becomeFirstResponder() }
+        }
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: CodeField
+        init(_ parent: CodeField) { self.parent = parent }
+
+        @objc func changed(_ field: UITextField) { parent.text = field.text ?? "" }
+
+        func textFieldShouldReturn(_ field: UITextField) -> Bool {
+            parent.onSubmit()
+            return false
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> Field {
+        let field = Field()
+        let size = UIFont.preferredFont(forTextStyle: .title3, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)).pointSize
+        field.font = UIFontMetrics(forTextStyle: .title3).scaledFont(for: .monospacedSystemFont(ofSize: size, weight: .medium))
+        field.adjustsFontForContentSizeCategory = true
+        field.adjustsFontSizeToFitWidth = true
+        field.minimumFontSize = 12
+        field.textAlignment = .center
+        field.placeholder = "XXXX-XXXX-XXXX-XXXX"
+        field.autocapitalizationType = .allCharacters
+        field.autocorrectionType = .no
+        field.spellCheckingType = .no
+        field.keyboardType = .asciiCapable
+        field.returnKeyType = .done
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed), for: .editingChanged)
+        field.setContentHuggingPriority(.required, for: .vertical)
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return field
+    }
+
+    func updateUIView(_ field: Field, context: Context) {
+        context.coordinator.parent = self
+        if field.text != text { field.text = text }
     }
 }
