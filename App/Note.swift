@@ -60,6 +60,9 @@ enum AppInfo {
     static let usesCloud = Bundle.main.object(forInfoDictionaryKey: "PumsCloud") as? String == "YES"
     static let usesGiftCodes = Bundle.main.object(forInfoDictionaryKey: "PumsGiftCodes") as? String == "YES"
     static let cloudContainer = Bundle.main.object(forInfoDictionaryKey: "PumsCloudContainer") as? String ?? ""
+    /// Apple bắt buộc có hai liên kết này ở nơi bán gói đăng ký. Điều khoản là bản chuẩn của Apple.
+    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let privacy = URL(string: "https://github.com/duonqnguyenarchitect-byte/Pums/blob/main/PRIVACY.md")!
 }
 
 @MainActor
@@ -110,8 +113,9 @@ enum Library {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    /// Mọi ghi chú không khoá, mới nhất trước.
-    static func markdown() -> String {
+    /// Mọi ghi chú không khoá, mới nhất trước. Đọc bằng kết nối riêng để không đụng tới luồng chính.
+    nonisolated static func markdown(in container: ModelContainer) -> String {
+        let context = ModelContext(container)
         let notes = (try? context.fetch(FetchDescriptor<Note>(
             predicate: #Predicate { $0.trashedAt == nil && !$0.locked },
             sortBy: [SortDescriptor(\.updated, order: .reverse)]))) ?? []

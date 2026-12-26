@@ -40,6 +40,15 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
 
+## Đã sửa sau bản 1.1 (1), chưa có trong bản TestFlight nào
+
+- Đổi Giao diện khi Cài đặt đang mở làm tấm đó nửa đen nửa trắng (người dùng báo từ iPhone thật). Giờ đặt đen, trắng ở cả cửa sổ (`WindowStyle` trong `App/PumsApp.swift`). Bài thử `test12SwitchTheme`.
+- "Xuất ghi chú" làm app đứng: bảng chia sẻ giữ luồng chính để chờ tệp, còn việc tạo tệp lại chờ luồng chính. Giờ đọc ghi chú ở luồng khác (`Library.markdown(in:)`). Bài thử `test13Export`.
+- Bấm Nói khi máy không có micrô dùng được làm app văng. Giờ hiện câu báo lỗi.
+- Liên kết Điều khoản (bản chuẩn của Apple) và Quyền riêng tư (`PRIVACY.md`) ở màn Pro và Cài đặt; màn Pro cuộn được trên máy nhỏ.
+- Bài thử chạy được trên iOS 27. Chạy theo từng nhóm như `build.yml` và xoá app giữa các nhóm, vì dữ liệu của bài trước ảnh hưởng bài sau.
+- `test12SwitchTheme` và `test13Export` chưa chạy trên GitHub: cần thêm vào nhóm `giao-dien-trang` và `cai-dat` trong `build.yml`. Lượt đăng nhập GitHub trên Mac mini không có quyền `workflow` nên không đẩy được tệp đó.
+
 ## Việc đang dở
 
 1. Người dùng tự làm trên App Store Connect: tạo nhóm External Testing, chọn bản 1.1 (1), gửi Beta App Review, rồi bật Public Link để mời bạn bè. Máy bạn bè cần iOS 26.
@@ -64,4 +73,4 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 - Bật iCloud: đưa lược đồ CloudKit lên Production.
 - Tạo hai gói trên App Store Connect theo giá đã chốt 25/12/2026: `pums.pro.yearly` 4,99 USD (Việt Nam 99.000đ), `pums.pro.lifetime` 9,99 USD (Việt Nam 199.000đ). Giá Việt Nam đặt riêng, thấp hơn mức quy đổi.
-- Liên kết điều khoản và quyền riêng tư, nhờ người bản ngữ đọc bản dịch, tra nhãn hiệu.
+- Nhờ người bản ngữ đọc bản dịch, tra nhãn hiệu.

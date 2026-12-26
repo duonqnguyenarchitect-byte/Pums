@@ -35,9 +35,29 @@ final class TourTests: XCTestCase {
         return element
     }
 
+    /// Bấm nút ở thanh trên hoặc thanh dưới của thư viện. Từ iOS 27, các nút này lộ ra ngay khi intro còn chạy,
+    /// bấm lúc đó chỉ là bỏ qua intro. Các tờ ghi chú thì chỉ lộ ra khi intro đã xong.
+    private func tapBar(_ name: String, line: UInt = #line) {
+        waitHittable(find(app.buttons, "Căn hộ chị Linh", line: line), line: line)
+        find(app.buttons, name, line: line).tap()
+    }
+
+    /// Intro đang mờ dần thì phần tử đã có nhưng cú chạm chưa tới được.
+    private func waitHittable(_ element: XCUIElement, line: UInt = #line) {
+        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == YES"), object: element)
+        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: 30), .completed, "Chưa bấm được: \(element)", line: line)
+    }
+
+    /// Trang mới tự đặt con trỏ vào tiêu đề sau một nhịp. Đợi xong mới bấm tiếp, để bàn phím không đóng mất bảng chọn.
+    private func waitTitleFocus() {
+        let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: app.textFields.firstMatch)
+        XCTAssertEqual(XCTWaiter().wait(for: [focused], timeout: 20), .completed)
+    }
+
     private func openSample() {
         let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Căn hộ chị Linh")).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 60))
+        waitHittable(card)
         card.tap()
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30))
     }
@@ -137,19 +157,77 @@ final class TourTests: XCTestCase {
 
     func test12LightSettings() {
         launch(theme: "light")
-        find(app.buttons, "Cài đặt").tap()
+        tapBar("Cài đặt")
         find(app.buttons, "Xưởng widget")
         shot("34-cai-dat-trang")
         app.swipeUp()
         find(app.buttons, "Pums Pro").tap()
+        find(app.buttons, "Khôi phục giao dịch")
+        find(app.descendants(matching: .any), "Điều khoản")
+        find(app.descendants(matching: .any), "Quyền riêng tư")
         shot("35-pro-trang", after: 3)
+    }
+
+    /// Đổi giao diện ngay trong Cài đặt: tấm đang mở phải đổi hết theo, không lẫn nửa đen nửa trắng.
+    func test12SwitchTheme() {
+        launch(theme: "dark")
+        tapBar("Cài đặt")
+        let row = find(app.buttons, "Giao diện")
+        XCTAssertLessThan(light(row).mean, 0.4)
+        choose("Trắng", in: row)
+        shot("36-doi-sang-trang")
+        XCTAssertGreaterThan(light(row).mean, 0.75, "Nhóm vẫn nền đen")
+        XCTAssertLessThan(light(row, from: 0.6).darkest, 0.4, "Giá trị bên phải vẫn chữ trắng")
+        XCTAssertLessThan(light(app.navigationBars["Cài đặt"].staticTexts.firstMatch).darkest, 0.4, "Tiêu đề vẫn chữ trắng")
+        choose("Đen", in: row)
+        shot("37-doi-ve-den")
+        XCTAssertLessThan(light(row).mean, 0.4, "Nhóm vẫn nền trắng")
+    }
+
+    /// Bảng chia sẻ phải hiện ra, xuất được tệp thật và app vẫn phản hồi sau đó.
+    func test13Export() {
+        launch()
+        tapBar("Cài đặt")
+        find(app.buttons, "Xưởng widget")
+        app.swipeUp()
+        find(app.buttons, "Xuất ghi chú").tap()
+        let copy = find(app.cells, "Sao chép")
+        shot("38-xuat-ghi-chu")
+        copy.tap()
+        waitHittable(find(app.buttons, "Xuất ghi chú"))
+        find(app.buttons, "Xuất ghi chú").tap()
+        find(app.cells, "Lưu vào Tệp").tap()
+        shot("39-luu-vao-tep", after: 5)
+        find(app.buttons, "Lưu")
+    }
+
+    private func choose(_ theme: String, in row: XCUIElement) {
+        row.tap()
+        find(app.buttons, theme).tap()
+        Thread.sleep(forTimeInterval: 1.5)
+    }
+
+    /// Độ sáng trung bình và điểm tối nhất của một phần tử trên màn hình, từ 0 đến 1. `from` bỏ qua phần bên trái.
+    private func light(_ element: XCUIElement, from left: Double = 0) -> (mean: Double, darkest: Double) {
+        guard let full = element.screenshot().image.cgImage,
+              let image = full.cropping(to: CGRect(x: Double(full.width) * left, y: 0, width: Double(full.width) * (1 - left), height: Double(full.height))) else { XCTFail("Không chụp được"); return (0, 0) }
+        let width = image.width, height = image.height
+        var pixels = [UInt8](repeating: 0, count: width * height)
+        pixels.withUnsafeMutableBytes { bytes in
+            let context = CGContext(data: bytes.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                                    space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            context?.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        }
+        let sum = pixels.reduce(0) { $0 + Int($1) }
+        return (Double(sum) / Double(max(pixels.count, 1)) / 255, Double(pixels.min() ?? 0) / 255)
     }
 
     func test4WriteNote() {
         launch()
-        find(app.buttons, "Ghi chú mới").tap()
+        tapBar("Ghi chú mới")
         let body = app.textViews.firstMatch
         XCTAssertTrue(body.waitForExistence(timeout: 30))
+        waitTitleFocus()
         body.tap()
         body.typeText("Pums test one\nSecond line")
         shot("10-dang-viet")
@@ -172,7 +250,7 @@ final class TourTests: XCTestCase {
 
     func test6Plan() {
         launch()
-        find(app.buttons, "Tư vấn").tap()
+        tapBar("Tư vấn")
         find(app.buttons, "Lập kế hoạch tuần này")
         shot("13-hoi")
         find(app.buttons, "Lập kế hoạch tuần này").tap()
@@ -183,7 +261,7 @@ final class TourTests: XCTestCase {
     /// Pums hỏi trước, trả lời xong hỏi tiếp, rồi chốt thành ghi chú. Lời của AI ở đây là câu mẫu.
     func test6Adviser() {
         launch(adviser: true)
-        find(app.buttons, "Tư vấn").tap()
+        tapBar("Tư vấn")
         find(app.staticTexts, "Bạn muốn gỡ việc nào trước?")
         shot("14b-tu-van-mo-loi")
         app.buttons.matching(identifier: "goi-y").firstMatch.tap()
@@ -198,21 +276,22 @@ final class TourTests: XCTestCase {
 
     func test7Settings() {
         launch()
-        find(app.buttons, "Cài đặt").tap()
+        tapBar("Cài đặt")
         find(app.buttons, "Xưởng widget")
         find(app.switches, "Khoá app")
         shot("15-cai-dat")
-        app.swipeUp()
         find(app.buttons, "Xưởng widget").tap()
         shot("16-xuong-widget", after: 3)
         app.navigationBars["Xưởng widget"].buttons.element(boundBy: 0).tap()
+        app.swipeUp()
         find(app.buttons, "Pums Pro").tap()
         shot("17-pro", after: 4)
     }
 
+    /// Mã tặng bật Pro nên các bài chạy sau không còn thấy nút mua và các liên kết ở màn Pro.
     func test7Redeem() {
         launch()
-        find(app.buttons, "Cài đặt").tap()
+        tapBar("Cài đặt")
         find(app.buttons, "Xưởng widget")
         app.swipeUp()
         find(app.buttons, "Nhập mã").tap()
@@ -264,7 +343,8 @@ final class TourTests: XCTestCase {
             let file = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".pdf")
             try data.write(to: file)
             launch(file: file)
-            find(app.buttons, "Ghi chú mới").tap()
+            tapBar("Ghi chú mới")
+            waitTitleFocus()
             find(app.buttons, "Thêm").tap()
             find(app.buttons, "Nhập tệp").tap()
             expectLevel("Ý chính", within: 60)
@@ -278,6 +358,7 @@ final class TourTests: XCTestCase {
         for language in ["en", "ko", "ja", "zh-Hans", "es", "th"] {
             launch(samples: false, language: language)
             XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 30))
+            Thread.sleep(forTimeInterval: 5) // Đợi intro xong.
             app.navigationBars.buttons.element(boundBy: 1).tap()
             shot("20-cai-dat-\(language)", after: 2)
             app.terminate()

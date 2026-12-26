@@ -61,7 +61,7 @@ struct SettingsView: View {
                     Toggle(isOn: Binding(get: { isLocked }, set: lock)) { Label("Khoá app", systemImage: "faceid") }.tint(.green)
                         .disabled(!Lock.isAvailable)
                     Toggle(isOn: $shakeLocks) { Label("Lắc để khoá ghi chú", systemImage: "iphone.radiowaves.left.and.right") }.tint(.green)
-                    ShareLink(item: NotesExport(), preview: SharePreview("Pums.md")) { Label("Xuất ghi chú", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: NotesExport(container: Library.container), preview: SharePreview("Pums.md")) { Label("Xuất ghi chú", systemImage: "square.and.arrow.up") }
                 } footer: {
                     Text("Widget vẫn hiện ghi chú khi app khoá. Ghi chú khoá riêng không nằm trong widget và tệp xuất.")
                 }
@@ -81,6 +81,8 @@ struct SettingsView: View {
                     Button("Ngôn ngữ và quyền truy cập", systemImage: "gear") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
+                    Link(destination: AppInfo.privacy) { Label("Quyền riêng tư", systemImage: "hand.raised") }
+                    Link(destination: AppInfo.terms) { Label("Điều khoản", systemImage: "doc.text") }
                 } footer: {
                     Text(Intelligence.problem ?? String(localized: "AI chạy ngay trên máy bằng Apple Intelligence. Ghi chú không gửi đi đâu."))
                 }
@@ -108,6 +110,9 @@ struct SettingsView: View {
             .manageSubscriptionsSheet(isPresented: $showsSubscription)
             .task { await account.refresh() }
         }
+        // Màu nhấn của màn gốc không tới được tấm đang mở, nên đặt lại ở đây để đổi giao diện là đổi theo ngay.
+        // Dùng .primary vì giá trị của Picker chỉ tự đổi màu khi màu đó đổi theo hệ thống.
+        .tint(.primary)
     }
 
     private var reminderTime: Binding<Date> {
@@ -131,10 +136,13 @@ struct SettingsView: View {
 }
 
 /// Mọi ghi chú trong một tệp Markdown, để người dùng luôn mang dữ liệu đi được.
+/// Bảng chia sẻ giữ luồng chính trong lúc chờ tệp, nên ở đây không được gọi lại luồng chính: hai bên chờ nhau thì app đứng hẳn.
 struct NotesExport: Transferable {
+    let container: ModelContainer
+
     static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(exportedContentType: UTType(filenameExtension: "md") ?? .plainText) { _ in
-            let text = await Library.markdown()
+        FileRepresentation(exportedContentType: UTType(filenameExtension: "md") ?? .plainText) { export in
+            let text = Library.markdown(in: export.container)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("Pums.md")
             try text.write(to: url, atomically: true, encoding: .utf8)
             return SentTransferredFile(url)

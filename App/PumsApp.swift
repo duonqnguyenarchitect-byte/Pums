@@ -75,7 +75,7 @@ private struct RootView: View {
             .zIndex(1)
         }
         .tint(.fore)
-        .preferredColorScheme(Theme.shared.choice.scheme)
+        .background(WindowStyle(choice: Theme.shared.choice))
         // Mở từ widget, lời nhắc hay phím tắt thì vào thẳng việc cần làm.
         .onChange(of: router.path.isEmpty && router.sheet == nil) { _, isIdle in if !isIdle { showsIntro = false } }
         .onChange(of: scheme, initial: true) { followSystem() }
@@ -89,6 +89,30 @@ private struct RootView: View {
 
     private func followSystem() {
         if Theme.shared.choice == .system { Theme.shared.system = scheme }
+    }
+}
+
+/// Đặt đen hay trắng cho cả cửa sổ. `preferredColorScheme` ở màn gốc không đổi được những tấm đang mở,
+/// nên đổi giao diện trong Cài đặt từng làm tấm đó nửa đen nửa trắng.
+private struct WindowStyle: UIViewRepresentable {
+    var choice: Theme.Choice
+
+    func makeUIView(context: Context) -> Probe { Probe() }
+    func updateUIView(_ view: Probe, context: Context) {
+        view.style = switch choice {
+        case .dark: .dark
+        case .light: .light
+        case .system: .unspecified
+        }
+    }
+
+    final class Probe: UIView {
+        var style = UIUserInterfaceStyle.unspecified { didSet { apply() } }
+        override func didMoveToWindow() { super.didMoveToWindow(); apply() }
+        private func apply() {
+            guard let window, window.overrideUserInterfaceStyle != style else { return }
+            window.overrideUserInterfaceStyle = style
+        }
     }
 }
 

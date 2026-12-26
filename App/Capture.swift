@@ -60,6 +60,9 @@ final class Dictation {
             request.addsPunctuation = true
             request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
             let engine = AVAudioEngine()
+            // Không có micrô, hoặc cuộc gọi đang giữ micrô: định dạng rỗng làm installTap văng app.
+            let format = engine.inputNode.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else { throw CocoaError(.featureUnsupported) }
             Self.tap(engine.inputNode, into: request) { [weak self] value in
                 Task { @MainActor in withAnimation(.linear(duration: 0.1)) { self?.level = value } }
             }

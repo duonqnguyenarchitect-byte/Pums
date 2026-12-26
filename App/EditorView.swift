@@ -398,7 +398,7 @@ struct EditorView: View {
         SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
         original = note.fingerprint
         switch router.takeCapture(for: note.id) {
-        case .write: Task { try? await Task.sleep(for: .milliseconds(450)); titleFocused = true }
+        case .write: Task { try? await Task.sleep(for: .milliseconds(450)); if !controller.isEditing { titleFocused = true } }
         case .speak: sheet = .speak
         case .scan: sheet = .scan
         case .draw: sheet = .draw

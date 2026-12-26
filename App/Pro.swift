@@ -111,28 +111,38 @@ struct ProView: View {
                 Spacer()
                 Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
             }
-            Spacer(minLength: 0)
-            // Bốn tờ giấy màu xoè ra như quạt.
-            ZStack {
-                ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
-                    SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: 16)
-                        .frame(width: 128, height: 172)
-                        .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
-                        .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
-                }
-            }
-            .padding(.bottom, 12)
-            .accessibilityHidden(true)
-            .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
+            // Màn nhỏ hoặc xoay ngang thì cuộn, nút Đóng luôn ở trên.
+            GeometryReader { area in
+                ScrollView {
+                    VStack(spacing: 22) {
+                        Spacer(minLength: 0)
+                        // Bốn tờ giấy màu xoè ra như quạt.
+                        ZStack {
+                            ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
+                                SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: 16)
+                                    .frame(width: 128, height: 172)
+                                    .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
+                                    .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
+                            }
+                        }
+                        .padding(.bottom, 12)
+                        .accessibilityHidden(true)
+                        .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
 
-            Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
-            Text("Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.")
-                .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            Spacer(minLength: 0)
-            if pro.isActive {
-                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
-            } else {
-                offers
+                        Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
+                        Text("Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.")
+                            .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        Spacer(minLength: 0)
+                        if pro.isActive {
+                            Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
+                        } else {
+                            offers
+                        }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: area.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollClipDisabled()
             }
         }
         .padding(24)
@@ -177,9 +187,15 @@ struct ProView: View {
             }
         }
         if let problem = pro.problem { Text(problem).font(.footnote).foregroundStyle(.secondary) }
-        HStack(spacing: 28) {
-            Button("Nhập mã") { showsCode = true }.frame(minHeight: 44)
-            Button("Khôi phục giao dịch") { Task { await pro.restore() } }.frame(minHeight: 44)
+        VStack(spacing: 0) {
+            HStack(spacing: 28) {
+                Button("Nhập mã") { showsCode = true }.frame(minHeight: 44)
+                Button("Khôi phục giao dịch") { Task { await pro.restore() } }.frame(minHeight: 44)
+            }
+            HStack(spacing: 28) {
+                Link("Điều khoản", destination: AppInfo.terms).frame(minHeight: 44)
+                Link("Quyền riêng tư", destination: AppInfo.privacy).frame(minHeight: 44)
+            }
         }
         .buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary)
     }

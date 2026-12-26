@@ -343,3 +343,5 @@ Cần làm|To do|할 일|やること|待办|Por hacer|สิ่งที่ต�
 Giao diện|Appearance|화면 모드|外観|外观|Apariencia|ธีม
 Theo máy|System|시스템 설정|システムに合わせる|跟随系统|Sistema|ตามระบบ
 Theo giao diện|Match appearance|화면 모드에 맞춤|外観に合わせる|跟随外观|Según la apariencia|ตามธีม
+Điều khoản|Terms|이용 약관|利用規約|条款|Términos|ข้อกำหนด
+Quyền riêng tư|Privacy|개인정보 처리방침|プライバシー|隐私|Privacidad|ความเป็นส่วนตัว
