@@ -7,43 +7,43 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums nghe giọng bạn để chép lời thành ghi chú."
+            "value": "Pums nghe giọng bạn để chép lời thành ghi chú và câu hỏi."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums listens to your voice to turn it into notes."
+            "value": "Pums listens to your voice to turn it into notes and questions."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums가 음성을 듣고 메모로 옮깁니다."
+            "value": "Pums가 음성을 듣고 메모와 질문으로 옮깁니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "音声をメモに変換するためにマイクを使用します。"
+            "value": "音声をメモや質問に変換するためにマイクを使用します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums 会聆听你的声音并转成笔记。"
+            "value": "Pums 会聆听你的声音并转成笔记和问题。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums escucha tu voz para convertirla en notas."
+            "value": "Pums escucha tu voz para convertirla en notas y preguntas."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pums ฟังเสียงของคุณเพื่อแปลงเป็นโน้ต"
+            "value": "Pums ฟังเสียงของคุณเพื่อแปลงเป็นโน้ตและคำถาม"
           }
         }
       }

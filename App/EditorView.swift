@@ -28,6 +28,8 @@ struct EditorView: View {
     /// Vừa khoá xong thì chờ người dùng bấm, không hỏi Face ID ngay rồi tự mở lại.
     @State private var justLocked = false
     @State private var needsPasscode = false
+    /// Đã biết tóm tắt nằm ở đâu, qua gợi ý hoặc tự gấp.
+    @AppStorage("knowsSummary") private var knowsSummary = false
 
     enum Panel: Identifiable {
         case speak, scan, draw, file, link, reminder, advise, rewrite(Rewrite), photo(Int)
@@ -248,7 +250,7 @@ struct EditorView: View {
     private func finish(_ target: FoldLevel) {
         let end = target == .open ? 0.0 : 1.0
         let motion: Animation = reduceMotion ? .linear(duration: 0.15) : .spring(duration: 0.6, bounce: 0.14)
-        if target != .open { level = target }
+        if target != .open { level = target; knowsSummary = true }
         withAnimation(motion, completionCriteria: .logicallyComplete) {
             progress = end
         } completion: {
@@ -259,7 +261,35 @@ struct EditorView: View {
 
     // MARK: Thanh dưới
 
+    /// Gợi ý một lần, khi bài đủ dài để đáng tóm tắt.
+    private var suggestsSummary: Bool {
+        !knowsSummary && level == .open && isSettled && !controller.isEditing && !titleFocused && note.body.count > 200
+    }
+
+    private var summaryHint: some View {
+        HStack(spacing: 0) {
+            Button { go(to: .points) } label: {
+                Label(Intelligence.problem == nil ? "AI tóm tắt được bài này" : "Thu bài này còn ý chính", systemImage: "sparkles")
+                    .font(.subheadline.weight(.medium)).padding(.leading, 16).frame(minHeight: 44).contentShape(.rect)
+            }
+            .accessibilityIdentifier("goi-y-tom-tat")
+            Button("Đóng", systemImage: "xmark") { withAnimation(.smooth) { knowsSummary = true } }
+                .labelStyle(.iconOnly).font(.footnote.weight(.semibold)).frame(width: 44, height: 44).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(ink)
+        .glassEffect(.regular.interactive(), in: .capsule)
+    }
+
     @ViewBuilder private var bar: some View {
+        VStack(spacing: 10) {
+            if suggestsSummary { summaryHint.transition(.move(edge: .bottom).combined(with: .opacity)) }
+            tools
+        }
+        .animation(.smooth, value: suggestsSummary)
+    }
+
+    @ViewBuilder private var tools: some View {
         GlassEffectContainer(spacing: 10) {
             if controller.isEditing {
                 HStack(spacing: 0) {
@@ -297,8 +327,12 @@ struct EditorView: View {
                     .glassEffectID("bar", in: space)
 
                     Menu {
+                        Section("Tóm tắt") {
+                            Button("Ý chính", systemImage: "list.bullet") { go(to: .points) }
+                            Button("Một câu", systemImage: "text.line.first.and.arrowtriangle.forward") { go(to: .gist) }
+                        }
                         // Tư vấn chỉ đọc ghi chú không khoá.
-                        if !note.locked { Button("Tư vấn về ghi chú này", systemImage: "text.bubble") { sheet = .advise } }
+                        if !note.locked { Button("Tư vấn về ghi chú này", systemImage: "sparkles") { sheet = .advise } }
                         ForEach(Rewrite.forNotes) { kind in
                             Button(kind.name, systemImage: kind.symbol) { sheet = .rewrite(kind) }
                         }

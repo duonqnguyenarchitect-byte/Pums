@@ -109,6 +109,22 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(NoteText.overlap(of: "", with: "abc"), 0)
     }
 
+    func testInventedNumbersAreCaught() {
+        let source = "Đá xám 3,2 triệu một mét, cần 6 mét. Họp 10:30."
+        XCTAssertFalse(NoteText.inventsNumbers("Cần 6 mét, giá 3,2 triệu, họp lúc 10:30.", from: source))
+        XCTAssertTrue(NoteText.inventsNumbers("Tổng cộng 25,2 triệu.", from: source))
+        XCTAssertFalse(NoteText.inventsNumbers("Không có số", from: source))
+    }
+
+    func testPiecesKeepEverythingWithinTheLimit() {
+        let body = (1...50).map { "Dòng \($0)" }.joined(separator: "\n")
+        let pieces = NoteText.pieces(body, limit: 60)
+        XCTAssertTrue(pieces.allSatisfy { $0.count <= 60 })
+        XCTAssertEqual(pieces.joined(separator: "\n"), body)
+        XCTAssertEqual(NoteText.pieces(String(repeating: "a", count: 130), limit: 60).map(\.count), [60, 60, 10])
+        XCTAssertEqual(NoteText.pieces("", limit: 60), [])
+    }
+
     func testFoldLevelsStopAtEnds() {
         XCTAssertEqual(FoldLevel.gist.folded, .gist)
         XCTAssertEqual(FoldLevel.open.unfolded, .open)

@@ -49,7 +49,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         ITSAppUsesNonExemptEncryption: false
-        NSMicrophoneUsageDescription: Pums nghe giọng bạn để chép lời thành ghi chú.
+        NSMicrophoneUsageDescription: Pums nghe giọng bạn để chép lời thành ghi chú và câu hỏi.
         NSSpeechRecognitionUsageDescription: Pums chuyển giọng nói, ghi âm và video thành chữ trong ghi chú.
         NSCameraUsageDescription: Pums quét giấy tờ và lấy chữ vào ghi chú.
         NSFaceIDUsageDescription: Mở những ghi chú bạn đã khoá.

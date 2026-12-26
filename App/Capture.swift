@@ -43,6 +43,18 @@ final class Dictation {
     func start(_ language: AppLanguage) async {
         problem = nil
         text = ""
+        #if DEBUG
+        // iPhone ảo khi thử tự động không có ai nói, nên chữ mẫu hiện dần như đang nghe. Không có trong bản phát hành.
+        if let sample = UserDefaults.standard.string(forKey: "testVoice") {
+            isRunning = true
+            level = 0.6
+            for word in sample.split(separator: " ") where isRunning {
+                text += (text.isEmpty ? "" : " ") + word
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+            return
+        }
+        #endif
         guard await Self.speechAllowed(), await AVAudioApplication.requestRecordPermission() else {
             problem = String(localized: "Cho phép Micrô và Nhận dạng giọng nói trong Cài đặt để dùng phần này.")
             return

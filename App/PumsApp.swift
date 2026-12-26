@@ -139,9 +139,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 final class Router {
     static let shared = Router()
 
-    enum Sheet: String, Identifiable {
-        case ask, settings, studio, pro
-        var id: String { rawValue }
+    enum Sheet: Hashable, Identifiable {
+        case ai(AskView.Start), settings, studio, pro
+        static let ask = Sheet.ai(.advise)
+        var id: Self { self }
     }
 
     var path: [UUID] = []

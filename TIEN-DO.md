@@ -24,11 +24,14 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Lắc máy khi đang mở ghi chú: giấy gấp ba, đóng dấu Vòm rồi khoá (`App/LetterFold.swift`, tắt được trong Cài đặt). Khi đang mở ghi chú, lắc không còn là hoàn tác của iOS.
 - AI tư vấn (`App/Adviser.swift`): Pums hỏi trước, mỗi lượt là lời khuyên ngắn và đúng một câu hỏi, cuối cùng chốt thành ghi chú. iPhone ảo không có Apple Intelligence nên chất lượng lời khuyên phải thử trên máy thật.
 - AI hỏi đáp: nút chuyển "Hỏi | Tư vấn" ở đầu màn Tư vấn (`Adviser.Mode`). Hỏi thì đáp thẳng, không hỏi ngược. Mô hình phải chép câu trong ghi chú trước (`Answer.quotes`), app dò lại câu đó có thật trong ghi chú nào rồi mới hiện câu trả lời kèm ghi chú nguồn; không dò được thì nói là không thấy. Không dùng AI trên mạng, không đọc ghi chú đã khoá.
+- Nút AI (`sparkles`) ở thanh dưới thư viện: chạm mở Tư vấn, nhấn giữ ra Hỏi, Hỏi bằng giọng nói, Đọc sâu, Tư vấn, Lập kế hoạch (`AskView.Start`). Câu trả lời hiện bằng chữ chạy (`App/RunningText.swift`), không đọc thành tiếng.
+- **Pro có**: giấy màu, kiểu widget tự thiết kế, Đọc sâu. **Miễn phí**: mọi phần AI khác, kể cả hỏi bằng giọng nói. Người dùng muốn bản miễn phí dùng được gần hết tính năng.
+- Đọc sâu (`Intelligence.deep` trong `App/Answers.swift`): đọc tối đa 12 ghi chú, mỗi lượt một ghi chú (gộp nhiều ghi chú một lượt thì mô hình bỏ sót), nhặt câu, dò lại trong ghi chú, rồi tổng hợp. Câu nào có số không nằm trong ghi chú thì bỏ, vì mô hình hay tự tính sai.
 - Mac mini có Apple Intelligence, nên thử được câu lệnh cho AI bằng một chương trình Swift nhỏ trên máy này trước khi thử trên iPhone. Mô hình trên iPhone vẫn có thể trả lời khác.
 - Giao diện đen (mặc định), trắng hoặc theo máy: `Theme` trong `Shared/Theme.swift`. Dùng `.back`, `.fore`, `.card`, `.group` thay cho màu đen, trắng viết thẳng. Intro, màn khoá app và bàn ảnh luôn đen.
 - Intro chạy mỗi lần mở app từ đầu, khoảng 3 giây, chạm để bỏ qua. Mở từ widget, lời nhắc thì vào thẳng.
 - 7 ngôn ngữ, tiếng Việt là gốc: sửa `Tools/translations.txt` rồi chạy `python3 Tools/strings.py`.
-- Sửa `project.yml` hay thêm tệp thì chạy lại `xcodegen`. Đừng commit phần Xcode tự ghi vào `project.pbxproj` và `*.xcstrings`.
+- Sửa `project.yml` hay thêm tệp thì chạy lại `xcodegen` (trên Mac mini gọi `~/.local/opt/xcodegen/bin/xcodegen`; gọi qua liên kết trong `~/.local/bin` thì mất thiết lập và không dựng được). Đừng commit phần Xcode tự ghi vào `project.pbxproj` và `*.xcstrings`.
 - Push không có `[skip ci]` sẽ huỷ lượt thử đang chạy và bắt đầu lượt mới.
 
 ## Mã tặng Pro
@@ -42,11 +45,17 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
 
+## Chưa có trong bản TestFlight nào
+
+- Nút AI nhấn giữ, hỏi bằng giọng nói, chữ chạy, Đọc sâu (Pro), gợi ý "AI tóm tắt được bài này" hiện một lần ở trang viết và mục Tóm tắt trong nút AI của trang viết. Bài thử mới: `test3SummaryHint`, `test6Voice`, `test6Deep` (lời nói và lời AI là câu mẫu), chưa có trong `build.yml`.
+- Thử Đọc sâu với AI thật trên Mac mini, 8 ghi chú mẫu: gom đúng ý từ nhiều ghi chú, 2 đến 30 giây mỗi câu; khi hai ghi chú trái nhau vẫn có lúc nêu cả ý cũ lẫn ý mới. Micrô thật chưa thử.
+- Người dùng chưa chọn: tóm tắt theo mẫu, tổng kết tuần.
+
 ## Mới trong bản 1.1 (3)
 
 - Hỏi đáp về ghi chú (mục Hỏi trong Tư vấn). Đạt bài thử lõi và `test6Ask` trên iPhone ảo (câu trả lời mẫu). Thử AI thật trên Mac mini bằng ghi chú mẫu: đa số đúng. Còn yếu: hỏi giá chưa có trong ghi chú thì có lúc đưa ra việc "Hỏi giá đá" thay vì nói không có; có lúc chép "20%" thành "20"; hỏi tiếng Anh về ghi chú tiếng Việt thì trả lời tiếng Việt.
 - `test6Ask` cần thêm vào nhóm `ke-hoach` trong `build.yml` (cùng lý do quyền `workflow` ở dưới).
-- Để sau, người dùng chưa chọn: hỏi bằng giọng nói, tạo ghi chú, việc, lời nhắc theo lời nói, giới hạn số câu theo Pro.
+- Để sau, người dùng chưa chọn: tạo ghi chú, việc, lời nhắc theo lời nói, giới hạn số câu theo Pro.
 
 ## Đã sửa trong bản 1.1 (2), bản mời bằng link 1.1 (1) chưa có
 
@@ -62,7 +71,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 1. Người dùng tự làm trên App Store Connect: tạo nhóm External Testing, chọn bản 1.1 (1), gửi Beta App Review, rồi bật Public Link để mời bạn bè. Máy bạn bè cần iOS 26.
 2. Icon chưa hiện trên App Store Connect: gói 1.1 (1) có đủ icon 1024 px. Đã hướng dẫn người dùng vào Distribution, đổi Version thành 1.1 và gắn build 1.1 (1). Chưa biết kết quả.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
-4. Chưa ai xác nhận trên iPhone thật: mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
+4. Chưa ai xác nhận trên iPhone thật: hỏi bằng giọng nói và Đọc sâu, mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
 
 ## Trên Mac mini

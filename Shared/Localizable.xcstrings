@@ -2962,49 +2962,49 @@
         }
       }
     },
-    "Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.": {
+    "Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời.": {
       "extractionState": "manual",
       "localizations": {
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế."
+            "value": "Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coloured paper for every note, and widget styles you design yourself."
+            "value": "Coloured paper, widget styles you design yourself, and deep reading: AI that goes through many notes to build one answer."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "메모마다 색종이를, 위젯은 직접 디자인한 스타일로."
+            "value": "색종이, 직접 디자인한 위젯 스타일, 그리고 여러 메모를 깊이 읽고 답을 정리하는 AI."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メモごとに色紙を、ウィジェットは自分だけのデザインに。"
+            "value": "色紙、自分でデザインするウィジェット、そして多くのメモを読み込んで答えをまとめるAI。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为每条笔记选择彩色纸张，并亲自设计小组件样式。"
+            "value": "彩色纸张、自己设计的小组件样式，以及深入阅读多条笔记并汇总答案的 AI。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papel de color para cada nota y estilos de widget diseñados por ti."
+            "value": "Papel de color, estilos de widget diseñados por ti y una IA que lee a fondo muchas notas para reunir una respuesta."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กระดาษสีสำหรับทุกโน้ต และสไตล์วิดเจ็ตที่คุณออกแบบเอง"
+            "value": "กระดาษสี สไตล์วิดเจ็ตที่คุณออกแบบเอง และ AI ที่อ่านโน้ตหลายฉบับอย่างละเอียดเพื่อสรุปคำตอบ"
           }
         }
       }
@@ -15930,6 +15930,476 @@
           "stringUnit": {
             "state": "translated",
             "value": "ถาม"
+          }
+        }
+      }
+    },
+    "Hỏi về ghi chú": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hỏi về ghi chú"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask your notes"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모에 질문하기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモに質問"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向笔记提问"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar a tus notas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถามจากโน้ต"
+          }
+        }
+      }
+    },
+    "AI tóm tắt được bài này": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI tóm tắt được bài này"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI can summarise this note"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI로 이 메모를 요약해 보세요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIでこのメモを要約できます"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 可以总结这条笔记"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La IA puede resumir esta nota"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI สรุปโน้ตนี้ได้"
+          }
+        }
+      }
+    },
+    "Thu bài này còn ý chính": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thu bài này còn ý chính"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shrink this note to its key points"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 메모를 핵심만 남기기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このメモを要点だけにする"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将这条笔记浓缩为要点"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir esta nota a lo esencial"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย่อโน้ตนี้ให้เหลือประเด็นหลัก"
+          }
+        }
+      }
+    },
+    "Huỷ": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huỷ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยกเลิก"
+          }
+        }
+      }
+    },
+    "Hỏi bằng giọng nói": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hỏi bằng giọng nói"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask by voice"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음성으로 질문하기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "声で質問"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音提问"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar por voz"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถามด้วยเสียง"
+          }
+        }
+      }
+    },
+    "Đọc sâu": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc sâu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep read"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "깊이 읽기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "じっくり読む"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深度阅读"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lectura a fondo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านเชิงลึก"
+          }
+        }
+      }
+    },
+    "Đọc sâu (Pro)": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc sâu (Pro)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep read (Pro)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "깊이 읽기 (Pro)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "じっくり読む (Pro)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深度阅读 (Pro)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lectura a fondo (Pro)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านเชิงลึก (Pro)"
+          }
+        }
+      }
+    },
+    "Đọc nhiều ghi chú qua nhiều lượt rồi tổng hợp. Mất lâu hơn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc nhiều ghi chú qua nhiều lượt rồi tổng hợp. Mất lâu hơn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads many notes in several passes, then sums them up. Takes longer."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여러 메모를 여러 번에 나눠 읽고 정리해요. 시간이 더 걸려요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多くのメモを何回かに分けて読み、まとめます。時間がかかります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分多轮阅读多条笔记后汇总，耗时更长。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee muchas notas en varias pasadas y las resume. Tarda más."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่านโน้ตหลายฉบับหลายรอบแล้วสรุป ใช้เวลานานกว่า"
+          }
+        }
+      }
+    },
+    "Đang đọc sâu, lượt %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc sâu, lượt %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading deeply, pass %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "깊이 읽는 중, %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "じっくり読んでいます %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在深度阅读，第 %@ 轮"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo a fondo, pasada %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอ่านเชิงลึก รอบที่ %@"
+          }
+        }
+      }
+    },
+    "Nguồn: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nguồn: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출처: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出典：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来源：%@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuentes: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ที่มา: %@"
           }
         }
       }

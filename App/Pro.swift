@@ -41,6 +41,9 @@ final class Pro {
         }
         hasPurchase = active
         isActive = active || gift.isActive()
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "testPro") { isActive = true }
+        #endif
         SharedStore.shared.isPro = isActive
     }
 
@@ -130,7 +133,7 @@ struct ProView: View {
                         .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
 
                         Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
-                        Text("Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.")
+                        Text("Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời.")
                             .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         Spacer(minLength: 0)
                         if pro.isActive {

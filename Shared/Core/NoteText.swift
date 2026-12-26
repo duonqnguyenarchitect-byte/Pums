@@ -199,6 +199,27 @@ enum NoteText {
         return result.trimmingCharacters(in: .newlines)
     }
 
+    /// Có số nào không nằm trong nguồn không. Mô hình nhỏ hay tự cộng, tự nhân rồi ra số sai.
+    static func inventsNumbers(_ text: String, from source: String) -> Bool {
+        let pattern = #"(\d+(?:[.,:/]\d+)*)"#
+        return !Set(matches(pattern, in: text)).isSubset(of: Set(matches(pattern, in: source)))
+    }
+
+    /// Cắt bài thành các khúc không quá giới hạn, ưu tiên cắt ở cuối dòng.
+    static func pieces(_ body: String, limit: Int) -> [String] {
+        var result: [String] = [], current = ""
+        for line in body.components(separatedBy: "\n") {
+            var rest = Substring(line)
+            repeat {
+                let part = rest.prefix(limit)
+                rest = rest.dropFirst(part.count)
+                if !current.isEmpty, current.count + part.count + 1 > limit { result.append(current); current = "" }
+                current += (current.isEmpty ? "" : "\n") + part
+            } while !rest.isEmpty
+        }
+        return current.isEmpty ? result : result + [current]
+    }
+
     /// Chữ viết liền có thể bị tách khác nhau tuỳ câu, nên với chúng chỉ cần chuỗi xuất hiện trong bài.
     private static func matcher(_ text: String) -> (String) -> Bool {
         let list = Set(words(text)), whole = plain(text)

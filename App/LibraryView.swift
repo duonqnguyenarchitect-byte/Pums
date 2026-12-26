@@ -3,6 +3,7 @@ import SwiftUI
 
 struct LibraryView: View {
     @Environment(Router.self) private var router
+    @Environment(Pro.self) private var pro
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(filter: #Predicate<Note> { $0.trashedAt == nil }, sort: \Note.updated, order: .reverse) private var notes: [Note]
     @AppStorage("libraryFold") private var levelRaw = 0
@@ -64,7 +65,7 @@ struct LibraryView: View {
         .sheet(item: $router.sheet) { sheet in
             Group {
                 switch sheet {
-                case .ask: AskView()
+                case .ai(let start): AskView(start: start)
                 case .settings: SettingsView()
                 case .studio: WidgetStudioView()
                 case .pro: ProView()
@@ -158,7 +159,21 @@ struct LibraryView: View {
             Button("Cài đặt", systemImage: "ellipsis") { router.sheet = .settings }
         }
         ToolbarItem(placement: .bottomBar) {
-            Button("Tư vấn", systemImage: "text.bubble") { router.sheet = .ask }
+            // Chạm để mở như thường, nhấn giữ để vào thẳng một phần.
+            Menu {
+                Button("Hỏi về ghi chú", systemImage: "questionmark.bubble") { router.sheet = .ai(.ask) }
+                Button("Hỏi bằng giọng nói", systemImage: "mic") { router.sheet = .ai(.voice) }
+                Button(pro.isActive ? "Đọc sâu" : "Đọc sâu (Pro)", systemImage: "text.magnifyingglass") { router.sheet = pro.isActive ? .ai(.deep) : .pro }
+                Button("Tư vấn", systemImage: "text.bubble") { router.sheet = .ask }
+                Section {
+                    Button("Lập kế hoạch hôm nay", systemImage: "sun.max") { router.sheet = .ai(.plan(.today)) }
+                    Button("Lập kế hoạch tuần này", systemImage: "calendar") { router.sheet = .ai(.plan(.week)) }
+                }
+            } label: {
+                Label("Tư vấn", systemImage: "sparkles")
+            } primaryAction: {
+                router.sheet = .ask
+            }
         }
         ToolbarSpacer(.fixed, placement: .bottomBar)
         DefaultToolbarItem(kind: .search, placement: .bottomBar)

@@ -50,7 +50,7 @@
 	<key>NSFaceIDUsageDescription</key>
 	<string>Mở những ghi chú bạn đã khoá.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Pums nghe giọng bạn để chép lời thành ghi chú.</string>
+	<string>Pums nghe giọng bạn để chép lời thành ghi chú và câu hỏi.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Pums chuyển giọng nói, ghi âm và video thành chữ trong ghi chú.</string>
 	<key>PumsAppGroup</key>

@@ -62,7 +62,7 @@ Chưa khôi phục được. Thử lại nhé.|Couldn’t restore purchases. Try
 Đóng|Close|닫기|閉じる|关闭|Cerrar|ปิด
 Bạn đang dùng Pro|You have Pro|Pro 사용 중|Proをご利用中です|你已拥有 Pro|Tienes Pro|คุณใช้ Pro อยู่
 %@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro
-Giấy màu cho từng ghi chú và kiểu widget do chính bạn thiết kế.|Coloured paper for every note, and widget styles you design yourself.|메모마다 색종이를, 위젯은 직접 디자인한 스타일로.|メモごとに色紙を、ウィジェットは自分だけのデザインに。|为每条笔记选择彩色纸张，并亲自设计小组件样式。|Papel de color para cada nota y estilos de widget diseñados por ti.|กระดาษสีสำหรับทุกโน้ต และสไตล์วิดเจ็ตที่คุณออกแบบเอง
+Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời.|Coloured paper, widget styles you design yourself, and deep reading: AI that goes through many notes to build one answer.|색종이, 직접 디자인한 위젯 스타일, 그리고 여러 메모를 깊이 읽고 답을 정리하는 AI.|色紙、自分でデザインするウィジェット、そして多くのメモを読み込んで答えをまとめるAI。|彩色纸张、自己设计的小组件样式，以及深入阅读多条笔记并汇总答案的 AI。|Papel de color, estilos de widget diseñados por ti y una IA que lee a fondo muchas notas para reunir una respuesta.|กระดาษสี สไตล์วิดเจ็ตที่คุณออกแบบเอง และ AI ที่อ่านโน้ตหลายฉบับอย่างละเอียดเพื่อสรุปคำตอบ
 Chưa tải được giá từ App Store.|Couldn’t load prices from the App Store.|App Store에서 가격을 불러오지 못했어요.|App Storeから価格を読み込めませんでした。|无法从 App Store 加载价格。|No se pudieron cargar los precios de App Store.|โหลดราคาจาก App Store ไม่ได้
 Tải lại|Reload|다시 불러오기|再読み込み|重新加载|Recargar|โหลดใหม่
 Mua một lần|One-time purchase|한 번 구매|買い切り|一次性购买|Pago único|ซื้อครั้งเดียว
@@ -338,6 +338,16 @@ Có rủi ro nào không?|Are there any risks?|위험한 점이 있나요?|リ�
 Hôm nay bạn đang nghĩ về chuyện gì?|What’s on your mind today?|오늘은 무슨 생각을 하고 있나요?|今日は何を考えていますか？|今天你在想什么？|¿En qué piensas hoy?|วันนี้คุณกำลังคิดเรื่องอะไร
 Bạn muốn gỡ việc nào trước?|Which task shall we tackle first?|어떤 일부터 풀어볼까요?|どれから片づけますか？|想先解决哪件事？|¿Qué tarea resolvemos primero?|อยากจัดการงานไหนก่อน
 Hỏi|Ask|질문|質問|提问|Preguntar|ถาม
+Hỏi về ghi chú|Ask your notes|메모에 질문하기|メモに質問|向笔记提问|Preguntar a tus notas|ถามจากโน้ต
+AI tóm tắt được bài này|AI can summarise this note|AI로 이 메모를 요약해 보세요|AIでこのメモを要約できます|AI 可以总结这条笔记|La IA puede resumir esta nota|AI สรุปโน้ตนี้ได้
+Thu bài này còn ý chính|Shrink this note to its key points|이 메모를 핵심만 남기기|このメモを要点だけにする|将这条笔记浓缩为要点|Reducir esta nota a lo esencial|ย่อโน้ตนี้ให้เหลือประเด็นหลัก
+Huỷ|Cancel|취소|キャンセル|取消|Cancelar|ยกเลิก
+Hỏi bằng giọng nói|Ask by voice|음성으로 질문하기|声で質問|语音提问|Preguntar por voz|ถามด้วยเสียง
+Đọc sâu|Deep read|깊이 읽기|じっくり読む|深度阅读|Lectura a fondo|อ่านเชิงลึก
+Đọc sâu (Pro)|Deep read (Pro)|깊이 읽기 (Pro)|じっくり読む (Pro)|深度阅读 (Pro)|Lectura a fondo (Pro)|อ่านเชิงลึก (Pro)
+Đọc nhiều ghi chú qua nhiều lượt rồi tổng hợp. Mất lâu hơn.|Reads many notes in several passes, then sums them up. Takes longer.|여러 메모를 여러 번에 나눠 읽고 정리해요. 시간이 더 걸려요.|多くのメモを何回かに分けて読み、まとめます。時間がかかります。|分多轮阅读多条笔记后汇总，耗时更长。|Lee muchas notas en varias pasadas y las resume. Tarda más.|อ่านโน้ตหลายฉบับหลายรอบแล้วสรุป ใช้เวลานานกว่า
+Đang đọc sâu, lượt %@|Reading deeply, pass %@|깊이 읽는 중, %@|じっくり読んでいます %@|正在深度阅读，第 %@ 轮|Leyendo a fondo, pasada %@|กำลังอ่านเชิงลึก รอบที่ %@
+Nguồn: %@|Sources: %@|출처: %@|出典：%@|来源：%@|Fuentes: %@|ที่มา: %@
 Cách trò chuyện|Chat mode|대화 방식|会話の方法|对话方式|Modo de chat|รูปแบบการคุย
 Hỏi về ghi chú của bạn|Ask about your notes|메모에 대해 물어보세요|メモについて質問する|就你的笔记提问|Pregunta sobre tus notas|ถามเกี่ยวกับโน้ตของคุณ
 Bạn muốn tìm lại điều gì?|What are you looking for?|무엇을 찾고 있나요?|何を探していますか？|想找回什么？|¿Qué quieres encontrar?|อยากหาเรื่องอะไร

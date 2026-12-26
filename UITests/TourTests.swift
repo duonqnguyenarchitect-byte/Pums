@@ -6,11 +6,15 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil, voice: String? = nil, pro: Bool = false, hint: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
         if adviser { app.launchArguments += ["-testAdviser", "YES"] }
+        if let voice { app.launchArguments += ["-testVoice", voice] }
+        // Gợi ý chỉ hiện một lần. Bài khác tắt hẳn để màn hình không phụ thuộc thứ tự chạy.
+        if !hint { app.launchArguments += ["-knowsSummary", "YES"] }
+        if pro { app.launchArguments += ["-testPro", "YES"] }
         if let theme { app.launchArguments += ["-theme", theme] }
         if let photo { app.launchArguments += ["-testPhoto", photo.path] }
         if let file { app.launchArguments += ["-testFile", file.path] }
@@ -124,6 +128,21 @@ final class TourTests: XCTestCase {
             expectLevel(name)
             shot("09b-nut-\(name)", after: 2)
         }
+    }
+
+    /// Bài đủ dài thì gợi ý tóm tắt một lần; chạm vào là gấp còn ý chính, sau đó không hiện lại.
+    func test3SummaryHint() {
+        launch(hint: true)
+        openSample()
+        let hint = app.buttons.matching(identifier: "goi-y-tom-tat").firstMatch
+        XCTAssertTrue(hint.waitForExistence(timeout: 20))
+        shot("09e-goi-y-tom-tat")
+        hint.tap()
+        expectLevel("Ý chính")
+        shot("09g-da-tom-tat", after: 2)
+        find(app.buttons, "Toàn bài").tap()
+        expectLevel("Toàn bài")
+        XCTAssertFalse(hint.waitForExistence(timeout: 3), "Gợi ý hiện lại")
     }
 
     /// Lắc máy: giấy gấp ba, đóng dấu, ghi chú khoá. Bấm mở khoá thì giấy mở ra lại.
@@ -296,6 +315,42 @@ final class TourTests: XCTestCase {
         // Thư viện nằm sau tấm này cũng có tờ cùng tên, nên tìm theo mã của nút nguồn.
         find(app.buttons.matching(identifier: "nguon"), "Căn hộ chị Linh").tap()
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
+    }
+
+    /// Nhấn giữ nút AI ra tuỳ chọn; nói xong tự gửi, câu trả lời hiện bằng chữ. Lời nói và lời AI ở đây là câu mẫu.
+    func test6Voice() {
+        launch(adviser: true, voice: "Chị Linh dặn gì về bếp")
+        waitHittable(find(app.buttons, "Căn hộ chị Linh"))
+        find(app.buttons, "Tư vấn").press(forDuration: 1.2)
+        find(app.buttons, "Đọc sâu (Pro)")
+        find(app.buttons, "Lập kế hoạch tuần này")
+        shot("14h-nhan-giu")
+        find(app.buttons, "Hỏi bằng giọng nói").tap()
+        find(app.buttons, "Huỷ")
+        shot("14i-dang-nghe", after: 0.8)
+        find(app.staticTexts, "Câu trả lời mẫu")
+        shot("14k-tra-loi-giong-noi")
+        // Chưa có Pro thì Đọc sâu mở màn Pro.
+        find(app.buttons, "Đọc sâu (Pro)").tap()
+        find(app.buttons, "Khôi phục giao dịch")
+        shot("14l-pro-doc-sau", after: 2)
+    }
+
+    /// Đọc sâu với Pro: có câu trả lời thì lưu được thành ghi chú kèm nguồn.
+    func test6Deep() {
+        launch(adviser: true, pro: true)
+        waitHittable(find(app.buttons, "Căn hộ chị Linh"))
+        find(app.buttons, "Tư vấn").press(forDuration: 1.2)
+        find(app.buttons, "Đọc sâu").tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@ AND selected == true", "Đọc sâu")).firstMatch.waitForExistence(timeout: 15))
+        let field = app.textFields.firstMatch
+        field.tap()
+        field.typeText("Chi Linh dan gi ve bep?\n")
+        find(app.buttons.matching(identifier: "nguon"), "Căn hộ chị Linh")
+        shot("14m-doc-sau")
+        find(app.buttons, "Chốt thành ghi chú").tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 20))
+        shot("14n-doc-sau-luu", after: 2)
     }
 
     func test7Settings() {
