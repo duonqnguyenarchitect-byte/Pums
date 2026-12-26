@@ -76,7 +76,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 ## Việc đang dở
 
 1. Chờ Apple duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè. Chờ người dùng nói bản này ổn thì gửi duyệt App Store: phiên bản 1.1 cùng nhóm Pums Pro và hai gói.
-2. Trang App Store đã điền đủ chữ Việt và Anh, giá, độ tuổi, liên hệ, ảnh iPhone và iPad. App Privacy còn ở bản nháp, bấm Publish trước khi gửi duyệt.
+2. Trang App Store đã điền đủ chữ Việt và Anh, giá, độ tuổi, liên hệ, ảnh iPhone và iPad. App Privacy đã công bố 26/12/2026: không thu thập dữ liệu.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
 4. Chưa ai xác nhận trên iPhone thật: biểu đồ và widget biểu đồ ngoài màn hình chính, hỏi bằng giọng nói và Đọc sâu, mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
