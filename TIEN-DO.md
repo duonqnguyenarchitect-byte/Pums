@@ -1,6 +1,6 @@
 # Pums: tiến độ và bàn giao
 
-Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
+Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Bản hiện tại
 
@@ -35,11 +35,30 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 - Không có máy chủ nên app chỉ biết mã đã dùng trên cùng một máy; một mã vẫn dùng được trên nhiều máy.
 - Bản nộp App Store phải để `NO`: nút đó mở bảng nhập mã của Apple, mã tạo ở App Store Connect (offer code).
 
+## Kiểm tra gần nhất
+
+- Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
+- Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
+
 ## Việc đang dở
 
-1. Thử trên iPhone thật, chưa ai xác nhận: chụm tay để gấp giấy trong ghi chú (máy ảo: Toàn bài → Ý chính đạt; Ý chính → Một câu vừa sửa, chờ lượt thử), chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu, widget.
-2. Bài thử `test3FoldNote` (chụm) và `test3FoldWithButtons` (nút) trên GitHub Actions: đọc kết quả ở lượt mới nhất. `anh-ngon-ngu` từng hỏng do máy ảo không khởi động được, chưa có kết quả thật.
-3. Phần Cài đặt (khoá app, giờ nhắc, giấy mới, nút dấu cộng, xuất ghi chú) đã gộp vào `main`, chưa có trong bản TestFlight 202612251812.
+1. Người dùng tự làm trên App Store Connect: tạo nhóm External Testing, chọn bản 1.1 (1), gửi Beta App Review, rồi bật Public Link để mời bạn bè. Máy bạn bè cần iOS 26.
+2. Icon chưa hiện trên App Store Connect: gói 1.1 (1) có đủ icon 1024 px. Đã hướng dẫn người dùng vào Distribution, đổi Version thành 1.1 và gắn build 1.1 (1). Chưa biết kết quả.
+3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. Giữ 202612260725 nếu còn cần nhập mã tặng.
+4. Chưa ai xác nhận trên iPhone thật: chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
+5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
+
+## Trên Mac mini
+
+- Dự án ở `~/Code Project/Pums/Ban moi`. Các thư mục khác trong `~/Code Project/Pums` là bản đầu tiên, không sửa ở đó.
+- `~/Code Project/Pums/Len TestFlight.command` (nội bộ) và `Len TestFlight gui link.command` (bản gửi link): tự `git pull`, đóng gói, ký, tải lên. Phải chạy ngoài sandbox của Claude, và hỏi người dùng trước mỗi lần. Chưa chạy lại từ sau khi chuyển thư mục.
+- `Cai khoa Apple.command` đưa khoá App Store Connect vào GitHub Secrets, chưa chạy lần nào.
+- `git stash` có hai mục cũ, đừng xoá khi chưa hỏi.
+
+## Cách làm việc với người dùng
+
+- Nhắn ngắn, dễ hiểu. Tự làm được thì làm luôn, chỉ nhờ người dùng những bước bắt buộc phải tự bấm.
+- Thích xem ảnh, video của màn hình thật để theo dõi.
 
 ## Trước khi lên App Store
 
