@@ -4,7 +4,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Bản hiện tại
 
-- **TestFlight mới nhất, nội bộ: 1.0 (202612260725)**, tải lên 26/12/2026 từ mã `4c660a1`.
+- **TestFlight mới nhất, nội bộ: 1.1 (2)**, tải lên 26/12/2026 từ mã `f7ea23c`, nhận mã tặng. Trước đó: 1.0 (202612260725) từ mã `4c660a1`.
 - **Bản mời bằng link: 1.1 (1)**, tải lên 26/12/2026 từ mã `e2ac187`, không có mã tặng, thay cho 1.0 (202612260741). Chờ người dùng gửi Beta App Review và bật Public Link.
 - Bản TestFlight đầu tiên: 1.0 (202612251812), tải lên 18:17 ngày 25/12/2026 từ Mac mini, mã ở commit `7f1f7fa`. Chỉ dành cho thử nội bộ (`testFlightInternalTestingOnly`). Chưa gửi duyệt App Store.
 - Mã app `com.duonqnguyen.pums`. iCloud đang **tắt** (`PUMS_CLOUD = NO`).
@@ -40,7 +40,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
 
-## Đã sửa sau bản 1.1 (1), chưa có trong bản TestFlight nào
+## Đã sửa trong bản 1.1 (2), bản mời bằng link 1.1 (1) chưa có
 
 - Đổi Giao diện khi Cài đặt đang mở làm tấm đó nửa đen nửa trắng (người dùng báo từ iPhone thật). Giờ đặt đen, trắng ở cả cửa sổ (`WindowStyle` trong `App/PumsApp.swift`). Bài thử `test12SwitchTheme`.
 - "Xuất ghi chú" làm app đứng: bảng chia sẻ giữ luồng chính để chờ tệp, còn việc tạo tệp lại chờ luồng chính. Giờ đọc ghi chú ở luồng khác (`Library.markdown(in:)`). Bài thử `test13Export`.
@@ -53,8 +53,8 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 1. Người dùng tự làm trên App Store Connect: tạo nhóm External Testing, chọn bản 1.1 (1), gửi Beta App Review, rồi bật Public Link để mời bạn bè. Máy bạn bè cần iOS 26.
 2. Icon chưa hiện trên App Store Connect: gói 1.1 (1) có đủ icon 1024 px. Đã hướng dẫn người dùng vào Distribution, đổi Version thành 1.1 và gắn build 1.1 (1). Chưa biết kết quả.
-3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. Giữ 202612260725 nếu còn cần nhập mã tặng.
-4. Chưa ai xác nhận trên iPhone thật: chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
+3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
+4. Chưa ai xác nhận trên iPhone thật: đổi giao diện và xuất ghi chú ở bản 1.1 (2), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
 
 ## Trên Mac mini
