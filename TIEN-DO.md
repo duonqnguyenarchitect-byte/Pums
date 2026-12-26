@@ -5,7 +5,7 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 ## Bản hiện tại
 
 - **TestFlight mới nhất, nội bộ: 1.0 (202612260725)**, tải lên 26/12/2026 từ mã `4c660a1`.
-- **Bản mời bằng link: 1.0 (202612260741)**, tải lên 26/12/2026 từ mã `e6ed949`, không có mã tặng. Chờ người dùng gửi Beta App Review và bật Public Link.
+- **Bản mời bằng link: 1.1 (1)**, tải lên 26/12/2026 từ mã `e2ac187`, không có mã tặng, thay cho 1.0 (202612260741). Chờ người dùng gửi Beta App Review và bật Public Link.
 - Bản TestFlight đầu tiên: 1.0 (202612251812), tải lên 18:17 ngày 25/12/2026 từ Mac mini, mã ở commit `7f1f7fa`. Chỉ dành cho thử nội bộ (`testFlightInternalTestingOnly`). Chưa gửi duyệt App Store.
 - Mã app `com.duonqnguyen.pums`. iCloud đang **tắt** (`PUMS_CLOUD = NO`).
 
