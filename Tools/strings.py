@@ -29,6 +29,7 @@ literal = re.compile(r'"((?:[^"\\\n]|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|
 hole = re.compile(r'\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)')
 ignore = {'○', '✓', '…', '\n…\n', '○ ', '✓ ', '• ', 'đ', 'Đ', '•', '#•'} | {'Tiếng Việt', '한국어', '日本語', '简体中文', 'Español', 'ไทย'}
 for f in [*root.glob('App/*.swift'), *root.glob('Widgets/*.swift'), *root.glob('Shared/**/*.swift')]:
+    if f.name == 'NoteChart.swift': continue  # chỉ có mẫu tìm, không có chữ hiện ra
     for line in f.read_text().splitlines():
         if line.strip().startswith('//') or 'NSLog' in line or 'fatalError' in line or '// câu mẫu' in line: continue
         for m in literal.finditer(line):

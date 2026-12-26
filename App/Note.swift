@@ -130,12 +130,24 @@ enum Library {
     }
 
     static func addSamples() {
-        let samples = [
+        var samples = [
             Note(title: String(localized: "Căn hộ chị Linh"), body: String(localized: "Chị Linh muốn bếp mở về phía đông để có nắng sớm. Phòng làm việc cần yên tĩnh, tách khỏi phòng khách bằng tủ sách. Chị thích gỗ óc chó và đá xám, không thích màu vàng.\n# Cần làm\n○ Gửi hai phương án mặt bằng\n○ Hỏi giá đá\n✓ Đo lại cửa sổ\n#dự-án")),
             Note(title: String(localized: "Cuối tuần"), body: String(localized: "○ Mua cà phê\n○ Gọi cho mẹ\n○ Thay lốp xe\n✓ Đặt bàn tối thứ bảy"), paper: .trang),
             Note(title: String(localized: "Ý tưởng"), body: String(localized: "Một cuốn sổ mỗi trang chỉ có một câu. Người đọc tự gấp trang để giấu câu đó đi. Cuối sách, chỉ những câu còn mở mới là của bạn.\n#ý-tưởng")),
             Note(title: String(localized: "Sách nên đọc"), body: String(localized: "• Ca ngợi bóng tối\n• Tư duy về kiến trúc\n• Cuộc đời của những toà nhà\nLiên quan: [[Ý tưởng]]\n#đọc")),
+            Note(title: String(localized: "Sửa bếp"), body: String(localized: "• Tủ bếp: 42 triệu\n• Đá mặt bàn: 18 triệu\n• Thiết bị: 15 triệu\n• Điện nước: 9 triệu\n• Sơn: 6 triệu\nCần chốt màu tủ trước thứ Hai.")),
         ]
+        #if DEBUG
+        // Đủ bốn loại biểu đồ, để thử và chụp ảnh giới thiệu.
+        if UserDefaults.standard.bool(forKey: "testCharts") {
+            samples = [
+                Note(title: "Sửa bếp", body: "Thợ báo giá sáng nay, làm trong 10 ngày.\n• Tủ bếp: 42 triệu\n• Đá mặt bàn: 18 triệu\n• Thiết bị: 15 triệu\n• Điện nước: 9 triệu\n• Sơn: 6 triệu\nCần chốt màu tủ trước thứ Hai."), // câu mẫu
+                Note(title: "Cân nặng", body: "1/12: 68,4 kg\n8/12: 67,9 kg\n15/12: 67,2 kg\n22/12: 66,8 kg\n26/12: 66,5 kg\nBỏ nước ngọt từ đầu tháng.\nĐi bộ 30 phút sau bữa tối."), // câu mẫu
+                Note(title: "Dời văn phòng", body: "✓ Đo phòng mới\n✓ Chốt ngày dời\n✓ Đóng gói hồ sơ\n✓ Báo toà nhà\n✓ Thuê người dọn\n○ Chuyển đường mạng\n○ Đặt xe chở bàn ghế\n○ Báo địa chỉ mới cho khách"), // câu mẫu
+                Note(title: "Kế hoạch ra mắt", body: "5/1: Chốt bản thử\n12/1: Mời 20 người dùng thử\n19/1: Sửa lỗi xong\n2/2: Ra mắt\nCần thêm người viết hướng dẫn."), // câu mẫu
+            ]
+        }
+        #endif
         samples[1].pinned = true
         for (offset, note) in samples.enumerated() {
             note.updated = .now.addingTimeInterval(Double(-offset) * 5_400)

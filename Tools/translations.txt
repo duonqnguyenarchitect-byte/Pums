@@ -62,7 +62,7 @@ Chưa khôi phục được. Thử lại nhé.|Couldn’t restore purchases. Try
 Đóng|Close|닫기|閉じる|关闭|Cerrar|ปิด
 Bạn đang dùng Pro|You have Pro|Pro 사용 중|Proをご利用中です|你已拥有 Pro|Tienes Pro|คุณใช้ Pro อยู่
 %@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro|%@ Pro
-Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời.|Coloured paper, widget styles you design yourself, and deep reading: AI that goes through many notes to build one answer.|색종이, 직접 디자인한 위젯 스타일, 그리고 여러 메모를 깊이 읽고 답을 정리하는 AI.|色紙、自分でデザインするウィジェット、そして多くのメモを読み込んで答えをまとめるAI。|彩色纸张、自己设计的小组件样式，以及深入阅读多条笔记并汇总答案的 AI。|Papel de color, estilos de widget diseñados por ti y una IA que lee a fondo muchas notas para reunir una respuesta.|กระดาษสี สไตล์วิดเจ็ตที่คุณออกแบบเอง และ AI ที่อ่านโน้ตหลายฉบับอย่างละเอียดเพื่อสรุปคำตอบ
+Giấy màu, widget do bạn thiết kế, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ, và AI đọc sâu qua nhiều ghi chú.|Coloured paper, widgets you design, colour charts, charts on widgets, chart image export, and AI that reads deeply across many notes.|색종이, 직접 디자인하는 위젯, 컬러 차트, 위젯 차트, 차트 이미지 내보내기, 여러 메모를 깊이 읽는 AI.|色つきの紙、自分でデザインするウィジェット、カラーのグラフ、ウィジェットのグラフ、グラフの画像書き出し、多くのメモを深く読むAI。|彩色纸张、自己设计的小组件、彩色图表、小组件图表、导出图表图片，以及深入阅读多篇笔记的 AI。|Papel de color, widgets diseñados por ti, gráficos en color, gráficos en widgets, exportar gráficos como imagen e IA que lee a fondo muchas notas.|กระดาษสี วิดเจ็ตที่คุณออกแบบเอง กราฟสี กราฟบนวิดเจ็ต ส่งออกรูปกราฟ และ AI ที่อ่านลึกหลายโน้ต
 Chưa tải được giá từ App Store.|Couldn’t load prices from the App Store.|App Store에서 가격을 불러오지 못했어요.|App Storeから価格を読み込めませんでした。|无法从 App Store 加载价格。|No se pudieron cargar los precios de App Store.|โหลดราคาจาก App Store ไม่ได้
 Tải lại|Reload|다시 불러오기|再読み込み|重新加载|Recargar|โหลดใหม่
 Mua một lần|One-time purchase|한 번 구매|買い切り|一次性购买|Pago único|ซื้อครั้งเดียว
@@ -364,3 +364,20 @@ Theo máy|System|시스템 설정|システムに合わせる|跟随系统|Siste
 Theo giao diện|Match appearance|화면 모드에 맞춤|外観に合わせる|跟随外观|Según la apariencia|ตามธีม
 Điều khoản|Terms|이용 약관|利用規約|条款|Términos|ข้อกำหนด
 Quyền riêng tư|Privacy|개인정보 처리방침|プライバシー|隐私|Privacidad|ความเป็นส่วนตัว
+Trắng đen|Black and white|흑백|白黒|黑白|Blanco y negro|ขาวดำ
+Màu sắc|Colour|컬러|カラー|彩色|Color|สี
+Kiểu biểu đồ|Chart style|차트 스타일|グラフのスタイル|图表样式|Estilo de gráfico|สไตล์กราฟ
+Xem biểu đồ|Show chart|차트 보기|グラフを見る|查看图表|Ver gráfico|ดูกราฟ
+Xuất ảnh biểu đồ|Export chart image|차트 이미지 내보내기|グラフを画像で書き出す|导出图表图片|Exportar imagen del gráfico|ส่งออกรูปกราฟ
+%@ việc|%@ tasks|할 일 %@|タスク %@|%@ 项|%@ tareas|%@ งาน
+%lld ngày|%lld days|%lld일|%lld日間|%lld 天|%lld días|%lld วัน
+Tổng %lld khoản|Total of %lld items|%lld개 항목 합계|%lld件の合計|共 %lld 项|Total de %lld partidas|รวม %lld รายการ
+%@ chiếm %@|%@ is %@|%@ 비중 %@|%@が%@|%@占 %@|%@ es el %@|%@ คิดเป็น %@
+Nhiều nhất là %@|Largest is %@|가장 큰 항목은 %@|最大は%@|最多的是%@|Lo mayor es %@|มากที่สุดคือ %@
+Giảm %@ từ ngày %@|Down %@ since %@|%@ 감소, %@부터|%@減、%@から|减少 %@，自 %@|Baja %@ desde el %@|ลดลง %@ ตั้งแต่ %@
+Tăng %@ từ ngày %@|Up %@ since %@|%@ 증가, %@부터|%@増、%@から|增加 %@，自 %@|Sube %@ desde el %@|เพิ่มขึ้น %@ ตั้งแต่ %@
+Không đổi từ ngày %@|No change since %@|%@부터 변화 없음|%@から変化なし|自 %@ 起无变化|Sin cambios desde el %@|ไม่เปลี่ยนแปลงตั้งแต่ %@
+Từ %@ đến %@|From %@ to %@|%@부터 %@까지|%@から%@まで|从 %@ 到 %@|Del %@ al %@|จาก %@ ถึง %@
+Khác (%lld)|Other (%lld)|기타 (%lld)|その他 (%lld)|其他 (%lld)|Otros (%lld)|อื่น ๆ (%lld)
+Sửa bếp|Kitchen remodel|주방 수리|キッチンの改装|厨房翻新|Reforma de la cocina|ปรับปรุงครัว
+• Tủ bếp: 42 triệu\n• Đá mặt bàn: 18 triệu\n• Thiết bị: 15 triệu\n• Điện nước: 9 triệu\n• Sơn: 6 triệu\nCần chốt màu tủ trước thứ Hai.|• Cabinets: $4,200\n• Countertop: $1,800\n• Appliances: $1,500\n• Plumbing: $900\n• Paint: $600\nPick the cabinet colour before Monday.|• 수납장: 420만원\n• 상판: 180만원\n• 가전: 150만원\n• 배관: 90만원\n• 페인트: 60만원\n월요일 전에 수납장 색을 정하기.|• 収納: 42万円\n• 天板: 18万円\n• 家電: 15万円\n• 配管: 9万円\n• 塗装: 6万円\n月曜までに収納の色を決める。|• 橱柜: 42000元\n• 台面: 18000元\n• 电器: 15000元\n• 水电: 9000元\n• 油漆: 6000元\n周一前定下橱柜颜色。|• Muebles: 4200 €\n• Encimera: 1800 €\n• Electrodomésticos: 1500 €\n• Fontanería: 900 €\n• Pintura: 600 €\nElegir el color de los muebles antes del lunes.|• ตู้ครัว: 42000 บาท\n• ท็อปครัว: 18000 บาท\n• เครื่องใช้ไฟฟ้า: 15000 บาท\n• ประปา: 9000 บาท\n• สี: 6000 บาท\nเลือกสีตู้ก่อนวันจันทร์

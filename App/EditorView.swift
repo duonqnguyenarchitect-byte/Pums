@@ -30,9 +30,13 @@ struct EditorView: View {
     @State private var needsPasscode = false
     /// Đã biết tóm tắt nằm ở đâu, qua gợi ý hoặc tự gấp.
     @AppStorage("knowsSummary") private var knowsSummary = false
+    @Environment(Pro.self) private var pro
+    @AppStorage(ChartStyle.key) private var chartStyle = ChartStyle.mono
+    /// Có khi nội dung đủ số liệu để vẽ. Đọc bằng mã, không qua AI.
+    @State private var chart: NoteChart?
 
     enum Panel: Identifiable {
-        case speak, scan, draw, file, link, reminder, advise, rewrite(Rewrite), photo(Int)
+        case speak, scan, draw, file, link, reminder, advise, rewrite(Rewrite), photo(Int), chart
         var id: String { String(describing: self) }
     }
 
@@ -89,6 +93,11 @@ struct EditorView: View {
         .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false; justLocked = false } }
         .onChange(of: note.body) { note.updated = .now }
         .onChange(of: note.title) { note.updated = .now }
+        // Đang gõ thì chờ một nhịp rồi mới đọc lại số.
+        .task(id: note.body) {
+            try? await Task.sleep(for: .milliseconds(300))
+            if !Task.isCancelled { withAnimation(.snappy) { readChart() } }
+        }
     }
 
     // MARK: Trang giấy
@@ -170,12 +179,33 @@ struct EditorView: View {
     private var folded: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                if note.points.isEmpty && note.gist.isEmpty {
+                if let chart {
+                    if level == .gist {
+                        VStack(alignment: .leading, spacing: 10) {
+                            ChartStrip(chart: chart, ink: chartInk)
+                            Text("\(chart.headline). \(chart.caption())").font(.subheadline).foregroundStyle(chartInk.quiet)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .padding(.bottom, 8)
+                    } else {
+                        NoteChartView(chart: chart, ink: chartInk)
+                            .overlay(alignment: .topTrailing) {
+                                Button("Xuất ảnh biểu đồ", systemImage: "photo") {
+                                    if pro.isActive { sheet = .chart } else { router.sheet = .pro }
+                                }
+                                .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(chartInk.quiet)
+                                .frame(width: 44, height: 44).contentShape(.rect).offset(x: 12)
+                            }
+                            .padding(.bottom, 10)
+                    }
+                }
+                if chart == nil && note.points.isEmpty && note.gist.isEmpty {
                     Text("Chưa có gì để gấp. Mở ra và viết vài dòng nhé.").foregroundStyle(ink.opacity(0.65))
                 } else if level == .gist {
-                    Text(note.gist).font(.system(.largeTitle, weight: .semibold)).lineSpacing(4)
+                    // Câu chỉ lặp lại một dòng của biểu đồ thì thôi.
+                    Text((chart?.remaining([note.gist]) ?? [note.gist]).joined()).font(.system(.largeTitle, weight: .semibold)).lineSpacing(4)
                 } else {
-                    ForEach(Array(note.points.enumerated()), id: \.offset) { _, point in
+                    ForEach(Array((chart?.remaining(note.points) ?? note.points).enumerated()), id: \.offset) { _, point in
                         Text(point).font(.system(.title3, weight: .medium)).lineSpacing(3)
                     }
                 }
@@ -240,12 +270,17 @@ struct EditorView: View {
         controller.resign()
         guard let image = controller.image() else { return false }
         note.foldLocally()
+        readChart()
         page = image
         lastPage = image
         progress = 0
         Task { await Intelligence.fold(note) }
         return true
     }
+
+    private var chartInk: ChartInk { ChartInk(paper: note.paper, colored: chartStyle == .color && pro.isActive) }
+
+    private func readChart() { chart = NoteChart.find(in: note.body, reference: note.updated) }
 
     private func finish(_ target: FoldLevel) {
         let end = target == .open ? 0.0 : 1.0
@@ -326,6 +361,15 @@ struct EditorView: View {
                     .glassEffect(.regular.interactive(), in: .capsule)
                     .glassEffectID("bar", in: space)
 
+                    if chart != nil, level != .points {
+                        Button("Xem biểu đồ", systemImage: "chart.bar.fill") { go(to: .points) }
+                            .labelStyle(.iconOnly).buttonStyle(.plain).font(.system(size: 18))
+                            .frame(width: 48, height: 48).contentShape(.circle)
+                            .disabled(!isSettled)
+                            .glassEffect(.regular.interactive(), in: .circle)
+                            .glassEffectID("chart", in: space)
+                    }
+
                     Menu {
                         Section("Tóm tắt") {
                             Button("Ý chính", systemImage: "list.bullet") { go(to: .points) }
@@ -373,6 +417,7 @@ struct EditorView: View {
         case .reminder: ReminderView(note: note)
         case .advise: AskView(focus: note.id)
         case .rewrite(let kind): RewriteView(note: note, kind: kind)
+        case .chart: if let chart { ChartExportView(title: note.title, chart: chart, ink: chartInk) }
         case .link:
             LinkPicker(notes: notes.filter { $0.id != note.id && !$0.title.isEmpty }) { controller.insert("[[\($0)]] ") }
         }

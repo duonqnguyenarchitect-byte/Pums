@@ -1,5 +1,6 @@
 import StoreKit
 import SwiftUI
+import WidgetKit
 
 @MainActor @Observable
 final class Pro {
@@ -44,7 +45,10 @@ final class Pro {
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "testPro") { isActive = true }
         #endif
+        guard SharedStore.shared.isPro != isActive else { return }
         SharedStore.shared.isPro = isActive
+        // Widget có hay mất phần Pro ngay, không đợi lần sửa ghi chú sau.
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Hạn dùng để hiện trong app; nil khi Pro đến từ App Store.
@@ -133,7 +137,7 @@ struct ProView: View {
                         .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
 
                         Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
-                        Text("Giấy màu, kiểu widget do chính bạn thiết kế, và AI đọc sâu qua nhiều ghi chú để tổng hợp câu trả lời.")
+                        Text("Giấy màu, widget do bạn thiết kế, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ, và AI đọc sâu qua nhiều ghi chú.")
                             .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         Spacer(minLength: 0)
                         if pro.isActive {

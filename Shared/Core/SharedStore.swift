@@ -134,6 +134,12 @@ struct SharedStore {
         nonmutating set { save(newValue, "light.json") }
     }
 
+    /// Biểu đồ trên widget dùng màu hay trắng đen, theo lựa chọn trong Cài đặt.
+    var isChartColored: Bool {
+        get { read("chart-color.json") ?? false }
+        nonmutating set { save(newValue, "chart-color.json") }
+    }
+
     // MARK: Thói quen
 
     func profile() -> Profile { read("profile.json") ?? Profile() }

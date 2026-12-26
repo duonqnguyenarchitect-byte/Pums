@@ -25,7 +25,10 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - AI tư vấn (`App/Adviser.swift`): Pums hỏi trước, mỗi lượt là lời khuyên ngắn và đúng một câu hỏi, cuối cùng chốt thành ghi chú. iPhone ảo không có Apple Intelligence nên chất lượng lời khuyên phải thử trên máy thật.
 - AI hỏi đáp: nút chuyển "Hỏi | Tư vấn" ở đầu màn Tư vấn (`Adviser.Mode`). Hỏi thì đáp thẳng, không hỏi ngược. Mô hình phải chép câu trong ghi chú trước (`Answer.quotes`), app dò lại câu đó có thật trong ghi chú nào rồi mới hiện câu trả lời kèm ghi chú nguồn; không dò được thì nói là không thấy. Không dùng AI trên mạng, không đọc ghi chú đã khoá.
 - Nút AI (`sparkles`) ở thanh dưới thư viện: chạm mở Tư vấn, nhấn giữ ra Hỏi, Hỏi bằng giọng nói, Đọc sâu, Tư vấn, Lập kế hoạch (`AskView.Start`). Câu trả lời hiện bằng chữ chạy (`App/RunningText.swift`), không đọc thành tiếng.
-- **Pro có**: giấy màu, kiểu widget tự thiết kế, Đọc sâu. **Miễn phí**: mọi phần AI khác, kể cả hỏi bằng giọng nói. Người dùng muốn bản miễn phí dùng được gần hết tính năng.
+- Biểu đồ (`Shared/Core/NoteChart.swift` đọc số, `Shared/NoteChartView.swift` vẽ): số do mã đọc, không qua AI. Bốn loại: khoản tiền, số đo theo ngày, mốc thời gian, tiến độ việc. Cần ít nhất 3 dòng cùng loại (việc: 5); dòng nào không chắc thì không vẽ hoặc không cộng tổng. Hiện ở Ý chính, dải nhỏ ở Một câu, Toàn bài giữ nguyên. Hai kiểu trong Cài đặt: Trắng đen (mặc định) và Màu sắc. Thứ tự năm màu đã kiểm tra độ tương phản và mù màu, đừng đổi chỗ.
+- Thử biểu đồ: chạy app lần đầu với `-samples -testCharts YES` để có đủ bốn ghi chú mẫu, thêm `-testPro YES -chartStyle color` cho kiểu màu (chỉ bản DEBUG).
+- Xuất ảnh biểu đồ (`App/ChartExportView.swift`): vẽ xong ảnh rồi mới mở bảng chia sẻ, để bảng đó không chờ luồng chính.
+- **Pro có**: giấy màu, kiểu widget tự thiết kế, Đọc sâu, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ. **Miễn phí**: biểu đồ trắng đen đủ bốn loại, mọi phần AI khác, kể cả hỏi bằng giọng nói. Người dùng muốn bản miễn phí dùng được gần hết tính năng.
 - Đọc sâu (`Intelligence.deep` trong `App/Answers.swift`): đọc tối đa 12 ghi chú, mỗi lượt một ghi chú (gộp nhiều ghi chú một lượt thì mô hình bỏ sót), nhặt câu, dò lại trong ghi chú, rồi tổng hợp. Câu nào có số không nằm trong ghi chú thì bỏ, vì mô hình hay tự tính sai.
 - Mac mini có Apple Intelligence, nên thử được câu lệnh cho AI bằng một chương trình Swift nhỏ trên máy này trước khi thử trên iPhone. Mô hình trên iPhone vẫn có thể trả lời khác.
 - Giao diện đen (mặc định), trắng hoặc theo máy: `Theme` trong `Shared/Theme.swift`. Dùng `.back`, `.fore`, `.card`, `.group` thay cho màu đen, trắng viết thẳng. Intro, màn khoá app và bàn ảnh luôn đen.
@@ -42,6 +45,8 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Kiểm tra gần nhất
 
+- Bản gộp AI và biểu đồ (26/12/2026, trước khi tải lên 1.1 (4)): 37 bài thử lõi và cả 25 bài thử màn hình đều đạt trên iPhone 17 ảo, iOS 27.3, mỗi bài một lần cài sạch. `test14ColorCharts` trượt một lần khi máy quá tải (chạm mà ghi chú không mở), chạy lại thì đạt.
+- Mới: `test14Charts`, `test14ColorCharts`, `test14NoChart`, cũng chưa có trong `build.yml`.
 - Mã ứng dụng ở `4c660a1`: cả 16 bài thử trên iPhone ảo và bài thử lõi đều đạt (lượt GitHub Actions 51850167816, ba nhóm phải chạy lại vì máy ảo trục trặc). Sau đó chỉ đổi số phiên bản, cách đánh số build và ghi chú.
 - Máy ảo GitHub hay treo hoặc quá giờ. Đọc nhật ký trước khi kết luận là lỗi app; chạy lại bằng `gh run rerun <id> --failed`.
 
@@ -88,6 +93,6 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Trước khi lên App Store
 
-- Bật iCloud: đưa lược đồ CloudKit lên Production.
+- Bật iCloud: đưa lược đồ CloudKit lên Production. Thêm lại `UIBackgroundModes: [remote-notification]` vào `project.yml`; đã bỏ vì bản không có iCloud không dùng tới.
 - Tạo hai gói trên App Store Connect theo giá đã chốt 25/12/2026: `pums.pro.yearly` 4,99 USD (Việt Nam 99.000đ), `pums.pro.lifetime` 9,99 USD (Việt Nam 199.000đ). Giá Việt Nam đặt riêng, thấp hơn mức quy đổi.
 - Nhờ người bản ngữ đọc bản dịch, tra nhãn hiệu.

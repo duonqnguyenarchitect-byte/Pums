@@ -19,11 +19,25 @@ struct NoteWidgetView: View {
         return max(2, Int((Double(base) / preset.textScale).rounded()))
     }
 
+    /// Biểu đồ trên widget thuộc Pro, hiện ở mức Ý chính.
+    private var chart: NoteChart? {
+        SharedStore.shared.isPro ? NoteChart.find(in: note.body, reference: note.updated) : nil
+    }
+
     var body: some View {
         let shown = Self.tinted(note, by: preset)
         VStack(alignment: .leading, spacing: 0) {
-            FoldedContent(note: shown, level: level, limit: limit, scale: preset.textScale,
-                          showsTitle: preset.showsTitle, interactive: true)
+            Group {
+                if level == .points, let chart {
+                    ChartWidgetContent(chart: chart, title: preset.showsTitle ? shown.displayTitle : "",
+                                       ink: ChartInk(paper: shown.paper, colored: SharedStore.shared.isChartColored),
+                                       isSmall: family == .systemSmall, isLarge: family == .systemLarge, scale: min(preset.textScale, 1.15))
+                        .foregroundStyle(shown.paper.ink)
+                } else {
+                    FoldedContent(note: shown, level: level, limit: limit, scale: preset.textScale,
+                                  showsTitle: preset.showsTitle, interactive: true)
+                }
+            }
                 .id(level)
                 .transition(.scale(scale: 0.4, anchor: .top).combined(with: .opacity))
             Spacer(minLength: 0)

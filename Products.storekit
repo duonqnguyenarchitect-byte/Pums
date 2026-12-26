@@ -10,12 +10,12 @@
         {
           "locale": "vi",
           "displayName": "Pums Pro một lần",
-          "description": "Giấy màu và kiểu widget tự thiết kế."
+          "description": "Giấy màu, widget riêng, biểu đồ màu, AI đọc sâu."
         },
         {
           "locale": "en_US",
           "displayName": "Pums Pro Lifetime",
-          "description": "Coloured paper and custom widget styles."
+          "description": "Coloured paper, widgets, charts and deep AI."
         }
       ],
       "productID": "pums.pro.lifetime",
@@ -45,12 +45,12 @@
             {
               "locale": "vi",
               "displayName": "Pums Pro theo năm",
-              "description": "Giấy màu và kiểu widget tự thiết kế."
+              "description": "Giấy màu, widget riêng, biểu đồ màu, AI đọc sâu."
             },
             {
               "locale": "en_US",
               "displayName": "Pums Pro Yearly",
-              "description": "Coloured paper and custom widget styles."
+              "description": "Coloured paper, widgets, charts and deep AI."
             }
           ],
           "productID": "pums.pro.yearly",

@@ -6,7 +6,7 @@ final class TourTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil, voice: String? = nil, pro: Bool = false, hint: Bool = false) {
+    private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil, voice: String? = nil, pro: Bool = false, hint: Bool = false, charts: Bool = false, chartStyle: String? = nil) {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
@@ -16,6 +16,8 @@ final class TourTests: XCTestCase {
         if !hint { app.launchArguments += ["-knowsSummary", "YES"] }
         if pro { app.launchArguments += ["-testPro", "YES"] }
         if let theme { app.launchArguments += ["-theme", theme] }
+        if charts { app.launchArguments += ["-testCharts", "YES"] }
+        if let chartStyle { app.launchArguments += ["-chartStyle", chartStyle] }
         if let photo { app.launchArguments += ["-testPhoto", photo.path] }
         if let file { app.launchArguments += ["-testFile", file.path] }
         if welcomed { app.launchArguments += ["-welcomed", "YES"] }
@@ -204,6 +206,67 @@ final class TourTests: XCTestCase {
     }
 
     /// Bảng chia sẻ phải hiện ra, xuất được tệp thật và app vẫn phản hồi sau đó.
+    private func openNote(_ title: String) {
+        let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 60))
+        waitHittable(card)
+        card.tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30))
+    }
+
+    private func backToLibrary() {
+        app.navigationBars.buttons.firstMatch.tap()
+        find(app.buttons, "Ghi chú mới")
+    }
+
+    /// Ghi chú có số liệu thì có nút biểu đồ, đủ bốn loại. Số phải đúng như trong bài. Chưa có Pro thì xuất ảnh mở màn Pro.
+    func test14Charts() {
+        launch(charts: true)
+        for (title, number) in [("Sửa bếp", "90 triệu"), ("Cân nặng", "66,5 kg"), ("Dời văn phòng", "5/8 việc"), ("Kế hoạch ra mắt", "28 ngày")] {
+            openNote(title)
+            find(app.buttons, "Xem biểu đồ").tap()
+            expectLevel("Ý chính")
+            find(app.staticTexts, number)
+            shot("40-\(title)", after: 2)
+            find(app.buttons, "Một câu").tap()
+            expectLevel("Một câu")
+            shot("40b-\(title)-mot-cau")
+            backToLibrary()
+        }
+        openNote("Sửa bếp")
+        find(app.buttons, "Xem biểu đồ").tap()
+        find(app.buttons, "Đá mặt bàn").tap()
+        find(app.staticTexts, "Tổng 5 khoản. Đá mặt bàn chiếm 20%")
+        find(app.buttons, "Xuất ảnh biểu đồ").tap()
+        find(app.buttons, "Khôi phục giao dịch")
+    }
+
+    /// Kiểu màu và xuất ảnh, thuộc Pro. Bảng chia sẻ phải hiện ra mà app không đứng.
+    func test14ColorCharts() {
+        launch(theme: "light", pro: true, charts: true, chartStyle: "color")
+        for title in ["Cân nặng", "Kế hoạch ra mắt", "Dời văn phòng", "Sửa bếp"] {
+            openNote(title)
+            find(app.buttons, "Xem biểu đồ").tap()
+            expectLevel("Ý chính")
+            shot("41-\(title)", after: 2)
+            if title != "Sửa bếp" { backToLibrary() }
+        }
+        find(app.buttons, "Xuất ảnh biểu đồ").tap()
+        find(app.buttons, "Chia sẻ")
+        shot("42-anh-bieu-do")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Chia sẻ")).allElementsBoundByIndex.last!.tap()
+        find(app.cells, "Sao chép")
+        shot("43-chia-se-bieu-do")
+    }
+
+    /// Bài chỉ có chữ thì không có nút biểu đồ.
+    func test14NoChart() {
+        launch()
+        openSample()
+        find(app.buttons, "Ý chính")
+        XCTAssertFalse(app.buttons["Xem biểu đồ"].waitForExistence(timeout: 3))
+    }
+
     func test13Export() {
         launch()
         tapBar("Cài đặt")

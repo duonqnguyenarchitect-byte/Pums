@@ -3,6 +3,7 @@ import StoreKit
 import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
+import WidgetKit
 
 struct SettingsView: View {
     @Environment(Account.self) private var account
@@ -12,6 +13,7 @@ struct SettingsView: View {
     @State private var showsSubscription = false
     @State private var profile = SharedStore.shared.profile()
     @AppStorage("paper") private var paper = Paper.den.rawValue
+    @AppStorage(ChartStyle.key) private var chartStyle = ChartStyle.mono
     @AppStorage(AppLock.key) private var isLocked = false
     @AppStorage(Lock.shakeKey) private var shakeLocks = true
     @State private var showsPro = false
@@ -45,6 +47,12 @@ struct SettingsView: View {
                             Text(item.isPro && !pro.isActive ? "\(item.name) (Pro)" : item.name).tag(item.rawValue)
                         }
                     } label: { Label("Giấy mới", systemImage: "swatchpalette") }
+                    // Hết Pro thì biểu đồ về trắng đen, nên lựa chọn hiện ra cũng phải như vậy.
+                    Picker(selection: Binding(get: { pro.isActive ? chartStyle : .mono }, set: choose)) {
+                        ForEach(ChartStyle.allCases) { item in
+                            Text(item == .color && !pro.isActive ? "\(item.name) (Pro)" : item.name).tag(item)
+                        }
+                    } label: { Label("Kiểu biểu đồ", systemImage: "chart.bar.xaxis") }
                     Toggle(isOn: $profile.reminds) { Label("Nhắc xem lại việc", systemImage: "bell") }.tint(.green)
                     if profile.reminds {
                         DatePicker("Giờ nhắc", selection: reminderTime, displayedComponents: .hourAndMinute)
@@ -122,6 +130,13 @@ struct SettingsView: View {
             let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
             profile.reminderTime = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
         }
+    }
+
+    private func choose(_ style: ChartStyle) {
+        guard style == .mono || pro.isActive else { showsPro = true; return }
+        chartStyle = style
+        SharedStore.shared.isChartColored = style == .color
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func choose(_ raw: String) {
