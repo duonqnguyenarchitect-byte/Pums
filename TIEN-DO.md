@@ -4,7 +4,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Bản hiện tại
 
-- **Bản nộp App Store: 1.1 (6)**, tải lên 21:53 ngày 26/12/2026 từ mã `fc32c87`, không nhận mã tặng, có bố cục cho iPhone Duo và iPad. **Đã gửi Apple duyệt 22:16 ngày 26/12/2026** cùng nhóm Pums Pro và hai gói. Duyệt xong app **tự phát hành** (người dùng yêu cầu), bán ở 147 nơi: chưa có Trung Quốc đại lục và 27 nước EU.
+- **Bản nộp App Store: 1.1 (6)**, tải lên 21:53 ngày 26/12/2026 từ mã `fc32c87`, không nhận mã tặng, có bố cục cho iPhone Duo và iPad. **Đã gửi Apple duyệt 22:16 ngày 26/12/2026** cùng nhóm Pums Pro và hai gói. Duyệt xong app **tự phát hành** (người dùng yêu cầu), bán ở 174 nơi, có cả EU (người dùng quyết định giữ), chưa có Trung Quốc đại lục.
 - **Bản mời bạn bè: 1.1 (5)**, tải lên 13:31 ngày 26/12/2026 từ mã `f540208`, không nhận mã tặng. Đã gửi Beta App Review lúc 13:37, link mời giới hạn 10 người. Giữ nguyên để không mất chỗ chờ; duyệt xong thì thêm 1.1 (6) vào nhóm Friends.
 - **Bản nội bộ nhận mã tặng: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
 - 1.1 (1), mã `e2ac187`: bỏ, đã thay bằng 1.1 (5).
