@@ -10,9 +10,13 @@ on:
         type: choice
         default: xcode-27
         options: [xcode-27, macos-26, macos-26-intel]
+      so_build:
+        description: "Số build kế tiếp, ví dụ 2 cho bản 1.1 (2)"
+        required: true
   workflow_call:
     inputs:
       may: { type: string, default: xcode-27 }
+      so_build: { type: string, required: true }
 concurrency:
   group: pums-testflight
   cancel-in-progress: false
@@ -27,6 +31,7 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       PUMS_BUNDLE_ID: com.duonqnguyen.pums
+      SO_BUILD: ${{ inputs.so_build }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,12 +41,13 @@ jobs:
         env:
           ASC_PRIVATE_KEY_B64: ${{ secrets.ASC_PRIVATE_KEY_B64 }}
         run: |
+          [[ "$SO_BUILD" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Số build phải là số nguyên"; exit 1; }
           for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY_B64; do
             [ -n "${!v}" ] || { echo "::error::Thiếu secret $v"; exit 1; }
           done
           mkdir -p "$RUNNER_TEMP/asc"
           (umask 077; echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > "$RUNNER_TEMP/asc/AuthKey.p8")
-          echo "BAN=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_ENV"
+          echo "BAN=$SO_BUILD" >> "$GITHUB_ENV"
       - name: Đóng gói và ký
         run: |
           set -o pipefail

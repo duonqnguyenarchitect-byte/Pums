@@ -12,7 +12,7 @@ Cập nhật 25/12/2026. Phiên mới đọc tệp này trước.
 ## Tải bản mới lên TestFlight (miễn phí, từ Mac mini)
 
 1. `git pull` trong thư mục dự án. Cần `Local.xcconfig` có `PUMS_BUNDLE_ID` và `DEVELOPMENT_TEAM`.
-2. Chạy `./Tools/testflight.sh`, nhấn Enter khi được hỏi. Số bản là ngày giờ nên luôn tăng. Muốn mời người ngoài bằng link thì chạy `./Tools/testflight.sh link`: bản này tắt mã tặng và phải qua Beta App Review. Nhật ký ở `.testflight/<số bản>/`.
+2. Chạy `./Tools/testflight.sh`, nhấn Enter khi được hỏi. Tên bản là "1.1 (2)": số phiên bản ở `MARKETING_VERSION` (sửa trong `project.yml` rồi chạy xcodegen), số build tự tăng từ 1 theo các lần đã tải lên trong `.testflight/`. Muốn mời người ngoài bằng link thì chạy `./Tools/testflight.sh link`: bản này tắt mã tặng và phải qua Beta App Review. Nhật ký ở `.testflight/<phiên bản>-<build>/`.
 3. Lần ký đầu có thể báo thiếu tệp `.mobileprovision`; chạy lại là được.
 
 `.github/workflows/testflight.yml` làm việc tương tự trên GitHub nhưng chưa chạy lần nào và cần 4 secrets chưa có trong kho này.
