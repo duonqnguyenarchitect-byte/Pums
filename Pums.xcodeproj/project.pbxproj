@@ -48,6 +48,7 @@
 		B60980EDBDF7AA72AD79C6D0 /* Answers.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95C3FEDA72675B5264E3B01 /* Answers.swift */; };
 		B7930AE6033B52B189CF84BC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B02C65860CFA80D5295170 /* Theme.swift */; };
 		BB27E8FDECDF5817B50A0623 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1414D490FD3BACE45CEE3C48 /* Profile.swift */; };
+		D3A9F1C06E8B4725A4C2E9B7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A17C0E5B9D3F4628B1E0C7D4 /* PrivacyInfo.xcprivacy */; };
 		C3F32F31BFD7F9C477A422C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 70A863A001DBD43BB20DB25B /* PrivacyInfo.xcprivacy */; };
 		CA4E0049AEBDB95916C3E03B /* OfficeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF59B5807AA03202FA2501CD /* OfficeText.swift */; };
 		CA78BD89963B6C1DC320FFFA /* TextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1CA17ABBE1F459BD64C046E /* TextView.swift */; };
@@ -123,6 +124,7 @@
 		59D4561E4BBE610D8218AE9D /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
 		65B1B26D1A2D481BE97C7D3A /* AppLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLock.swift; sourceTree = "<group>"; };
 		6EFEADD4D69C9753D0B72DA6 /* NoteChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteChart.swift; sourceTree = "<group>"; };
+		A17C0E5B9D3F4628B1E0C7D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		70A863A001DBD43BB20DB25B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		735497C47DC96D3340795B34 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		786A9FB3F4A0EF4BA91C6DB8 /* PumsWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PumsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -195,6 +197,7 @@
 		74C0FC99E6CAC40ACCFF63D8 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				A17C0E5B9D3F4628B1E0C7D4 /* PrivacyInfo.xcprivacy */,
 				009A5AC149F8C6054AA01452 /* PumsWidgets.swift */,
 			);
 			path = Widgets;
@@ -397,6 +400,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B056B397D13973210B0DD14E /* Localizable.xcstrings in Resources */,
+				D3A9F1C06E8B4725A4C2E9B7 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

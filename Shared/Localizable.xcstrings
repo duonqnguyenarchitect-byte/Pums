@@ -2962,49 +2962,284 @@
         }
       }
     },
-    "Giấy màu, widget do bạn thiết kế, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ, và AI đọc sâu qua nhiều ghi chú.": {
+    "Đọc sâu: AI tổng hợp từ nhiều ghi chú": {
       "extractionState": "manual",
       "localizations": {
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giấy màu, widget do bạn thiết kế, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ, và AI đọc sâu qua nhiều ghi chú."
+            "value": "Đọc sâu: AI tổng hợp từ nhiều ghi chú"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coloured paper, widgets you design, colour charts, charts on widgets, chart image export, and AI that reads deeply across many notes."
+            "value": "Deep read: AI answers across many notes"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "색종이, 직접 디자인하는 위젯, 컬러 차트, 위젯 차트, 차트 이미지 내보내기, 여러 메모를 깊이 읽는 AI."
+            "value": "깊이 읽기: 여러 메모를 모아 답하는 AI"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "色つきの紙、自分でデザインするウィジェット、カラーのグラフ、ウィジェットのグラフ、グラフの画像書き出し、多くのメモを深く読むAI。"
+            "value": "じっくり読む：多くのメモをまとめて答えるAI"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "彩色纸张、自己设计的小组件、彩色图表、小组件图表、导出图表图片，以及深入阅读多篇笔记的 AI。"
+            "value": "深度阅读：AI 汇总多篇笔记作答"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papel de color, widgets diseñados por ti, gráficos en color, gráficos en widgets, exportar gráficos como imagen e IA que lee a fondo muchas notas."
+            "value": "Lectura a fondo: IA que responde con muchas notas"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กระดาษสี วิดเจ็ตที่คุณออกแบบเอง กราฟสี กราฟบนวิดเจ็ต ส่งออกรูปกราฟ และ AI ที่อ่านลึกหลายโน้ต"
+            "value": "อ่านเชิงลึก: AI สรุปคำตอบจากหลายโน้ต"
+          }
+        }
+      }
+    },
+    "Biểu đồ màu, trên widget và xuất thành ảnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu đồ màu, trên widget và xuất thành ảnh"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charts in colour, on widgets and as images"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컬러 차트, 위젯 차트, 이미지로 내보내기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カラーのグラフ、ウィジェット表示、画像書き出し"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "彩色图表，可放在小组件或导出为图片"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gráficos en color, en widgets y como imagen"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กราฟสี บนวิดเจ็ต และส่งออกเป็นรูป"
+          }
+        }
+      }
+    },
+    "Giấy màu cho từng ghi chú": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giấy màu cho từng ghi chú"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloured paper for every note"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모마다 색종이"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモごとに色つきの紙"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每篇笔记都可用彩色纸张"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papel de color para cada nota"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กระดาษสีสำหรับทุกโน้ต"
+          }
+        }
+      }
+    },
+    "Kiểu widget do chính bạn thiết kế": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểu widget do chính bạn thiết kế"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget styles of your own"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 디자인하는 위젯 스타일"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分でデザインするウィジェット"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自己设计的小组件样式"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilos de widget diseñados por ti"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สไตล์วิดเจ็ตที่คุณออกแบบเอง"
+          }
+        }
+      }
+    },
+    "Trả một lần, dùng mãi": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trả một lần, dùng mãi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay once, keep it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 결제로 계속 사용"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度の支払いでずっと使える"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次付费，永久使用"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paga una vez y es tuyo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จ่ายครั้งเดียว ใช้ได้ตลอด"
+          }
+        }
+      }
+    },
+    "Tự gia hạn mỗi năm": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự gia hạn mỗi năm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews every year"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매년 자동 갱신"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎年自動更新"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每年自动续订"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renueva cada año"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ต่ออายุอัตโนมัติทุกปี"
           }
         }
       }

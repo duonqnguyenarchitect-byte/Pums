@@ -85,11 +85,18 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - Bài thử chạy được trên iOS 27. Chạy theo từng nhóm như `build.yml` và xoá app giữa các nhóm, vì dữ liệu của bài trước ảnh hưởng bài sau.
 - `test12SwitchTheme` và `test13Export` chưa chạy trên GitHub: cần thêm vào nhóm `giao-dien-trang` và `cai-dat` trong `build.yml`. Lượt đăng nhập GitHub trên Mac mini không có quyền `workflow` nên không đẩy được tệp đó.
 
+## Đã sửa, chờ bản sau 1.1 (6)
+
+- Màn Pro: quyền lợi thành danh sách, chọn sẵn gói mua một lần, nút mua nổi hơn.
+- Xin đánh giá trên App Store (`ReviewMoment` trong `App/EditorView.swift`): ngày thứ 3 và ngày thứ 20 mà người dùng có gấp ghi chú, đợi đọc xong mới hỏi.
+- Link quyền riêng tư trong app trỏ về https://pums.pages.dev/privacy. Bản 1.1 (6) vẫn trỏ vào kho, nên kho phải công khai tới khi bản này lên kệ.
+- Widget có `PrivacyInfo.xcprivacy` riêng.
+
 ## Việc đang dở
 
 1. Chờ Apple duyệt App Store bản 1.1 (6). Được duyệt thì app tự lên kệ, báo người dùng kèm link; bị từ chối thì đọc lý do và báo. Chờ duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè.
 2. Trang App Store đã đủ chữ, giá, độ tuổi, liên hệ, App Privacy, ảnh iPhone, iPhone Duo và iPad (Việt và Anh). Ảnh gốc ở `.build/shots/app-store/` trên Mac mini.
-   Việc nên sửa trong mã ở bản sau: link quyền riêng tư trong app (`App/Note.swift`) đổi sang https://pums.pages.dev/privacy, từ giờ tới lúc đó kho phải giữ công khai; thêm `PrivacyInfo.xcprivacy` cho widget (UserDefaults, CA92.1); loại hẳn phần mã tặng khỏi bản nộp App Store.
+   Việc nên sửa trong mã ở bản sau: loại hẳn phần mã tặng khỏi bản nộp App Store.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
 4. Chưa ai xác nhận trên iPhone thật: biểu đồ và widget biểu đồ ngoài màn hình chính, hỏi bằng giọng nói và Đọc sâu, mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.
