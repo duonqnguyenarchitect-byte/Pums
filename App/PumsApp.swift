@@ -10,21 +10,20 @@ struct PumsApp: App {
     @Environment(\.scenePhase) private var phase
     @State private var router = Router.shared
     @State private var pro = Pro.shared
-    @State private var account = Account.shared
 
     var body: some Scene {
         WindowGroup {
             RootView()
             .environment(router)
             .environment(pro)
-            .environment(account)
             .modelContainer(Library.container)
             .onOpenURL { router.open($0) }
+            // Mua hay hết Pro thì bật, tắt đồng bộ ngay.
+            .onChange(of: pro.isActive) { Task { await CloudSync.shared.update() } }
             .onAppear { AppLock.shared.cover() }
             .task {
                 if phase == .active { AppLock.shared.ask() }
                 Library.emptyOldTrash()
-                await account.refresh()
                 await pro.start()
             }
         }
@@ -33,6 +32,7 @@ struct PumsApp: App {
             case .active:
                 AppLock.shared.ask()
                 Library.sync()
+                Task { await CloudSync.shared.fetch() }
                 if let route = SharedStore.shared.takeRoute(), let url = URL(string: route) { router.open(url) }
             case .background:
                 AppLock.shared.cover()
@@ -120,6 +120,8 @@ private struct WindowStyle: UIViewRepresentable {
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        // Ở đây chứ không ở màn hình, vì iCloud có thể đánh thức app ngầm để nhận ghi chú mới.
+        Task { await CloudSync.shared.update() }
         return true
     }
 

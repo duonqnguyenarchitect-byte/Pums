@@ -9,7 +9,7 @@ PUMS_BUNDLE_ID = com.example.pums
 // Team ID trong tài khoản Apple Developer (10 ký tự). Có thể bỏ trống khi chạy Simulator.
 DEVELOPMENT_TEAM =
 
-// YES: iCloud + Đăng nhập với Apple (cần Apple Developer Program trả phí để chạy trên máy thật).
+// YES: đồng bộ iCloud cho Pro (cần Apple Developer Program trả phí để chạy trên máy thật).
 // NO:  lưu trên máy, chạy được với Apple ID miễn phí.
 PUMS_CLOUD = NO
 

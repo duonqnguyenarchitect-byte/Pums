@@ -1,4 +1,3 @@
-import AuthenticationServices
 import StoreKit
 import SwiftData
 import SwiftUI
@@ -6,11 +5,11 @@ import UniformTypeIdentifiers
 import WidgetKit
 
 struct SettingsView: View {
-    @Environment(Account.self) private var account
     @Environment(Pro.self) private var pro
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var showsSubscription = false
+    @State private var cloud = CloudSync.shared
     @State private var profile = SharedStore.shared.profile()
     @AppStorage("paper") private var paper = Paper.den.rawValue
     @AppStorage(ChartStyle.key) private var chartStyle = ChartStyle.mono
@@ -24,16 +23,14 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section {
-                    if account.isSignedIn {
-                        LabeledContent("Tài khoản Apple", value: account.name.isEmpty ? String(localized: "Đã đăng nhập") : account.name)
-                        Button("Đăng xuất", role: .destructive) { account.signOut() }
-                    } else if AppInfo.usesCloud {
-                        SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName] } onCompletion: { _ = account.finish($0) }
-                            .signInWithAppleButtonStyle(Theme.isLight ? .black : .white).frame(height: 48).clipShape(.capsule)
-                            .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                    if AppInfo.usesCloud {
+                        Toggle(isOn: Binding(get: { pro.isActive && cloud.isOn }, set: sync)) {
+                            Label(pro.isActive ? "Đồng bộ iCloud" : "Đồng bộ iCloud (Pro)", systemImage: "icloud")
+                        }
+                        .tint(.green)
                     }
                 } footer: {
-                    Text(account.cloudText)
+                    Text(cloud.text)
                 }
                 Section {
                     Picker(selection: Bindable(Theme.shared).choice) {
@@ -116,7 +113,7 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Đóng", systemImage: "xmark") { dismiss() } } }
             .manageSubscriptionsSheet(isPresented: $showsSubscription)
-            .task { await account.refresh() }
+            .task { await cloud.update() }
         }
         // Màu nhấn của màn gốc không tới được tấm đang mở, nên đặt lại ở đây để đổi giao diện là đổi theo ngay.
         // Dùng .primary vì giá trị của Picker chỉ tự đổi màu khi màu đó đổi theo hệ thống.
@@ -130,6 +127,12 @@ struct SettingsView: View {
             let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
             profile.reminderTime = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
         }
+    }
+
+    private func sync(_ isOn: Bool) {
+        guard pro.isActive else { showsPro = true; return }
+        cloud.isOn = isOn
+        Task { await cloud.update() }
     }
 
     private func choose(_ style: ChartStyle) {
@@ -244,11 +247,11 @@ private struct TrashView: View {
                 Button("Khôi phục", systemImage: "arrow.uturn.backward") { withAnimation { note.trashedAt = nil }; Library.sync() }.tint(.gray)
             }
             .swipeActions(edge: .trailing) {
-                Button("Xoá hẳn", systemImage: "trash", role: .destructive) { withAnimation { Library.context.delete(note) }; Library.sync() }
+                Button("Xoá hẳn", systemImage: "trash", role: .destructive) { withAnimation { Library.delete(note) }; Library.sync() }
             }
             .contextMenu {
                 Button("Khôi phục", systemImage: "arrow.uturn.backward") { withAnimation { note.trashedAt = nil }; Library.sync() }
-                Button("Xoá hẳn", systemImage: "trash", role: .destructive) { withAnimation { Library.context.delete(note) }; Library.sync() }
+                Button("Xoá hẳn", systemImage: "trash", role: .destructive) { withAnimation { Library.delete(note) }; Library.sync() }
             }
         }
         .scrollContentBackground(.hidden)
@@ -261,7 +264,7 @@ private struct TrashView: View {
         .toolbar { if !notes.isEmpty { Button("Xoá hết", role: .destructive) { confirms = true } } }
         .confirmationDialog("Xoá hẳn mọi ghi chú trong thùng rác?", isPresented: $confirms, titleVisibility: .visible) {
             Button("Xoá hết", role: .destructive) {
-                withAnimation { notes.forEach(Library.context.delete) }
+                withAnimation { notes.forEach(Library.delete) }
                 Library.sync()
             }
         } message: {

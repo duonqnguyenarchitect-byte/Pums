@@ -8,7 +8,6 @@ Pums không có máy chủ riêng, không quảng cáo, không theo dõi và kh�
 - **AI** (gấp ghi chú, viết lại, hỏi đáp về ghi chú, tư vấn, lập kế hoạch) chạy ngay trên máy bằng Apple Intelligence.
 - **Giọng nói, ghi âm và video** được chuyển thành chữ ngay trên máy khi máy hỗ trợ ngôn ngữ bạn chọn. Nếu máy không hỗ trợ, âm thanh được gửi tới Apple để nhận dạng, theo chính sách của Apple.
 - **Máy ảnh và ảnh** chỉ dùng khi bạn chụp hoặc thêm ảnh vào ghi chú.
-- **Đăng nhập với Apple**, nếu bản app có, chỉ dùng tên và mã người dùng do Apple cấp. Cả hai lưu trên máy bạn.
 - **Khảo sát và thói quen** (giờ dùng, thẻ, số lần mở) chỉ nằm trên máy. Bạn tắt hoặc xoá được trong Cài đặt, mục Thói quen.
 - **Widget** hiện ghi chú trên màn hình chính. Ghi chú bạn đã khoá riêng không hiện ở đó.
 - **Mua Pro** do Apple xử lý. Pums chỉ biết gói nào đang có hiệu lực, không thấy thông tin thanh toán.
@@ -22,7 +21,7 @@ Pums không có máy chủ riêng, không quảng cáo, không theo dõi và kh�
 
 # Pums Privacy Policy
 
-Updated 26 December 2026.
+Updated 27 December 2026.
 
 Pums has no servers of its own, no ads, no tracking and no analytics tools. The maker of Pums does not receive your notes and cannot read them.
 
@@ -30,7 +29,6 @@ Pums has no servers of its own, no ads, no tracking and no analytics tools. The 
 - **AI** (folding notes, rewriting, questions about your notes, advice, planning) runs on your device with Apple Intelligence.
 - **Speech, recordings and videos** are turned into text on your device when it supports the language you choose. If it does not, the audio is sent to Apple for recognition, under Apple's own policy.
 - **Camera and photos** are used only when you scan or add a picture to a note.
-- **Sign in with Apple**, in versions that offer it, uses only your name and the user ID Apple provides. Both are stored on your device.
 - **Survey answers and habits** (hours of use, tags, number of opens) stay on your device. You can turn this off or erase it in Settings, under Habits.
 - **Widgets** show notes on your Home Screen. Notes you have locked individually do not appear there.
 - **Pro purchases** are handled by Apple. Pums only learns which plan is active and never sees payment details.

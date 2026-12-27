@@ -1,13 +1,11 @@
-import AuthenticationServices
 import AVFoundation
 import Speech
 import SwiftUI
 import UserNotifications
 
-/// Lần mở đầu tiên: thử gấp, đăng nhập, ba câu khảo sát, rồi cho phép quyền truy cập.
+/// Lần mở đầu tiên: thử gấp, ba câu khảo sát, rồi cho phép quyền truy cập.
 struct OnboardingView: View {
     var done: () -> Void
-    @Environment(Account.self) private var account
     @State private var step = 0
 
     var body: some View {
@@ -31,11 +29,9 @@ struct OnboardingView: View {
 
 private struct WelcomeStep: View {
     var next: () -> Void
-    @Environment(Account.self) private var account
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var fold = 0.0
     @State private var start: Double?
-    @State private var failed = false
 
     private let lines: [LocalizedStringKey] = [
         "Chị Linh muốn bếp mở về phía đông.", "Phòng làm việc phải thật yên tĩnh.", "Gỗ óc chó, đá xám, không dùng màu vàng.",
@@ -74,17 +70,7 @@ private struct WelcomeStep: View {
             VStack(spacing: 12) {
                 Text("Ghi hết ra. Rồi gấp lại.").font(.largeTitle.bold()).multilineTextAlignment(.center)
                 Text("Vuốt tờ giấy lên để thử.").foregroundStyle(.secondary).padding(.bottom, 16)
-                if AppInfo.usesCloud {
-                    SignInWithAppleButton(.continue) { $0.requestedScopes = [.fullName] } onCompletion: { result in
-                        if account.finish(result) { next() } else { withAnimation { failed = true } }
-                    }
-                    .signInWithAppleButtonStyle(Theme.isLight ? .black : .white)
-                    .frame(maxWidth: 380).frame(height: 54).clipShape(.capsule)
-                    if failed { Text("Chưa đăng nhập được. Bạn vẫn có thể bắt đầu và đăng nhập sau.").font(.footnote).foregroundStyle(.secondary) }
-                    Button("Để sau", action: next).buttonStyle(.plain).foregroundStyle(.secondary).frame(minHeight: 44)
-                } else {
-                    Button("Bắt đầu", action: next).buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
-                }
+                Button("Bắt đầu", action: next).buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
             }
             .padding(.horizontal, 28).padding(.bottom, 12)
         }
