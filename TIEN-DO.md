@@ -51,6 +51,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Kiểm tra gần nhất
 
+- Bản có đồng bộ iCloud và màn Pro mới (28/12/2026, nhánh `dong-bo-icloud`, mã `6df28b7`): 39 bài thử lõi và 26 bài thử màn hình đều đạt trên máy ảo, gỡ app trước mỗi bài (không gỡ thì dữ liệu cũ làm trượt nhiều bài). Bản phát hành bật iCloud đóng gói được, không chứa mã tặng. **Chưa thử đồng bộ thật giữa hai máy.**
 - Bản có iPhone Duo (26/12/2026, trước khi tải lên 1.1 (6)): 37 bài thử lõi và 26 bài thử màn hình đều đạt trên iPhone 17, iPad mini dựng đứng, iPhone Duo lúc gập và lúc mở (máy ảo iOS 27.3; `test15TwoColumns` chỉ chạy trên màn rộng). `test6Deep` trượt một lần trên iPad khi ba máy chạy cùng lúc, chạy lại thì đạt. Chưa thử trên iPhone Duo thật.
 - Bài thử trên Duo: bàn phím cũng có nút tên "Thêm", nút quay lại nằm ở cạnh bên, màn gập thấp. Dùng `openMore()`, `goBack()` trong `UITests/TourTests.swift` thay vì tìm nút ở thanh trên.
 - Bản gộp AI và biểu đồ (26/12/2026, trước khi tải lên 1.1 (4)): 37 bài thử lõi và cả 25 bài thử màn hình đều đạt trên iPhone 17 ảo, iOS 27.3, mỗi bài một lần cài sạch. `test14ColorCharts` trượt một lần khi máy quá tải (chạm mà ghi chú không mở), chạy lại thì đạt.
