@@ -107,6 +107,7 @@ struct ProView: View {
     @Environment(Pro.self) private var pro
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var opened = false
     @State private var choice: String?
     @State private var isBuying = false
@@ -121,57 +122,78 @@ struct ProView: View {
     ]
 
     var body: some View {
-        VStack(spacing: 22) {
-            HStack {
-                Spacer()
-                Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
-            }
-            // Màn nhỏ hoặc xoay ngang thì cuộn, nút Đóng luôn ở trên.
-            GeometryReader { area in
-                ScrollView {
-                    VStack(spacing: 22) {
-                        Spacer(minLength: 0)
-                        // Bốn tờ giấy màu xoè ra như quạt.
-                        ZStack {
-                            ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
-                                SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: 16)
-                                    .frame(width: 100, height: 134)
-                                    .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
-                                    .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
+        GeometryReader { area in
+            // iPhone SE: bỏ hình trang trí, tên nằm cùng hàng nút Đóng, để thấy đủ quyền lợi và giá.
+            let isShort = area.size.height < 700
+            // Xoay ngang hoặc chữ rất to thì phần giá chiếm hết màn, nên để cuộn chung.
+            let isPinned = area.size.height >= 520 && !textSize.isAccessibilitySize
+            VStack(spacing: 14) {
+                HStack {
+                    if isShort { title.font(.title.bold()) }
+                    Spacer()
+                    Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
+                }
+                GeometryReader { page in
+                    ScrollView {
+                        VStack(spacing: 18) {
+                            Spacer(minLength: 0)
+                            if !isShort {
+                                fan(height: area.size.height < 900 ? 88 : 134)
+                                title.font(.largeTitle.bold())
                             }
-                        }
-                        .padding(.bottom, 12)
-                        .accessibilityHidden(true)
-                        .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
-
-                        Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
-                        VStack(alignment: .leading, spacing: 14) {
-                            ForEach(gains, id: \.symbol) { gain in
-                                HStack(spacing: 14) {
-                                    Image(systemName: gain.symbol).font(.headline).frame(width: 28).accessibilityHidden(true)
-                                    Text(gain.text)
+                            VStack(alignment: .leading, spacing: 14) {
+                                ForEach(gains, id: \.symbol) { gain in
+                                    HStack(spacing: 14) {
+                                        Image(systemName: gain.symbol).font(.headline).frame(width: 28).accessibilityHidden(true)
+                                        Text(gain.text)
+                                    }
                                 }
                             }
+                            .frame(maxWidth: 460, alignment: .leading)
+                            Spacer(minLength: 0)
+                            if !isPinned { actions }
                         }
-                        .frame(maxWidth: 460, alignment: .leading)
-                        Spacer(minLength: 0)
-                        if pro.isActive {
-                            Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
-                        } else {
-                            offers
-                        }
+                        .frame(maxWidth: .infinity, minHeight: page.size.height)
                     }
-                    .frame(maxWidth: .infinity, minHeight: area.size.height)
+                    .scrollBounceBehavior(.basedOnSize)
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollClipDisabled()
+                // Giá và nút mua luôn ở trong tầm mắt.
+                if isPinned { actions }
             }
+            .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 12)
         }
-        .padding(24)
         .background(.back)
         .presentationDragIndicator(.visible)
         .task { if pro.products.isEmpty { await pro.load() } }
         .redeemCode(isPresented: $showsCode)
+    }
+
+    private var title: Text { Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro") }
+
+    /// Bốn tờ giấy màu xoè ra như quạt.
+    private func fan(height: Double) -> some View {
+        ZStack {
+            ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
+                SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: height * 0.12)
+                    .frame(width: height * 0.75, height: height)
+                    .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
+                    .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
+            }
+        }
+        .padding(.top, 8).padding(.bottom, 10)
+        .accessibilityHidden(true)
+        .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
+    }
+
+    private var actions: some View {
+        VStack(spacing: 12) {
+            if pro.isActive {
+                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
+            } else {
+                offers
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder private var offers: some View {
@@ -194,7 +216,7 @@ struct ProView: View {
                             Text(product.displayPrice).font(.headline).monospacedDigit()
                         }
                         .foregroundStyle(isOn ? .back : .fore)
-                        .padding(18)
+                        .padding(.horizontal, 18).padding(.vertical, 13)
                         .background(isOn ? AnyShapeStyle(.fore) : AnyShapeStyle(.card), in: .rect(cornerRadius: 18))
                         .contentShape(.rect)
                     }
