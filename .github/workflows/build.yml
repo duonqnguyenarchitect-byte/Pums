@@ -44,7 +44,8 @@ jobs:
           - { nhom: cai-dat, bai: test7Settings test7Redeem }
           - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
           - { nhom: ngon-ngu, bai: test9Languages }
-    runs-on: macos-26-intel
+    # Máy Intel hay hết chỗ (27/12/2026: nhiều nhóm bị huỷ vì chờ quá lâu).
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
