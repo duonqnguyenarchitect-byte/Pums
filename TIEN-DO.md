@@ -46,6 +46,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 - `PUMS_GIFT_CODES = YES` (chỉ `Tools/testflight.sh` và bài thử bật): nút "Nhập mã" nhận 50 mã một năm và 50 mã trọn đời. Kho chỉ chứa dấu vân tay trong `Shared/Core/GiftCode.swift`; mã thật do người dùng giữ, **không đưa lên kho**.
 - Không có máy chủ nên app chỉ biết mã đã dùng trên cùng một máy; một mã vẫn dùng được trên nhiều máy.
+- Để `NO` thì phần mã tặng không được biên dịch vào app (cờ `GIFT_CODES`), GitHub kiểm tra ở nhóm `phat-hanh`. Ai đã nhận Pro bằng mã trên bản thử vẫn giữ Pro.
 - Bản nộp App Store phải để `NO`: nút đó mở bảng nhập mã của Apple, mã tạo ở App Store Connect (offer code).
 
 ## Kiểm tra gần nhất
@@ -96,7 +97,6 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 1. Chờ Apple duyệt App Store bản 1.1 (6). Được duyệt thì app tự lên kệ, báo người dùng kèm link; bị từ chối thì đọc lý do và báo. Chờ duyệt bản thử 1.1 (5) thì báo người dùng gửi link cho bạn bè.
 2. Trang App Store đã đủ chữ, giá, độ tuổi, liên hệ, App Privacy, ảnh iPhone, iPhone Duo và iPad (Việt và Anh). Ảnh gốc ở `.build/shots/app-store/` trên Mac mini.
-   Việc nên sửa trong mã ở bản sau: loại hẳn phần mã tặng khỏi bản nộp App Store.
 3. Bản cũ 202612251812, 202612252121, 202612252122 (và 202612260741 nếu chưa gửi duyệt): người dùng tự bấm Expire Build. 202612260725 cũng bỏ được khi 1.1 (2) đã chạy tốt, vì bản này nhận mã tặng.
 4. Chưa ai xác nhận trên iPhone thật: biểu đồ và widget biểu đồ ngoài màn hình chính, hỏi bằng giọng nói và Đọc sâu, mục Hỏi ở bản 1.1 (3), đổi giao diện và xuất ghi chú (từ bản 1.1 (2)), chụm để gấp, độ nhạy khi lắc, chất lượng AI, widget ở giao diện trắng, chụp ảnh lấy chữ, ghi âm, tóm tắt PDF, video, tài liệu.
 5. Ý tưởng đã gợi ý, người dùng chưa chọn: giấy tự gấp theo thời gian.

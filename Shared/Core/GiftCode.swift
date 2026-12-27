@@ -1,8 +1,19 @@
 import CryptoKit
 import Foundation
 
+/// Pro nhận từ mã tặng, lưu trên máy. Bản App Store vẫn đọc phần này, để người thử đã có Pro không bị mất.
+struct Gift: Codable, Equatable {
+    var isLifetime = false
+    var until: Date?
+    /// Dấu vân tay các mã đã dùng trên máy này.
+    var used: [String] = []
+
+    func isActive(at date: Date = .now) -> Bool { isLifetime || (until ?? .distantPast) > date }
+}
+
+#if GIFT_CODES || SWIFT_PACKAGE
 /// Mã tặng Pro cho bản thử nội bộ. Kho mã nguồn công khai, nên ở đây chỉ có dấu vân tay SHA-256, không có mã thật.
-/// Bản App Store không dùng phần này: Apple chỉ cho mở khoá bằng mã do App Store phát.
+/// Bản App Store không có phần này trong mã máy (cờ GIFT_CODES đặt ở Config.xcconfig): Apple chỉ cho mở khoá bằng mã do App Store phát.
 enum GiftCode: Equatable {
     case year, lifetime
 
@@ -134,16 +145,8 @@ enum GiftCode: Equatable {
     ]
 }
 
-/// Pro nhận từ mã tặng, lưu trên máy.
-struct Gift: Codable, Equatable {
+extension Gift {
     enum Outcome: Equatable { case added, wrong, used, alreadyLifetime }
-
-    var isLifetime = false
-    var until: Date?
-    /// Dấu vân tay các mã đã dùng trên máy này.
-    var used: [String] = []
-
-    func isActive(at date: Date = .now) -> Bool { isLifetime || (until ?? .distantPast) > date }
 
     /// Mã một năm cộng dồn vào hạn còn lại.
     mutating func redeem(_ text: String, kind: GiftCode?, at date: Date = .now) -> Outcome {
@@ -159,3 +162,4 @@ struct Gift: Codable, Equatable {
         return .added
     }
 }
+#endif
