@@ -3,15 +3,16 @@ import SwiftUI
 
 extension View {
     /// Bản thử nội bộ nhận mã tặng của Pums. Bản App Store mở bảng nhập mã của Apple.
-    @ViewBuilder func redeemCode(isPresented: Binding<Bool>) -> some View {
-        if AppInfo.usesGiftCodes {
-            sheet(isPresented: isPresented) { RedeemView().presentationDetents([.medium, .large]).presentationBackground(.back) }
-        } else {
-            offerCodeRedemption(isPresented: isPresented) { _ in Task { await Pro.shared.refresh() } }
-        }
+    func redeemCode(isPresented: Binding<Bool>) -> some View {
+        #if GIFT_CODES
+        sheet(isPresented: isPresented) { RedeemView().presentationDetents([.medium, .large]).presentationBackground(.back) }
+        #else
+        offerCodeRedemption(isPresented: isPresented) { _ in Task { await Pro.shared.refresh() } }
+        #endif
     }
 }
 
+#if GIFT_CODES
 private struct RedeemView: View {
     @Environment(Pro.self) private var pro
     @Environment(\.dismiss) private var dismiss
@@ -140,3 +141,4 @@ private struct CodeField: UIViewRepresentable {
         if field.text != text { field.text = text }
     }
 }
+#endif

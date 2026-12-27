@@ -58,6 +58,7 @@ final class Pro {
         return gift.until.map { String(localized: "Đến \($0.formatted(date: .abbreviated, time: .omitted))") }
     }
 
+    #if GIFT_CODES
     func redeem(_ code: String) async -> Gift.Outcome {
         var kind = GiftCode.find(code)
         #if DEBUG
@@ -71,6 +72,7 @@ final class Pro {
         }
         return outcome
     }
+    #endif
 
     func buy(_ product: Product) async {
         problem = nil

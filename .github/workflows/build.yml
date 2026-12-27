@@ -24,6 +24,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E 'error:|warning:|ARCHIVE' | sort -u
           ls Pums.xcarchive/Products/Applications/Pums.app Pums.xcarchive/Products/Applications/Pums.app/PlugIns
           test -f Pums.xcarchive/Products/Applications/Pums.app/PrivacyInfo.xcprivacy
+          # Bản nộp App Store không được chứa mã tặng.
+          if grep -rq 00ab0a833922a65d2a589216002ab9648f8b420ae855de239612741ca3e6136d Pums.xcarchive/Products/Applications/Pums.app; then echo "Mã tặng còn trong bản phát hành"; exit 1; fi
   build:
     # Chia bài thử cho nhiều máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
     name: build (${{ matrix.nhom }})
