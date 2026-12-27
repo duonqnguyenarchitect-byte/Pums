@@ -492,6 +492,15 @@ struct EditorView: View {
         }
     }
 
+    /// Máy chậm thì trang chưa hiện xong sau một nhịp, SwiftUI bỏ qua lần đặt con trỏ, nên thử lại vài lần.
+    private func focusTitle() async {
+        for _ in 0..<5 {
+            try? await Task.sleep(for: .milliseconds(450))
+            guard !controller.isEditing, !titleFocused, sheet == nil else { return }
+            titleFocused = true
+        }
+    }
+
     private func start() {
         // Lắc máy vốn là hoàn tác của iOS; ở đây lắc để khoá, hoàn tác vẫn còn cử chỉ vuốt ba ngón.
         UIApplication.shared.applicationSupportsShakeToEdit = !shakeLocks
@@ -499,7 +508,7 @@ struct EditorView: View {
         SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
         original = note.fingerprint
         switch router.takeCapture(for: note.id) {
-        case .write: Task { try? await Task.sleep(for: .milliseconds(450)); if !controller.isEditing { titleFocused = true } }
+        case .write: Task { await focusTitle() }
         case .speak: sheet = .speak
         case .scan: sheet = .scan
         case .draw: sheet = .draw

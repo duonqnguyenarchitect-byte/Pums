@@ -31,6 +31,8 @@ jobs:
     name: build (${{ matrix.nhom }})
     strategy:
       fail-fast: false
+      # Tài khoản chỉ chạy được năm máy Mac cùng lúc. Xếp hàng quá lâu thì GitHub tự huỷ, nên chỉ xin thêm máy khi đã có máy rảnh.
+      max-parallel: 3
       matrix:
         include:
           - { nhom: gap, bai: test3FoldNote test3FoldWithButtons, phim: true }
