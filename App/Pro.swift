@@ -108,6 +108,7 @@ struct ProView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var textSize
+    @ScaledMetric private var iconWidth = 28.0
     @State private var opened = false
     @State private var choice: String?
     @State private var isBuying = false
@@ -135,20 +136,21 @@ struct ProView: View {
                 }
                 GeometryReader { page in
                     ScrollView {
-                        VStack(spacing: 18) {
+                        VStack(spacing: 14) {
                             Spacer(minLength: 0)
                             if !isShort {
-                                fan(height: area.size.height < 900 ? 88 : 134)
+                                fan(height: area.size.height < 900 ? 70 : 134)
                                 title.font(.largeTitle.bold())
                             }
-                            VStack(alignment: .leading, spacing: 14) {
+                            VStack(alignment: .leading, spacing: isShort ? 8 : 10) {
                                 ForEach(gains, id: \.symbol) { gain in
                                     HStack(spacing: 14) {
-                                        Image(systemName: gain.symbol).font(.headline).frame(width: 28).accessibilityHidden(true)
+                                        Image(systemName: gain.symbol).fontWeight(.semibold).frame(width: iconWidth).accessibilityHidden(true)
                                         Text(gain.text)
                                     }
                                 }
                             }
+                            .font(isShort ? .subheadline : .body)
                             .frame(maxWidth: 460, alignment: .leading)
                             Spacer(minLength: 0)
                             if !isPinned { actions }
