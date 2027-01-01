@@ -63,8 +63,16 @@ final class TourTests: XCTestCase {
 
     /// Intro đang mờ dần thì phần tử đã có nhưng cú chạm chưa tới được.
     private func waitHittable(_ element: XCUIElement, line: UInt = #line) {
-        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == YES"), object: element)
-        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: 30), .completed, "Chưa bấm được: \(element)", line: line)
+        // Hỏi isHittable khi khung còn rỗng hoặc ngoài màn hình thì XCTest báo lỗi luôn, nên xem khung trước.
+        let limit = Date.now.addingTimeInterval(30)
+        while Date.now < limit {
+            if element.exists {
+                let frame = element.frame
+                if !frame.isEmpty, app.frame.intersects(frame), element.isHittable { return }
+            }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTFail("Chưa bấm được: \(element)", line: line)
     }
 
     /// Trang mới tự đặt con trỏ vào tiêu đề sau một nhịp. Đợi xong mới bấm tiếp, để bàn phím không đóng mất bảng chọn.
