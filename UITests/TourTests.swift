@@ -68,9 +68,13 @@ final class TourTests: XCTestCase {
     }
 
     /// Trang mới tự đặt con trỏ vào tiêu đề sau một nhịp. Đợi xong mới bấm tiếp, để bàn phím không đóng mất bảng chọn.
-    private func waitTitleFocus() {
-        let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: app.textFields.firstMatch)
-        XCTAssertEqual(XCTWaiter().wait(for: [focused], timeout: 20), .completed)
+    private func waitTitleFocus(line: UInt = #line) {
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30), "Trang viết chưa mở", line: line)
+        let title = app.textFields.firstMatch
+        let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)
+        let result = XCTWaiter().wait(for: [focused], timeout: 20)
+        // Máy GitHub không cho xem ảnh ngay, nên ghi luôn trạng thái vào lỗi.
+        XCTAssertEqual(result, .completed, "Tiêu đề chưa có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(app.keyboards.count), ô đang gõ \(app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == YES")).count)", line: line)
     }
 
     private func openSample() {
