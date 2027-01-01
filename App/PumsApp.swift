@@ -180,11 +180,16 @@ final class Router {
         path = linked ? path + [note.id] : [note.id]
     }
 
+    /// Riêng `.write` còn giữ lại tới khi tiêu đề có con trỏ: máy chậm có thể dựng lại trang, trang cũ lấy mất yêu cầu thì trang mới không có bàn phím.
     func takeCapture(for id: UUID) -> CaptureMode? {
-        guard capture?.note == id else { return nil }
-        defer { capture = nil }
-        return capture?.mode
+        guard let capture, capture.note == id, capture.mode != .write else { return nil }
+        self.capture = nil
+        return capture.mode
     }
+
+    func wantsTitle(_ id: UUID) -> Bool { capture?.note == id && capture?.mode == .write }
+
+    func titleDone(_ id: UUID) { if wantsTitle(id) { capture = nil } }
 }
 
 /// "Ghi vào Pums" cho Siri và Phím tắt, không cần mở app.

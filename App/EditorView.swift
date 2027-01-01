@@ -104,6 +104,7 @@ struct EditorView: View {
         .sheet(item: $sheet) { panel($0).presentationBackground(.back) }
         .onAppear(perform: start)
         .onDisappear(perform: close)
+        .task { await focusTitle() }
         .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false; justLocked = false } }
         .onChange(of: note.body) { note.updated = .now }
         .onChange(of: note.title) { note.updated = .now }
@@ -492,19 +493,32 @@ struct EditorView: View {
         }
     }
 
-    /// Máy chậm (nhất là lần đầu mở bàn phím) thì SwiftUI có thể bỏ qua lần đặt con trỏ mà `titleFocused` vẫn là true.
-    /// Vì vậy hỏi thẳng UIKit xem đã có ô nào nhận chữ chưa; chưa có thì đặt lại, tối đa khoảng mười giây.
+    /// Trang mới đặt sẵn con trỏ vào tiêu đề. SwiftUI có thể bỏ qua lần đặt mà `titleFocused` vẫn là true,
+    /// nên hỏi thẳng UIKit xem đã có ô nào nhận chữ chưa; chưa có thì đặt lại, tối đa khoảng mười giây.
+    /// Trang bị dựng lại giữa chừng thì việc này dừng, và trang mới làm tiếp.
     private func focusTitle() async {
+        guard router.wantsTitle(note.id) else { return }
+        var seen = 0
         for _ in 0..<12 {
             try? await Task.sleep(for: .milliseconds(450))
-            guard !controller.isEditing, sheet == nil, router.sheet == nil, router.path.last == note.id, !Self.isTyping else { return }
+            if Task.isCancelled { return }
+            guard !controller.isEditing, sheet == nil, router.sheet == nil, router.path.last == note.id else { break }
+            // Thấy con trỏ hai lần liền mới coi là xong, phòng khi trang sắp bị dựng lại.
+            if Self.isTyping {
+                seen += 1
+                if seen == 2 { break }
+                continue
+            }
+            seen = 0
             if titleFocused {
                 titleFocused = false
                 try? await Task.sleep(for: .milliseconds(350))
-                guard !controller.isEditing, sheet == nil, !Self.isTyping else { return }
+                if Task.isCancelled { return }
+                guard !controller.isEditing, sheet == nil, !Self.isTyping else { break }
             }
             titleFocused = true
         }
+        router.titleDone(note.id)
     }
 
     private static var isTyping: Bool {
@@ -520,16 +534,16 @@ struct EditorView: View {
         SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
         original = note.fingerprint
         switch router.takeCapture(for: note.id) {
-        case .write: Task { await focusTitle() }
         case .speak: sheet = .speak
         case .scan: sheet = .scan
         case .draw: sheet = .draw
         case .file: sheet = .file
-        case nil: break
+        case .write, nil: break
         }
     }
 
     private func close() {
+        if !router.path.contains(note.id) { router.titleDone(note.id) }
         UIApplication.shared.applicationSupportsShakeToEdit = true
         if note.fingerprint != original { SharedStore.shared.learn { $0.worked() } }
         // Khi mở một liên kết, trang này vẫn nằm trong đường dẫn.
