@@ -3,12 +3,14 @@ import XCTest
 /// Bấm qua các màn chính như người dùng thật và chụp lại từng bước.
 final class TourTests: XCTestCase {
     private var app: XCUIApplication!
+    private let logFile = FileManager.default.temporaryDirectory.appendingPathComponent("log.txt")
 
     override func setUp() { continueAfterFailure = false }
 
     private func launch(welcomed: Bool = true, samples: Bool = true, language: String = "vi", file: URL? = nil, unlocks: Bool = false, adviser: Bool = false, photo: URL? = nil, theme: String? = nil, voice: String? = nil, pro: Bool = false, hint: Bool = false, charts: Bool = false, chartStyle: String? = nil) {
         app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        try? "".write(to: logFile, atomically: true, encoding: .utf8)
+        app.launchArguments = ["-testLog", logFile.path, "-AppleLanguages", "(\(language))", "-AppleLocale", language]
         if unlocks { app.launchArguments += ["-testUnlocks", "YES"] }
         if adviser { app.launchArguments += ["-testAdviser", "YES"] }
         if let voice { app.launchArguments += ["-testVoice", voice] }
@@ -81,12 +83,12 @@ final class TourTests: XCTestCase {
         let title = app.textFields.firstMatch
         let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)
         // Lần đầu trên máy ảo vừa khởi động, bàn phím có thể nạp rất lâu.
-        if XCTWaiter().wait(for: [focused], timeout: 60) == .completed { return }
+        if XCTWaiter().wait(for: [focused], timeout: 60) == .completed { print("x.swift:1: error: OKLOG \((try? String(contentsOf: logFile, encoding: .utf8)) ?? "-")"); return }
         // Máy GitHub không cho xem ảnh ngay, nên ghi luôn trạng thái vào lỗi: chạm tay mà cũng không có con trỏ thì là bàn phím của máy ảo.
         let keyboards = app.keyboards.count
         title.tap()
         let byHand = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)], timeout: 20) == .completed
-        XCTFail("Tiêu đề chưa tự có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(keyboards), chạm tay thì có con trỏ \(byHand)", line: line)
+        XCTFail("Tiêu đề chưa tự có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(keyboards), chạm tay thì có con trỏ \(byHand) LOG \((try? String(contentsOf: logFile, encoding: .utf8)) ?? "-")", line: line)
     }
 
     private func openSample() {

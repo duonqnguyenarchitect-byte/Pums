@@ -497,10 +497,12 @@ struct EditorView: View {
     /// nên hỏi thẳng UIKit xem đã có ô nào nhận chữ chưa; chưa có thì đặt lại, tối đa khoảng mười giây.
     /// Trang bị dựng lại giữa chừng thì việc này dừng, và trang mới làm tiếp.
     private func focusTitle() async {
+        Self.log("task wants=\(router.wantsTitle(note.id))")
         guard router.wantsTitle(note.id) else { return }
         var seen = 0
         for _ in 0..<12 {
             try? await Task.sleep(for: .milliseconds(450))
+            Self.log("vong huy=\(Task.isCancelled) typing=\(Self.isTyping) flag=\(titleFocused) edit=\(controller.isEditing) sheet=\(sheet != nil) rs=\(router.sheet != nil) path=\(router.path.last == note.id) app=\(UIApplication.shared.applicationState.rawValue)")
             if Task.isCancelled { return }
             guard !controller.isEditing, sheet == nil, router.sheet == nil, router.path.last == note.id else { break }
             // Thấy con trỏ hai lần liền mới coi là xong, phòng khi trang sắp bị dựng lại.
@@ -521,6 +523,12 @@ struct EditorView: View {
         router.titleDone(note.id)
     }
 
+    static func log(_ text: String) {
+        guard let path = UserDefaults.standard.string(forKey: "testLog") else { return }
+        let old = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+        try? (old + "\(Int(Date.now.timeIntervalSince1970 * 10) % 100000) " + text + " | ").write(toFile: path, atomically: true, encoding: .utf8)
+    }
+
     private static var isTyping: Bool {
         func search(_ view: UIView) -> Bool { (view.isFirstResponder && view is UITextInput) || view.subviews.contains(where: search) }
         let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
@@ -528,6 +536,7 @@ struct EditorView: View {
     }
 
     private func start() {
+        Self.log("start")
         // Lắc máy vốn là hoàn tác của iOS; ở đây lắc để khoá, hoàn tác vẫn còn cử chỉ vuốt ba ngón.
         UIApplication.shared.applicationSupportsShakeToEdit = !shakeLocks
         let tags = note.locked ? [] : NoteText.tags(in: note.body)
@@ -543,6 +552,7 @@ struct EditorView: View {
     }
 
     private func close() {
+        Self.log("close")
         if !router.path.contains(note.id) { router.titleDone(note.id) }
         UIApplication.shared.applicationSupportsShakeToEdit = true
         if note.fingerprint != original { SharedStore.shared.learn { $0.worked() } }

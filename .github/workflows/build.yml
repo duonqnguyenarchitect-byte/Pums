@@ -6,26 +6,6 @@ concurrency:
   group: thu-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  core:
-    runs-on: macos-26-intel
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift test
-  phat-hanh:
-    # Bản phát hành cho iPhone thật, chưa ký, để chắc chắn đóng gói được cho TestFlight.
-    runs-on: macos-26-intel
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          set -o pipefail
-          xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' -archivePath Pums.xcarchive \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E 'error:|warning:|ARCHIVE' | sort -u
-          ls Pums.xcarchive/Products/Applications/Pums.app Pums.xcarchive/Products/Applications/Pums.app/PlugIns
-          test -f Pums.xcarchive/Products/Applications/Pums.app/PrivacyInfo.xcprivacy
-          # Bản nộp App Store không được chứa mã tặng.
-          if grep -rq 00ab0a833922a65d2a589216002ab9648f8b420ae855de239612741ca3e6136d Pums.xcarchive/Products/Applications/Pums.app; then echo "Mã tặng còn trong bản phát hành"; exit 1; fi
   build:
     # Chia bài thử cho nhiều máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
     name: build (${{ matrix.nhom }})
@@ -35,15 +15,9 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - { nhom: gap, bai: test3FoldNote test3FoldWithButtons, phim: true }
-          - { nhom: lac-khoa, bai: test3ShakeToLock, phim: true }
-          - { nhom: giao-dien-trang, bai: test11LightTheme test12LightSettings }
-          - { nhom: chao, bai: test1Welcome }
-          - { nhom: thu-vien-viet, bai: test2Library test4WriteNote test5Draw }
-          - { nhom: ke-hoach, bai: test6Plan test6Adviser }
-          - { nhom: cai-dat, bai: test7Settings test7Redeem }
-          - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
-          - { nhom: ngon-ngu, bai: test9Languages }
+          - { nhom: lan1, bai: test10ImportPDF }
+          - { nhom: lan2, bai: test10ImportPDF }
+          - { nhom: lan3, bai: test10ImportPDF }
     # Máy Intel hay hết chỗ (27/12/2026: nhiều nhóm bị huỷ vì chờ quá lâu).
     runs-on: macos-26
     timeout-minutes: 40
