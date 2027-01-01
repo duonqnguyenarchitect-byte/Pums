@@ -492,27 +492,6 @@ struct EditorView: View {
         }
     }
 
-    /// Máy chậm (nhất là lần đầu mở bàn phím) thì SwiftUI có thể bỏ qua lần đặt con trỏ mà `titleFocused` vẫn là true.
-    /// Vì vậy hỏi thẳng UIKit xem đã có ô nào nhận chữ chưa; chưa có thì đặt lại, tối đa khoảng mười giây.
-    private func focusTitle() async {
-        for _ in 0..<12 {
-            try? await Task.sleep(for: .milliseconds(450))
-            guard !controller.isEditing, sheet == nil, router.sheet == nil, router.path.last == note.id, !Self.isTyping else { return }
-            if titleFocused {
-                titleFocused = false
-                try? await Task.sleep(for: .milliseconds(350))
-                guard !controller.isEditing, sheet == nil, !Self.isTyping else { return }
-            }
-            titleFocused = true
-        }
-    }
-
-    private static var isTyping: Bool {
-        func search(_ view: UIView) -> Bool { (view.isFirstResponder && view is UITextInput) || view.subviews.contains(where: search) }
-        let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
-        return window.map(search) ?? false
-    }
-
     private func start() {
         // Lắc máy vốn là hoàn tác của iOS; ở đây lắc để khoá, hoàn tác vẫn còn cử chỉ vuốt ba ngón.
         UIApplication.shared.applicationSupportsShakeToEdit = !shakeLocks
@@ -520,7 +499,7 @@ struct EditorView: View {
         SharedStore.shared.learn { $0.opened(note: note.id, tags: tags) }
         original = note.fingerprint
         switch router.takeCapture(for: note.id) {
-        case .write: Task { await focusTitle() }
+        case .write: Task { try? await Task.sleep(for: .milliseconds(450)); if !controller.isEditing { titleFocused = true } }
         case .speak: sheet = .speak
         case .scan: sheet = .scan
         case .draw: sheet = .draw

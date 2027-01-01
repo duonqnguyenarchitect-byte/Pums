@@ -63,8 +63,16 @@ final class TourTests: XCTestCase {
 
     /// Intro đang mờ dần thì phần tử đã có nhưng cú chạm chưa tới được.
     private func waitHittable(_ element: XCUIElement, line: UInt = #line) {
-        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == YES"), object: element)
-        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: 30), .completed, "Chưa bấm được: \(element)", line: line)
+        // Hỏi isHittable khi khung còn rỗng hoặc ngoài màn hình thì XCTest báo lỗi luôn, nên xem khung trước.
+        let limit = Date.now.addingTimeInterval(30)
+        while Date.now < limit {
+            if element.exists {
+                let frame = element.frame
+                if !frame.isEmpty, app.frame.intersects(frame), element.isHittable { return }
+            }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTFail("Chưa bấm được: \(element)", line: line)
     }
 
     /// Trang mới tự đặt con trỏ vào tiêu đề sau một nhịp. Đợi xong mới bấm tiếp, để bàn phím không đóng mất bảng chọn.
@@ -72,13 +80,8 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30), "Trang viết chưa mở", line: line)
         let title = app.textFields.firstMatch
         let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)
-        // Lần đầu trên máy ảo vừa khởi động, bàn phím có thể nạp rất lâu.
-        if XCTWaiter().wait(for: [focused], timeout: 60) == .completed { return }
-        // Máy GitHub không cho xem ảnh ngay, nên ghi luôn trạng thái vào lỗi: chạm tay mà cũng không có con trỏ thì là bàn phím của máy ảo.
-        let keyboards = app.keyboards.count
-        title.tap()
-        let byHand = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)], timeout: 20) == .completed
-        XCTFail("Tiêu đề chưa tự có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(keyboards), chạm tay thì có con trỏ \(byHand)", line: line)
+        // Trang mở ra mà không có con trỏ thường là đã bấm nhầm vào một ghi chú có sẵn, nên ghi luôn tiêu đề vào lỗi.
+        XCTAssertEqual(XCTWaiter().wait(for: [focused], timeout: 30), .completed, "Tiêu đề chưa có con trỏ, đang mở: \(title.value ?? "-")", line: line)
     }
 
     private func openSample() {
@@ -534,6 +537,9 @@ final class TourTests: XCTestCase {
             expectLevel("Ý chính", within: 60)
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "45 ngay")).firstMatch.waitForExistence(timeout: 10), "Không thấy chữ của tệp: \(name)")
             shot("26-nhap-\(name)", after: 2)
+            // Về thư viện để ghi chú được lưu đủ. Tắt app ngay thì thẻ còn trống, mang tên "Ghi chú mới" y như nút tạo, và lần sau bấm nhầm vào nó.
+            goBack()
+            find(app.buttons, name)
             app.terminate()
         }
     }
