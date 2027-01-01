@@ -58,11 +58,10 @@ final class Note {
 enum AppInfo {
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Pums"
     static let usesCloud = Bundle.main.object(forInfoDictionaryKey: "PumsCloud") as? String == "YES"
-    static let usesGiftCodes = Bundle.main.object(forInfoDictionaryKey: "PumsGiftCodes") as? String == "YES"
     static let cloudContainer = Bundle.main.object(forInfoDictionaryKey: "PumsCloudContainer") as? String ?? ""
     /// Apple bắt buộc có hai liên kết này ở nơi bán gói đăng ký. Điều khoản là bản chuẩn của Apple.
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    static let privacy = URL(string: "https://github.com/duonqnguyenarchitect-byte/Pums/blob/main/PRIVACY.md")!
+    static let privacy = URL(string: "https://pums.pages.dev/privacy")!
 }
 
 @MainActor

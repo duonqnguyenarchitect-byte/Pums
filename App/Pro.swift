@@ -58,6 +58,7 @@ final class Pro {
         return gift.until.map { String(localized: "Đến \($0.formatted(date: .abbreviated, time: .omitted))") }
     }
 
+    #if GIFT_CODES
     func redeem(_ code: String) async -> Gift.Outcome {
         var kind = GiftCode.find(code)
         #if DEBUG
@@ -71,6 +72,7 @@ final class Pro {
         }
         return outcome
     }
+    #endif
 
     func buy(_ product: Product) async {
         problem = nil
@@ -105,58 +107,95 @@ struct ProView: View {
     @Environment(Pro.self) private var pro
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ScaledMetric private var iconWidth = 28.0
     @State private var opened = false
     @State private var choice: String?
     @State private var isBuying = false
     @State private var showsCode = false
 
     private let papers: [Paper] = [.lam, .luc, .vang, .cam]
+    private let gains: [(symbol: String, text: LocalizedStringKey)] = [
+        ("text.magnifyingglass", "Đọc sâu: AI tổng hợp từ nhiều ghi chú"),
+        ("chart.bar.xaxis", "Biểu đồ màu, trên widget và xuất thành ảnh"),
+        ("swatchpalette", "Giấy màu cho từng ghi chú"),
+        ("square.on.square.dashed", "Kiểu widget do chính bạn thiết kế"),
+    ]
 
     var body: some View {
-        VStack(spacing: 22) {
-            HStack {
-                Spacer()
-                Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
-            }
-            // Màn nhỏ hoặc xoay ngang thì cuộn, nút Đóng luôn ở trên.
-            GeometryReader { area in
-                ScrollView {
-                    VStack(spacing: 22) {
-                        Spacer(minLength: 0)
-                        // Bốn tờ giấy màu xoè ra như quạt.
-                        ZStack {
-                            ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
-                                SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: 16)
-                                    .frame(width: 128, height: 172)
-                                    .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
-                                    .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
-                            }
-                        }
-                        .padding(.bottom, 12)
-                        .accessibilityHidden(true)
-                        .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
-
-                        Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro").font(.largeTitle.bold())
-                        Text("Giấy màu, widget do bạn thiết kế, biểu đồ màu, biểu đồ trên widget, xuất ảnh biểu đồ, và AI đọc sâu qua nhiều ghi chú.")
-                            .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                        Spacer(minLength: 0)
-                        if pro.isActive {
-                            Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
-                        } else {
-                            offers
-                        }
-                    }
-                    .frame(maxWidth: .infinity, minHeight: area.size.height)
+        GeometryReader { area in
+            // iPhone SE: bỏ hình trang trí, tên nằm cùng hàng nút Đóng, để thấy đủ quyền lợi và giá.
+            let isShort = area.size.height < 700
+            // Xoay ngang hoặc chữ rất to thì phần giá chiếm hết màn, nên để cuộn chung.
+            let isPinned = area.size.height >= 520 && !textSize.isAccessibilitySize
+            VStack(spacing: 14) {
+                HStack {
+                    if isShort { title.font(.title.bold()) }
+                    Spacer()
+                    Button("Đóng", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly).buttonStyle(.glass)
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollClipDisabled()
+                GeometryReader { page in
+                    ScrollView {
+                        VStack(spacing: 14) {
+                            Spacer(minLength: 0)
+                            if !isShort {
+                                fan(height: area.size.height < 900 ? 70 : 134)
+                                title.font(.largeTitle.bold())
+                            }
+                            VStack(alignment: .leading, spacing: isShort ? 8 : 10) {
+                                ForEach(gains, id: \.symbol) { gain in
+                                    HStack(spacing: 14) {
+                                        Image(systemName: gain.symbol).fontWeight(.semibold).frame(width: iconWidth).accessibilityHidden(true)
+                                        Text(gain.text)
+                                    }
+                                }
+                            }
+                            .font(isShort ? .subheadline : .body)
+                            .frame(maxWidth: 460, alignment: .leading)
+                            Spacer(minLength: 0)
+                            if !isPinned { actions }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: page.size.height)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                }
+                // Giá và nút mua luôn ở trong tầm mắt.
+                if isPinned { actions }
             }
+            .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 12)
         }
-        .padding(24)
         .background(.back)
         .presentationDragIndicator(.visible)
         .task { if pro.products.isEmpty { await pro.load() } }
         .redeemCode(isPresented: $showsCode)
+    }
+
+    private var title: Text { Text(pro.isActive ? "Bạn đang dùng Pro" : "\(AppInfo.name) Pro") }
+
+    /// Bốn tờ giấy màu xoè ra như quạt.
+    private func fan(height: Double) -> some View {
+        ZStack {
+            ForEach(Array(papers.enumerated()), id: \.offset) { index, paper in
+                SheetBackground(paper: paper, pinned: index == papers.count - 1, radius: height * 0.12)
+                    .frame(width: height * 0.75, height: height)
+                    .rotationEffect(.degrees(opened ? Double(index) * 17 - 25 : 0), anchor: .bottom)
+                    .shadow(color: .black.opacity(0.35), radius: 8, x: -3)
+            }
+        }
+        .padding(.top, 8).padding(.bottom, 10)
+        .accessibilityHidden(true)
+        .onAppear { withAnimation(reduceMotion ? nil : .spring(duration: 0.9, bounce: 0.35).delay(0.2)) { opened = true } }
+    }
+
+    private var actions: some View {
+        VStack(spacing: 12) {
+            if pro.isActive {
+                Button("Xong") { dismiss() }.buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge)
+            } else {
+                offers
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder private var offers: some View {
@@ -164,18 +203,22 @@ struct ProView: View {
             Text("Chưa tải được giá từ App Store.").foregroundStyle(.secondary)
             Button("Tải lại") { Task { await pro.load() } }.buttonStyle(.glass).controlSize(.large)
         } else {
-            let selected = pro.products.first { $0.id == choice } ?? pro.products[0]
+            // Chọn sẵn gói mua một lần; thiếu gói đó thì lấy gói đầu tiên tải được.
+            let selected = pro.products.first { $0.id == choice ?? Pro.lifetime } ?? pro.products[0]
             VStack(spacing: 10) {
                 ForEach(pro.products) { product in
                     let isOn = product.id == selected.id
                     Button { withAnimation(.snappy) { choice = product.id } } label: {
                         HStack {
-                            Text(product.id == Pro.lifetime ? "Mua một lần" : "Theo năm").font(.headline)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(product.id == Pro.lifetime ? "Mua một lần" : "Theo năm").font(.headline)
+                                Text(product.id == Pro.lifetime ? "Trả một lần, dùng mãi" : "Tự gia hạn mỗi năm").font(.footnote).opacity(0.7)
+                            }
                             Spacer()
                             Text(product.displayPrice).font(.headline).monospacedDigit()
                         }
                         .foregroundStyle(isOn ? .back : .fore)
-                        .padding(18)
+                        .padding(.horizontal, 18).padding(.vertical, 13)
                         .background(isOn ? AnyShapeStyle(.fore) : AnyShapeStyle(.card), in: .rect(cornerRadius: 18))
                         .contentShape(.rect)
                     }
@@ -188,7 +231,7 @@ struct ProView: View {
             } label: {
                 Text(selected.id == Pro.lifetime ? "Mua Pro" : "Đăng ký Pro").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glass).controlSize(.extraLarge).disabled(isBuying)
+            .buttonStyle(.glassProminent).tint(.fore).foregroundStyle(.back).controlSize(.extraLarge).disabled(isBuying)
             if selected.id == Pro.yearly {
                 Text("Tự gia hạn mỗi năm. Huỷ bất cứ lúc nào trong Cài đặt.").font(.footnote).foregroundStyle(.secondary)
             }

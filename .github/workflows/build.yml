@@ -24,11 +24,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E 'error:|warning:|ARCHIVE' | sort -u
           ls Pums.xcarchive/Products/Applications/Pums.app Pums.xcarchive/Products/Applications/Pums.app/PlugIns
           test -f Pums.xcarchive/Products/Applications/Pums.app/PrivacyInfo.xcprivacy
+          # Bản nộp App Store không được chứa mã tặng.
+          if grep -rq 00ab0a833922a65d2a589216002ab9648f8b420ae855de239612741ca3e6136d Pums.xcarchive/Products/Applications/Pums.app; then echo "Mã tặng còn trong bản phát hành"; exit 1; fi
   build:
     # Chia bài thử cho nhiều máy chạy cùng lúc. Chỉ quay phim ở nhóm có chuyển động chính, vì quay làm máy chậm hẳn.
     name: build (${{ matrix.nhom }})
     strategy:
       fail-fast: false
+      # Tài khoản chỉ chạy được năm máy Mac cùng lúc. Xếp hàng quá lâu thì GitHub tự huỷ, nên chỉ xin thêm máy khi đã có máy rảnh.
+      max-parallel: 3
       matrix:
         include:
           - { nhom: gap, bai: test3FoldNote test3FoldWithButtons, phim: true }
@@ -40,7 +44,8 @@ jobs:
           - { nhom: cai-dat, bai: test7Settings test7Redeem }
           - { nhom: anh-tep, bai: test8Photo test10ImportPDF }
           - { nhom: ngon-ngu, bai: test9Languages }
-    runs-on: macos-26-intel
+    # Máy Intel hay hết chỗ (27/12/2026: nhiều nhóm bị huỷ vì chờ quá lâu).
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +64,12 @@ jobs:
           set -o pipefail
           xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM"
           xcrun simctl addmedia "$SIM" UITests/anh-mau.png
+          # Máy ảo vừa khởi động còn lập chỉ mục ngầm, làm mọi thứ chậm tới mức hết giờ. Đợi máy rảnh, tối đa bốn phút.
+          for LAN in $(seq 24); do
+            TAI=$(sysctl -n vm.loadavg | awk '{print $2}'); echo "Tải máy: $TAI"
+            if awk -v t="$TAI" -v n="$(sysctl -n hw.ncpu)" 'BEGIN { exit !(t < n * 1.5) }'; then break; fi
+            sleep 10
+          done
           if [ "${{ matrix.phim }}" = true ]; then
             xcrun simctl io "$SIM" recordVideo --codec h264 --force quay.mp4 & QUAY=$!
             trap 'kill -INT $QUAY; wait $QUAY || true' EXIT
@@ -69,8 +80,14 @@ jobs:
             xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build "${CHON[@]}" \
               -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
           }
-          # Chỉ thử lại khi máy ảo chưa sẵn sàng nên chưa bài nào được chạy. Bài hỏng thật thì vẫn báo hỏng.
-          thu || { ! grep -q "Test Case.*started" test.log && grep -q "failed to initialize for UI testing" test.log && echo "Máy ảo chưa sẵn sàng, thử lại" && thu; }
+          # Chỉ thử lại một lần khi lỗi là của máy ảo: chưa bài nào được chạy, hoặc mọi lỗi đều là hết giờ chụp màn hình / hỏi máy ảo.
+          # Bài hỏng thật thì vẫn báo hỏng.
+          loi_may_ao() {
+            if ! grep -q "Test Case.*started" test.log; then grep -q "failed to initialize for UI testing" test.log; return; fi
+            grep -E "\.swift:[0-9]+: error:" test.log > loi.txt || return 1
+            ! grep -qvE "Timed out while requesting screenshot|Timed out while evaluating UI query|kAXErrorIPCTimeout" loi.txt
+          }
+          thu || { loi_may_ao && echo "Lỗi của máy ảo, thử lại một lần" && thu; }
       - name: Lấy ảnh
         if: always()
         run: xcrun xcresulttool export attachments --path ket-qua.xcresult --output-path shots

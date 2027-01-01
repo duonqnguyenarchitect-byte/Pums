@@ -1,7 +1,20 @@
 import LocalAuthentication
+import StoreKit
 import SwiftData
 import SwiftUI
 import UserNotifications
+
+/// Lúc hợp để xin đánh giá: ngày thứ ba, rồi ngày thứ hai mươi, mà người dùng có gấp ghi chú. Apple tự giới hạn số lần bảng này hiện ra.
+private enum ReviewMoment {
+    static func isDue(now: Date = .now, store: UserDefaults = .standard) -> Bool {
+        let last = store.object(forKey: "lastFoldDay") as? Date
+        if let last, Calendar.current.isDate(last, inSameDayAs: now) { return false }
+        let days = store.integer(forKey: "foldDays") + 1
+        store.set(now, forKey: "lastFoldDay")
+        store.set(days, forKey: "foldDays")
+        return days == 3 || days == 20
+    }
+}
 
 struct EditorView: View {
     @Bindable var note: Note
@@ -31,6 +44,7 @@ struct EditorView: View {
     /// Đã biết tóm tắt nằm ở đâu, qua gợi ý hoặc tự gấp.
     @AppStorage("knowsSummary") private var knowsSummary = false
     @Environment(Pro.self) private var pro
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(ChartStyle.key) private var chartStyle = ChartStyle.mono
     /// Có khi nội dung đủ số liệu để vẽ. Đọc bằng mã, không qua AI.
     @State private var chart: NoteChart?
@@ -291,7 +305,15 @@ struct EditorView: View {
         } completion: {
             level = target
             page = nil
+            if target != .open, ReviewMoment.isDue() { Task { await askForReview() } }
         }
+    }
+
+    /// Đợi người dùng đọc xong bản tóm tắt. Đã mở bài ra lại hay đang mở bảng khác thì thôi, không chen ngang.
+    private func askForReview() async {
+        try? await Task.sleep(for: .seconds(4))
+        guard level != .open, sheet == nil, router.sheet == nil, router.path.last == note.id, phase == .active else { return }
+        requestReview()
     }
 
     // MARK: Thanh dưới
