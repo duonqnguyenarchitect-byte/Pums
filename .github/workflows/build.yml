@@ -74,8 +74,14 @@ jobs:
             xcodebuild test-without-building -project Pums.xcodeproj -scheme Pums -destination "id=$SIM" -derivedDataPath build "${CHON[@]}" \
               -resultBundlePath ket-qua.xcresult 2>&1 | tee test.log | grep -E 'error:|Test Case|Executed|EXECUTE'
           }
-          # Chỉ thử lại khi máy ảo chưa sẵn sàng nên chưa bài nào được chạy. Bài hỏng thật thì vẫn báo hỏng.
-          thu || { ! grep -q "Test Case.*started" test.log && grep -q "failed to initialize for UI testing" test.log && echo "Máy ảo chưa sẵn sàng, thử lại" && thu; }
+          # Chỉ thử lại một lần khi lỗi là của máy ảo: chưa bài nào được chạy, hoặc mọi lỗi đều là hết giờ chụp màn hình / hỏi máy ảo.
+          # Bài hỏng thật thì vẫn báo hỏng.
+          loi_may_ao() {
+            if ! grep -q "Test Case.*started" test.log; then grep -q "failed to initialize for UI testing" test.log; return; fi
+            grep -E "\.swift:[0-9]+: error:" test.log > loi.txt || return 1
+            ! grep -qvE "Timed out while requesting screenshot|kAXErrorIPCTimeout" loi.txt
+          }
+          thu || { loi_may_ao && echo "Lỗi của máy ảo, thử lại một lần" && thu; }
       - name: Lấy ảnh
         if: always()
         run: xcrun xcresulttool export attachments --path ket-qua.xcresult --output-path shots
