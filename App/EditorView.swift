@@ -492,13 +492,25 @@ struct EditorView: View {
         }
     }
 
-    /// Máy chậm thì trang chưa hiện xong sau một nhịp, SwiftUI bỏ qua lần đặt con trỏ, nên thử lại vài lần.
+    /// Máy chậm (nhất là lần đầu mở bàn phím) thì SwiftUI có thể bỏ qua lần đặt con trỏ mà `titleFocused` vẫn là true.
+    /// Vì vậy hỏi thẳng UIKit xem đã có ô nào nhận chữ chưa; chưa có thì đặt lại, tối đa khoảng mười giây.
     private func focusTitle() async {
-        for _ in 0..<5 {
+        for _ in 0..<12 {
             try? await Task.sleep(for: .milliseconds(450))
-            guard !controller.isEditing, !titleFocused, sheet == nil else { return }
+            guard !controller.isEditing, sheet == nil, router.sheet == nil, router.path.last == note.id, !Self.isTyping else { return }
+            if titleFocused {
+                titleFocused = false
+                try? await Task.sleep(for: .milliseconds(350))
+                guard !controller.isEditing, sheet == nil, !Self.isTyping else { return }
+            }
             titleFocused = true
         }
+    }
+
+    private static var isTyping: Bool {
+        func search(_ view: UIView) -> Bool { (view.isFirstResponder && view is UITextInput) || view.subviews.contains(where: search) }
+        let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        return window.map(search) ?? false
     }
 
     private func start() {
