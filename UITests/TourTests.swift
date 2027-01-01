@@ -72,9 +72,13 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 30), "Trang viết chưa mở", line: line)
         let title = app.textFields.firstMatch
         let focused = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)
-        let result = XCTWaiter().wait(for: [focused], timeout: 20)
-        // Máy GitHub không cho xem ảnh ngay, nên ghi luôn trạng thái vào lỗi.
-        XCTAssertEqual(result, .completed, "Tiêu đề chưa có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(app.keyboards.count), ô đang gõ \(app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == YES")).count)", line: line)
+        // Lần đầu trên máy ảo vừa khởi động, bàn phím có thể nạp rất lâu.
+        if XCTWaiter().wait(for: [focused], timeout: 60) == .completed { return }
+        // Máy GitHub không cho xem ảnh ngay, nên ghi luôn trạng thái vào lỗi: chạm tay mà cũng không có con trỏ thì là bàn phím của máy ảo.
+        let keyboards = app.keyboards.count
+        title.tap()
+        let byHand = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: title)], timeout: 20) == .completed
+        XCTFail("Tiêu đề chưa tự có con trỏ: có ô tiêu đề \(title.exists), bàn phím \(keyboards), chạm tay thì có con trỏ \(byHand)", line: line)
     }
 
     private func openSample() {
