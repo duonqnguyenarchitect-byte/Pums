@@ -115,7 +115,7 @@ struct ProView: View {
     @State private var showsCode = false
 
     private let papers: [Paper] = [.lam, .luc, .vang, .cam]
-    private let gains: [(symbol: String, text: LocalizedStringKey)] = [
+    private let gains: [(symbol: String, text: LocalizedStringKey)] = (AppInfo.usesCloud ? [("icloud", "Đồng bộ iCloud giữa các máy của bạn")] : []) + [
         ("text.magnifyingglass", "Đọc sâu: AI tổng hợp từ nhiều ghi chú"),
         ("chart.bar.xaxis", "Biểu đồ màu, trên widget và xuất thành ảnh"),
         ("swatchpalette", "Giấy màu cho từng ghi chú"),

@@ -9,7 +9,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 - **Bản nội bộ nhận mã tặng: 1.1 (4)**, tải lên 13:25 ngày 26/12/2026 từ mã `f540208`, nhận mã tặng, có biểu đồ và phần AI mới. Trước đó: 1.1 (3) từ mã `e445656`, 1.1 (2) từ mã `f7ea23c`, 1.0 (202612260725) từ mã `4c660a1`.
 - 1.1 (1), mã `e2ac187`: bỏ, đã thay bằng 1.1 (5).
 - Bản TestFlight đầu tiên: 1.0 (202612251812), tải lên 18:17 ngày 25/12/2026 từ Mac mini, mã ở commit `7f1f7fa`. Chỉ dành cho thử nội bộ (`testFlightInternalTestingOnly`). Chưa gửi duyệt App Store.
-- Mã app `com.duonqnguyen.pums`. iCloud đang **tắt** (`PUMS_CLOUD = NO`).
+- Mã app `com.duonqnguyen.pums`. iCloud đang **tắt** (`PUMS_CLOUD = NO`). Mã đồng bộ iCloud cho Pro đã viết ở nhánh `dong-bo-icloud`, chưa thử trên máy thật.
 
 ## Tải bản mới lên TestFlight (miễn phí, từ Mac mini)
 
@@ -51,6 +51,7 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Kiểm tra gần nhất
 
+- Bản có đồng bộ iCloud và màn Pro mới (28/12/2026, nhánh `dong-bo-icloud`, mã `6df28b7`): 39 bài thử lõi và 26 bài thử màn hình đều đạt trên máy ảo, gỡ app trước mỗi bài (không gỡ thì dữ liệu cũ làm trượt nhiều bài). Bản phát hành bật iCloud đóng gói được, không chứa mã tặng. **Chưa thử đồng bộ thật giữa hai máy.**
 - Bản có iPhone Duo (26/12/2026, trước khi tải lên 1.1 (6)): 37 bài thử lõi và 26 bài thử màn hình đều đạt trên iPhone 17, iPad mini dựng đứng, iPhone Duo lúc gập và lúc mở (máy ảo iOS 27.3; `test15TwoColumns` chỉ chạy trên màn rộng). `test6Deep` trượt một lần trên iPad khi ba máy chạy cùng lúc, chạy lại thì đạt. Chưa thử trên iPhone Duo thật.
 - Bài thử trên Duo: bàn phím cũng có nút tên "Thêm", nút quay lại nằm ở cạnh bên, màn gập thấp. Dùng `openMore()`, `goBack()` trong `UITests/TourTests.swift` thay vì tìm nút ở thanh trên.
 - Bản gộp AI và biểu đồ (26/12/2026, trước khi tải lên 1.1 (4)): 37 bài thử lõi và cả 25 bài thử màn hình đều đạt trên iPhone 17 ảo, iOS 27.3, mỗi bài một lần cài sạch. `test14ColorCharts` trượt một lần khi máy quá tải (chạm mà ghi chú không mở), chạy lại thì đạt.
@@ -115,6 +116,13 @@ Cập nhật 26/12/2026. Phiên mới đọc tệp này trước.
 
 ## Trước khi lên App Store
 
-- Bật iCloud: đưa lược đồ CloudKit lên Production. Thêm lại `UIBackgroundModes: [remote-notification]` vào `project.yml`; đã bỏ vì bản không có iCloud không dùng tới.
+- Bật iCloud (`App/CloudSync.swift`, thuộc Pro):
+  1. Trong `Local.xcconfig` đặt `PUMS_CLOUD = YES`, để Xcode tạo kho `iCloud.<mã app>` khi ký.
+  2. Chạy bản Debug trên một máy thật đã đăng nhập iCloud, tạo một ghi chú có ảnh, hình vẽ và một ghi chú dài hơn 500 KB chữ, để CloudKit tự tạo đủ cột: `content`, `contentFile`, `drawing`, `photos` của loại `Note`.
+  3. Trong CloudKit Console, đưa lược đồ từ Development lên Production. Bỏ bước này thì bản TestFlight và App Store không đồng bộ được. Cột đã lên Production không xoá được.
+  4. Thử hai máy cùng tài khoản: sửa cùng lúc khi mất mạng, xoá hẳn, đăng xuất iCloud, hết Pro. Ghi chú trên máy phải còn nguyên.
+  5. App Privacy trên App Store Connect và trang giới thiệu: thêm đồng bộ iCloud.
+- Không chuyển sang đồng bộ có sẵn của SwiftData: cách đó xoá ghi chú trên máy khi người dùng đăng xuất iCloud. Kho trên máy luôn để `cloudKitDatabase: .none`.
+- Thêm trường mới cho `Note` thì thêm vào `SyncNote` dưới dạng tuỳ chọn.
 - Tạo hai gói trên App Store Connect theo giá đã chốt 25/12/2026: `pums.pro.yearly` 4,99 USD (Việt Nam 99.000đ), `pums.pro.lifetime` 9,99 USD (Việt Nam 199.000đ). Giá Việt Nam đặt riêng, thấp hơn mức quy đổi.
 - Nhờ người bản ngữ đọc bản dịch, tra nhãn hiệu.

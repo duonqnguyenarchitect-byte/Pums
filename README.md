@@ -6,7 +6,7 @@
 
 1. Mở `Pums.xcodeproj` bằng Xcode 26 trở lên. Nếu chưa có hoặc vừa sửa `project.yml`, chạy `xcodegen` trong thư mục này để tạo lại.
 2. Chọn một iPhone Simulator rồi bấm Run.
-3. Chạy trên máy thật: sửa `PUMS_BUNDLE_ID` và `DEVELOPMENT_TEAM` trong `Config.xcconfig`. Với Apple ID miễn phí, đặt `PUMS_CLOUD = NO` (không có iCloud và Đăng nhập với Apple).
+3. Chạy trên máy thật: sửa `PUMS_BUNDLE_ID` và `DEVELOPMENT_TEAM` trong `Config.xcconfig`. Với Apple ID miễn phí, đặt `PUMS_CLOUD = NO` (không có đồng bộ iCloud).
 
 Trong Simulator, mục Pro dùng giá thử trong `Products.storekit`, không trừ tiền thật.
 

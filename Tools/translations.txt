@@ -51,9 +51,13 @@ Theo ghi chú|Match note|메모에 맞춤|メモに合わせる|跟随笔记|Seg
 Đăng nhập iCloud trong Cài đặt để đồng bộ. Ghi chú vẫn lưu trên máy này.|Sign in to iCloud in Settings to sync. Your notes stay saved on this device.|동기화하려면 설정에서 iCloud에 로그인하세요. 메모는 이 기기에 저장돼 있어요.|同期するには設定でiCloudにサインインしてください。メモはこのデバイスに保存されています。|请在“设置”中登录 iCloud 以同步。笔记仍保存在此设备上。|Inicia sesión en iCloud en Ajustes para sincronizar. Tus notas siguen guardadas en este dispositivo.|ลงชื่อเข้าใช้ iCloud ในการตั้งค่าเพื่อซิงค์ โน้ตยังบันทึกอยู่ในเครื่องนี้
 iCloud tạm thời chưa dùng được. Ghi chú vẫn lưu trên máy này.|iCloud is unavailable right now. Your notes stay saved on this device.|지금은 iCloud를 사용할 수 없어요. 메모는 이 기기에 저장돼 있어요.|現在iCloudを利用できません。メモはこのデバイスに保存されています。|iCloud 暂时不可用。笔记仍保存在此设备上。|iCloud no está disponible ahora. Tus notas siguen guardadas en este dispositivo.|ขณะนี้ใช้ iCloud ไม่ได้ โน้ตยังบันทึกอยู่ในเครื่องนี้
 Ghi chú chỉ lưu trên máy này.|Notes are saved on this device only.|메모는 이 기기에만 저장돼요.|メモはこのデバイスにのみ保存されます。|笔记仅保存在此设备上。|Las notas se guardan solo en este dispositivo.|โน้ตบันทึกไว้ในเครื่องนี้เท่านั้น
-Lần đồng bộ gần nhất chưa xong. Hệ thống sẽ tự thử lại.|The last sync didn’t finish. It will retry automatically.|마지막 동기화가 완료되지 않았어요. 자동으로 다시 시도해요.|前回の同期が完了していません。自動的に再試行します。|上次同步未完成，系统会自动重试。|La última sincronización no terminó. Se reintentará automáticamente.|การซิงค์ล่าสุดยังไม่เสร็จ ระบบจะลองใหม่เอง
 Đồng bộ iCloud lúc %@|Synced with iCloud at %@|%@에 iCloud 동기화됨|%@にiCloudと同期|已于 %@ 与 iCloud 同步|Sincronizado con iCloud a las %@|ซิงค์กับ iCloud เมื่อ %@
 iCloud đang bật|iCloud is on|iCloud 켜짐|iCloudはオンです|iCloud 已开启|iCloud está activado|iCloud เปิดอยู่
+Đồng bộ iCloud|iCloud sync|iCloud 동기화|iCloud同期|iCloud 同步|Sincronización con iCloud|ซิงค์ iCloud
+Đồng bộ iCloud (Pro)|iCloud sync (Pro)|iCloud 동기화 (Pro)|iCloud同期 (Pro)|iCloud 同步 (Pro)|Sincronización con iCloud (Pro)|ซิงค์ iCloud (Pro)
+Đồng bộ iCloud giữa các máy của bạn|iCloud sync across your devices|내 기기 간 iCloud 동기화|お使いのデバイス間でiCloud同期|在你的设备间通过 iCloud 同步|Sincronización con iCloud entre tus dispositivos|ซิงค์ iCloud ระหว่างอุปกรณ์ของคุณ
+Tài khoản iCloud đã đổi nên đồng bộ tạm tắt. Bật lại để đưa ghi chú lên tài khoản này.|Your iCloud account changed, so sync is paused. Turn it on again to add your notes to this account.|iCloud 계정이 바뀌어 동기화를 멈췄어요. 이 계정에 메모를 올리려면 다시 켜세요.|iCloudアカウントが変わったため同期を停止しました。このアカウントにメモを追加するには、もう一度オンにしてください。|iCloud 账户已更改，同步已暂停。重新开启即可将笔记添加到此账户。|Tu cuenta de iCloud cambió y la sincronización está en pausa. Actívala de nuevo para añadir tus notas a esta cuenta.|บัญชี iCloud เปลี่ยนไป จึงหยุดซิงค์ไว้ก่อน เปิดอีกครั้งเพื่อเพิ่มโน้ตลงในบัญชีนี้
+iCloud của bạn đã đầy nên chưa đồng bộ hết. Ghi chú vẫn lưu trên máy này.|Your iCloud storage is full, so some notes haven’t synced. They stay saved on this device.|iCloud 저장 공간이 가득 차 일부 메모가 동기화되지 않았어요. 메모는 이 기기에 저장돼 있어요.|iCloudの空き容量がないため、一部のメモを同期できていません。メモはこのデバイスに保存されています。|iCloud 空间已满，部分笔记尚未同步。笔记仍保存在此设备上。|Tu iCloud está lleno y faltan notas por sincronizar. Siguen guardadas en este dispositivo.|iCloud เต็ม จึงยังซิงค์ไม่ครบ โน้ตยังบันทึกอยู่ในเครื่องนี้
 App Store chưa xác nhận được giao dịch này.|The App Store couldn’t verify this purchase.|App Store에서 이 구매를 확인하지 못했어요.|App Storeでこの購入を確認できませんでした。|App Store 无法验证此次购买。|App Store no pudo verificar esta compra.|App Store ยืนยันการซื้อนี้ไม่ได้
 Giao dịch đang chờ duyệt.|This purchase is waiting for approval.|구매 승인을 기다리는 중이에요.|購入は承認待ちです。|购买正在等待批准。|La compra está pendiente de aprobación.|การซื้อกำลังรออนุมัติ
 Chưa mua được. Thử lại nhé.|The purchase didn’t go through. Try again.|구매하지 못했어요. 다시 시도하세요.|購入できませんでした。もう一度お試しください。|购买未完成，请重试。|No se completó la compra. Inténtalo de nuevo.|ซื้อไม่สำเร็จ ลองอีกครั้ง
@@ -108,9 +112,6 @@ Nút gấp|Fold button|접기 버튼|折りたたみボタン|折叠按钮|Botó
 Tên kiểu|Style name|스타일 이름|スタイル名|样式名称|Nombre del estilo|ชื่อสไตล์
 Kiểu đã lưu|Saved styles|저장된 스타일|保存したスタイル|已保存的样式|Estilos guardados|สไตล์ที่บันทึกไว้
 Xoá kiểu|Delete style|스타일 삭제|スタイルを削除|删除样式|Eliminar estilo|ลบสไตล์
-Tài khoản Apple|Apple Account|Apple 계정|Appleアカウント|Apple 账户|Cuenta de Apple|บัญชี Apple
-Đã đăng nhập|Signed in|로그인됨|サインイン済み|已登录|Sesión iniciada|ลงชื่อเข้าใช้แล้ว
-Đăng xuất|Sign out|로그아웃|サインアウト|退出登录|Cerrar sesión|ลงชื่อออก
 Thói quen|Habits|습관|習慣|习惯|Hábitos|นิสัย
 Đã xoá|Deleted|삭제됨|削除済み|已删除|Eliminadas|ที่ลบแล้ว
 Đang dùng|Active|사용 중|利用中|已启用|Activo|ใช้งานอยู่
@@ -152,8 +153,6 @@ Bếp hướng đông, phòng làm việc yên tĩnh.|East-facing kitchen, quiet
 Tờ giấy gấp lại thành một câu|A sheet of paper folding into one line|한 문장으로 접히는 종이|ひとことに折りたたまれる紙|一张折叠成一句话的纸|Una hoja que se pliega en una frase|กระดาษที่พับเหลือหนึ่งประโยค
 Ghi hết ra. Rồi gấp lại.|Write it all. Then fold it.|다 적고, 접으세요.|全部書いて、折りたたむ。|尽情写下，然后折起来。|Escríbelo todo. Luego pliégalo.|จดให้หมด แล้วพับเก็บ
 Vuốt tờ giấy lên để thử.|Swipe the paper up to try it.|종이를 위로 밀어 보세요.|紙を上にスワイプしてみてください。|向上轻扫纸张试试看。|Desliza la hoja hacia arriba para probar.|ปัดกระดาษขึ้นเพื่อลอง
-Chưa đăng nhập được. Bạn vẫn có thể bắt đầu và đăng nhập sau.|Sign-in didn’t finish. You can start now and sign in later.|로그인하지 못했어요. 먼저 시작하고 나중에 로그인해도 돼요.|サインインできませんでした。先に始めて、後でサインインできます。|登录未完成。你可以先开始使用，稍后再登录。|No se pudo iniciar sesión. Puedes empezar y hacerlo después.|ลงชื่อเข้าใช้ไม่สำเร็จ เริ่มใช้ก่อนแล้วลงชื่อทีหลังได้
-Để sau|Not now|나중에|あとで|以后再说|Ahora no|ไว้ทีหลัง
 Bắt đầu|Get started|시작하기|始める|开始|Empezar|เริ่มเลย
 Cho phép trước, dùng cho nhanh|Allow now, capture faster|미리 허용하고 바로 쓰세요|先に許可して、すぐ使う|先允许，用起来更快|Permite ahora y anota más rápido|อนุญาตไว้ก่อน ใช้ได้ทันที
 Đã cho phép|Allowed|허용됨|許可済み|已允许|Permitido|อนุญาตแล้ว

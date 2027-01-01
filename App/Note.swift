@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 import WidgetKit
 
-/// CloudKit yêu cầu mọi thuộc tính có giá trị mặc định và không có ràng buộc duy nhất.
+/// Thêm thuộc tính thì phải có giá trị mặc định, và thêm cả vào `SyncNote` để đồng bộ được.
 @Model
 final class Note {
     var id = UUID()
@@ -68,10 +68,7 @@ enum AppInfo {
 enum Library {
     static let container: ModelContainer = {
         let schema = Schema([Note.self])
-        if AppInfo.usesCloud {
-            let cloud = ModelConfiguration(schema: schema, cloudKitDatabase: .private(AppInfo.cloudContainer))
-            if let container = try? ModelContainer(for: schema, configurations: cloud) { return container }
-        }
+        // Đồng bộ do CloudSync lo, nên kho này luôn chỉ nằm trên máy.
         do {
             return try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, cloudKitDatabase: .none))
         } catch {
@@ -110,6 +107,13 @@ enum Library {
         store.write(visible.prefix(200).map(\.snapshot))
         store.clear(pending.map(\.0))
         WidgetCenter.shared.reloadAllTimelines()
+        CloudSync.shared.notice()
+    }
+
+    /// Xoá hẳn, trên máy này và trên iCloud.
+    static func delete(_ note: Note) {
+        CloudSync.shared.forget(note.id)
+        context.delete(note)
     }
 
     /// Mọi ghi chú không khoá, mới nhất trước. Đọc bằng kết nối riêng để không đụng tới luồng chính.
@@ -125,7 +129,7 @@ enum Library {
     static func emptyOldTrash() {
         let limit = Date.now.addingTimeInterval(-30 * 86_400)
         let trashed = (try? context.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.trashedAt != nil }))) ?? []
-        for note in trashed where note.trashedAt! < limit { context.delete(note) }
+        for note in trashed where note.trashedAt! < limit { delete(note) }
     }
 
     static func addSamples() {

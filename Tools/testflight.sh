@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Đóng gói, ký và tải Pums lên TestFlight.
 #   testflight.sh        bản thử nội bộ, nhận mã tặng
+#   testflight.sh icloud bản thử nội bộ có đồng bộ iCloud (lược đồ CloudKit phải lên Production trước)
 #   testflight.sh link   bản mời bằng link, không nhận mã tặng (Apple duyệt bản này, điều 3.1.1)
 # Cần Local.xcconfig (mã app, Team ID) và Apple ID đã đăng nhập trong Xcode.
 cd "${0:A:h}/.." || exit 1
@@ -8,10 +9,12 @@ TEAM=$(sed -n 's/^DEVELOPMENT_TEAM *= *//p' Local.xcconfig 2>/dev/null)
 APP=$(sed -n 's/^PUMS_BUNDLE_ID *= *//p' Local.xcconfig 2>/dev/null)
 if [[ -z "$TEAM" || -z "$APP" ]]; then echo "Thiếu PUMS_BUNDLE_ID hoặc DEVELOPMENT_TEAM trong Local.xcconfig"; exit 1; fi
 
+CLOUD=()
 case "$1" in
   "") CODES=YES; NOIBO=true ;;
+  icloud) CODES=YES; NOIBO=true; CLOUD=(PUMS_CLOUD=YES) ;;
   link) CODES=NO; NOIBO=false ;;
-  *) echo "Không hiểu \"$1\". Dùng: testflight.sh hoặc testflight.sh link"; exit 1 ;;
+  *) echo "Không hiểu \"$1\". Dùng: testflight.sh, testflight.sh icloud hoặc testflight.sh link"; exit 1 ;;
 esac
 
 # Tên trên App Store Connect là "1.1 (2)". Số phiên bản lấy từ project.yml, số build tăng dần từ 1 và chỉ tính lần đã tải lên.
@@ -26,7 +29,7 @@ fail() { echo "\n❌ $1\n"; grep -hE 'error:|error ' "$2" | sort -u | tail -12; 
 
 echo "1/2  Đóng gói và ký $APP, bản $VER ($BUILD). Mất vài phút..."
 xcodebuild archive -project Pums.xcodeproj -scheme Pums -destination 'generic/platform=iOS' \
-  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" PUMS_GIFT_CODES=$CODES \
+  -archivePath "$OUT/Pums.xcarchive" -allowProvisioningUpdates CURRENT_PROJECT_VERSION="$BUILD" PUMS_GIFT_CODES=$CODES $CLOUD \
   > "$OUT/dong-goi.log" 2>&1 || fail "Chưa đóng gói được." "$OUT/dong-goi.log"
 echo "     Xong."
 

@@ -105,8 +105,8 @@ struct EditorView: View {
         .onAppear(perform: start)
         .onDisappear(perform: close)
         .onChange(of: phase) { _, phase in if phase == .background, note.locked { isOpen = false; justLocked = false } }
-        .onChange(of: note.body) { note.updated = .now }
-        .onChange(of: note.title) { note.updated = .now }
+        .onChange(of: note.body) { touch() }
+        .onChange(of: note.title) { touch() }
         // Đang gõ thì chờ một nhịp rồi mới đọc lại số.
         .task(id: note.body) {
             try? await Task.sleep(for: .milliseconds(300))
@@ -514,7 +514,7 @@ struct EditorView: View {
         // Khi mở một liên kết, trang này vẫn nằm trong đường dẫn.
         guard !router.path.contains(note.id), note.trashedAt == nil else { return }
         if note.isBlank {
-            Library.context.delete(note)
+            Library.delete(note)
         } else {
             note.foldLocally()
             Task {
@@ -523,6 +523,11 @@ struct EditorView: View {
             }
         }
         Library.sync()
+    }
+
+    /// Chữ đổi vì vừa nhận từ iCloud thì giữ giờ sửa của máy kia.
+    private func touch() {
+        if !CloudSync.shared.hasJustReceived(note) { note.updated = .now }
     }
 
     private func insert(_ text: String) {

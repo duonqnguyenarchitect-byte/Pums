@@ -59,6 +59,10 @@
 	<string>$(PUMS_CLOUD)</string>
 	<key>PumsCloudContainer</key>
 	<string>iCloud.$(PUMS_BUNDLE_ID)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
